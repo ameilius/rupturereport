@@ -42,11 +42,18 @@ export function SiteHeader({ league }: { league?: League } = {}) {
   );
 }
 
+type FooterLink = [label: string, href: string];
+const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
+  { title: "NFL", links: [["Tracker", "/"], ["Players", "/players"], ["Stats", "/stats"]] },
+  { title: "NBA", links: [["Tracker", "/nba"], ["Players", "/nba/players"], ["Stats", "/nba/stats"]] },
+  { title: "Company", links: [["About", "/about"], ["Contact", "/contact"]] },
+];
+
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border bg-bg">
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[2fr_1fr_1.5fr] md:gap-12">
+      <div className="mx-auto max-w-6xl px-4 pt-12 pb-6 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_3fr] md:gap-12">
           <div className="max-w-xs">
             <Link href="/" aria-label="Rupture Report home" className="inline-flex items-center gap-3">
               <Image src="/brand/icon-white-64.png" alt="" width={64} height={64} className="h-8 w-auto" />
@@ -55,36 +62,31 @@ export function SiteFooter() {
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Tracking every ACL and Achilles tear, league by league: NFL and NBA, from injury to return.
             </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link href="/contact" className="text-sm text-teal hover:underline">contact<span>@</span>rupturereport.com</Link>
+              <XBrandLink />
+            </div>
           </div>
-          <nav aria-label="Footer">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Site</p>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li><Link href="/" className="text-text hover:text-teal">NFL tracker</Link></li>
-              <li><Link href="/players" className="text-text hover:text-teal">NFL players</Link></li>
-              <li><Link href="/nba" className="text-text hover:text-teal">NBA tracker</Link></li>
-              <li><Link href="/stats" className="text-text hover:text-teal">NFL stats</Link></li>
-              <li><Link href="/nba/players" className="text-text hover:text-teal">NBA players</Link></li>
-              <li><Link href="/nba/stats" className="text-text hover:text-teal">NBA stats</Link></li>
-              <li><Link href="/contact" className="text-text hover:text-teal">Contact</Link></li>
-              <li><Link href="/about" className="text-text hover:text-teal">About</Link></li>
-              <li><Link href="/terms" className="text-text hover:text-teal">Terms &amp; data license</Link></li>
-              <li><Link href="/privacy" className="text-text hover:text-teal">Privacy policy</Link></li>
-            </ul>
-          </nav>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Get in touch</p>
-            <p className="mt-4 text-sm">
-              <Link href="/contact" className="text-teal hover:underline">contact<span>@</span>rupturereport.com</Link>
-            </p>
-            <XBrandLink className="mt-3" />
-            <p className="mt-4 text-xs leading-relaxed text-muted">
-              Team logos and player images © their respective owners.
-            </p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            {FOOTER_COLUMNS.map((col) => (
+              <nav key={col.title} aria-label={`${col.title} links`}>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">{col.title}</p>
+                <ul className="mt-4 grid gap-y-3 text-sm">
+                  {col.links.map(([label, href]) => (
+                    <li key={href}><Link href={href} className="text-text hover:text-teal">{label}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© <CopyrightYear /> Rupture Report</p>
-          <p>Data from public team and league reports.</p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted md:flex-row md:items-center md:justify-between">
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="w-full md:w-auto">© <CopyrightYear /> Rupture Report</span>
+            <Link href="/terms" className="hover:text-teal">Terms &amp; data license</Link>
+            <Link href="/privacy" className="hover:text-teal">Privacy policy</Link>
+          </nav>
+          <p>Data from public team and league reports · Team logos and player images © their respective owners.</p>
         </div>
       </div>
     </footer>
