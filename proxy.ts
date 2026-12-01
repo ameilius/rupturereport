@@ -11,7 +11,14 @@ const NBA_PLAYER_PAGE = /^\/nba\/players\/([^/]+)\/?$/;
 
 const SINGLE_SEGMENT = /^\/([^/.]+)\/?$/;
 // Real top-level pages; anything else with one segment is a season (/2025) or a 404.
-const TOP_LEVEL = new Set(["opengraph-image", "players", "stats", "terms", "contact", "admin", "nba"]);
+const TOP_LEVEL = new Set(["opengraph-image", "players", "stats", "terms", "contact", "privacy", "about", "admin", "nba"]);
+// One-segment paths with a dot ("/ads.txt") skip the season check above. Only these real files may pass;
+// any other dotted path gets a real 404 instead of streaming the season page's "not found" with a 200.
+const DOTTED_SEGMENT = /^\/([^/]*\.[^/]*)$/;
+const ROOT_FILES = new Set([
+  "ads.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "favicon.ico", "icon.png", "apple-icon.png",
+  "manifest.webmanifest", "opengraph-image.png", "twitter-image.png",
+]);
 
 function notFoundRewrite(req: NextRequest, league: "NFL" | "NBA" = "NFL") {
   const url = req.nextUrl.clone();
@@ -27,6 +34,9 @@ export async function proxy(req: NextRequest) {
 
   // Season hubs: /{season}. The current season lives at "/" (308 redirect, so one URL per season);
   // past seasons with data get their own page; everything else gets a real 404 before streaming.
+  const dotted = DOTTED_SEGMENT.exec(pathname);
+  if (dotted) return ROOT_FILES.has(dotted[1]) ? NextResponse.next() : notFoundRewrite(req);
+
   const one = SINGLE_SEGMENT.exec(pathname);
   if (one && TOP_LEVEL.has(one[1]) && one[1] !== "admin") return NextResponse.next();
   if (one && !TOP_LEVEL.has(one[1])) {

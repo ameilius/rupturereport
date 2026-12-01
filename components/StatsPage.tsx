@@ -8,6 +8,7 @@ import { breadcrumbJsonLd, datasetJsonLd, SITE_URL } from "@/lib/structured-data
 import { formatUpdatedET } from "@/lib/format";
 import { CountUp } from "@/components/StatStrip";
 import TrackEvent from "@/components/TrackEvent";
+import AdSlot from "@/components/AdSlot";
 
 const TEAL = "#14B8A6";
 const AMB = "#F59E0B";
@@ -391,6 +392,7 @@ export default async function StatsPage({ league }: { league: League }) {
         {s.updated ? `Data as of ${formatUpdatedET(s.updated)}` : "Live data"} · {league} {s.label} only. Carryovers from earlier seasons are excluded
         {s.carryover.count ? ` (${s.carryover.count} player${s.carryover.count === 1 ? "" : "s"} from ${s.carryover.label} still in recovery)` : ""}.
       </p>
+      <AdSlot slot="C" />
     </>
   );
 }

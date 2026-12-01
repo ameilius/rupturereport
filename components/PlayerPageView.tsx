@@ -29,6 +29,7 @@ import { conditionAnatomy, conditionName, injurySentence, playerInjuryFacts } fr
 import { playerFaq, playerSeoDescription, playerSeoTitle } from "@/lib/player-seo";
 import { getSeasonInfo } from "@/lib/seasons";
 import RelatedPlayers from "@/components/RelatedPlayers";
+import AdSlot from "@/components/AdSlot";
 
 const siteUrl = "https://rupturereport.com";
 
@@ -401,6 +402,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           )}
         </div>
       )}
+      <AdSlot slot="A" />
       {faq.length > 0 && (
         <section aria-labelledby="player-faq" className="mt-14" data-player-faq>
           <h2 id="player-faq" className="border-l-4 pl-3 text-lg font-semibold" style={{ borderLeftColor: "var(--accent)" }}>
@@ -426,6 +428,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         currentSeason={currentSeason}
         players={related}
       />
+      <AdSlot slot="C" />
       </div>
     </>
   );

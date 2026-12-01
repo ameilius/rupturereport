@@ -13,13 +13,16 @@ try { ({ chromium } = await import("playwright")); } catch {
 const sm = await (await fetch(`${SITE}/sitemap.xml`, { headers: { "User-Agent": "Mozilla/5.0 RuptureReport-audit" } })).text();
 const all = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "") || "/");
 const pick = (re) => all.find((p) => re.test(p));
-const paths = [...new Set(["/", "/players", "/stats", "/nba", "/nba/players", "/nba/stats", "/contact", "/terms",
-  pick(/^\/players\/[^/]+$/), pick(/^\/nba\/players\/[^/]+$/), "/this-page-does-not-exist", "/nba/not-a-season"].filter(Boolean))];
-const NOT_FOUND = new Set(["/this-page-does-not-exist", "/nba/not-a-season"]);
+const paths = [...new Set(["/", "/players", "/stats", "/nba", "/nba/players", "/nba/stats", "/contact", "/terms", "/privacy", "/about",
+  pick(/^\/players\/[^/]+$/), pick(/^\/nba\/players\/[^/]+$/), "/this-page-does-not-exist", "/nba/not-a-season", "/not-a-file.txt"].filter(Boolean))];
+const NOT_FOUND = new Set(["/this-page-does-not-exist", "/nba/not-a-season", "/not-a-file.txt"]);
+// Never request ads from the audit (invalid traffic); the loader also skips this UA.
+const AD_HOSTS = /googlesyndication\.com|doubleclick\.net|adservice\.google\.|fundingchoicesmessages\.google\.com|adtrafficquality\.google/;
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const fails = [];
 for (const w of [390, 1440]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, userAgent: "Mozilla/5.0 (RuptureReport-audit) Chrome" });
+  await ctx.route((url) => AD_HOSTS.test(url.hostname), (route) => route.abort());
   for (const p of paths) {
     const page = await ctx.newPage();
     const errs = [];

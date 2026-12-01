@@ -66,7 +66,9 @@ export function SiteFooter() {
               <li><Link href="/nba/players" className="text-text hover:text-teal">NBA players</Link></li>
               <li><Link href="/nba/stats" className="text-text hover:text-teal">NBA stats</Link></li>
               <li><Link href="/contact" className="text-text hover:text-teal">Contact</Link></li>
+              <li><Link href="/about" className="text-text hover:text-teal">About</Link></li>
               <li><Link href="/terms" className="text-text hover:text-teal">Terms &amp; data license</Link></li>
+              <li><Link href="/privacy" className="text-text hover:text-teal">Privacy policy</Link></li>
             </ul>
           </nav>
           <div>

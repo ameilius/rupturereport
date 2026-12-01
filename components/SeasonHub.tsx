@@ -2,6 +2,7 @@ import { Shim } from "@/components/Shim";
 import Link from "next/link";
 import ShareButton from "@/components/ShareButton";
 import InjuryTracker from "@/components/InjuryTracker";
+import AdSlot from "@/components/AdSlot";
 import StatStrip, { type StatItem } from "@/components/StatStrip";
 import SurfaceBreakdown from "@/components/SurfaceBreakdown";
 import PositionBreakdown from "@/components/PositionBreakdown";
@@ -214,6 +215,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
         empty={carryOnly ? `No ${label} carryover tears tracked.` : `No tears tracked for the ${label} season yet.`}
         league={league}
       />
+      <AdSlot slot="B" />
       {showCarry && (
         <section aria-labelledby="carryover-heading" className="mt-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -259,6 +261,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
           </dl>
         </section>
       )}
+      <AdSlot slot="C" />
     </>
   );
 }

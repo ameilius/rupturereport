@@ -1,3 +1,4 @@
+import AdsLoader from "@/components/AdsLoader";
 import Analytics from "@/components/Analytics";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 
@@ -8,6 +9,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       {children}
       <SiteFooter />
       <Analytics />
+      <AdsLoader />
     </div>
   );
 }

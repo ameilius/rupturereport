@@ -2,6 +2,7 @@ import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     title: `${siteName} | NFL ACL & Achilles Tear Tracker`,
     description: siteDescription,
   },
+  other: { "google-adsense-account": ADSENSE_CLIENT },
   robots: {
     index: true,
     follow: true,
