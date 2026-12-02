@@ -119,7 +119,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
 export async function llmsResponse(full: boolean): Promise<Response> {
   try {
     return new Response(await buildLlmsTxt(full), {
-      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600" },
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=3600" },
     });
   } catch {
     return new Response(`# ${SITE_NAME}\n\nData temporarily unavailable. See ${SITE_URL}\n`, {

@@ -44,3 +44,18 @@ lint → typecheck → build → commit → push `main` → finds the "CI & Depl
 node scripts/audit/og-check.mjs                     # link previews on every sitemap page + contact/terms
 NODE_PATH=/path/to/node_modules PW_CHROMIUM=/usr/bin/google-chrome node scripts/audit/overflow-check.mjs
 ```
+
+## Replacing a headshot or brand image
+
+Player headshots (`public/players/{slug}.png`) and brand/team images use stable filenames. Browsers may keep a copy for up to a day; Cloudflare may keep the edge copy for up to 30 days (`s-maxage=2592000`). If you **replace** one of those files (same path, new bytes), ship as usual, then **purge that exact URL** at Cloudflare so visitors are not stuck on the old image:
+
+```js
+// user-Cloudflare connector, execute tool (read the zone first if the id is unknown)
+await cloudflare.request({
+  method: "POST",
+  path: `/zones/${zoneId}/purge_cache`,
+  body: { files: ["https://rupturereport.com/players/{slug}.png"] },
+});
+```
+
+Purge every URL you overwrote (for example `/brand/icon-white-64.png` or `/teams/nba/WAS.png`). Do not purge HTML or `/_next/static` unless you have a reason — those are already safe (HTML is `private, no-store`; `/_next/static` filenames are hashed). Visitors usually load headshots through `/_next/image?url=/players/{slug}.png&...`, which Cloudflare does not cache today; the raw `/players/{slug}.png` file is what the edge holds for 30 days and what you should purge.

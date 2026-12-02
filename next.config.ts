@@ -12,6 +12,30 @@ const nextConfig: NextConfig = {
   htmlLimitedBots:
     /Googlebot|Google-Extended|Google-InspectionTool|Bingbot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Slurp|Applebot|OAI-SearchBot|ChatGPT-User|GPTBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|Amazonbot|meta-externalagent|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|redditbot|embedly|Iframely/i,
   partialPrefetching: true,
+  // Unversioned public images: 1-day browser cache, 30-day edge cache, 7-day SWR.
+  // Headshot/brand filenames are stable and sometimes replaced — purge the URL at Cloudflare after deploy (see scripts/weekly/README.md).
+  // Do not add Cache-Control for HTML pages here.
+  async headers() {
+    const images = {
+      key: "Cache-Control",
+      value: "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800",
+    };
+    const textFiles = {
+      key: "Cache-Control",
+      value: "public, max-age=300, s-maxage=3600",
+    };
+    return [
+      { source: "/players/:slug.png", headers: [images] },
+      { source: "/brand/:path*", headers: [images] },
+      { source: "/teams/:path*", headers: [images] },
+      { source: "/media/:path*", headers: [images] },
+      { source: "/ads.txt", headers: [textFiles, { key: "Content-Type", value: "text/plain; charset=utf-8" }] },
+      { source: "/robots.txt", headers: [textFiles] },
+      { source: "/sitemap.xml", headers: [textFiles] },
+      { source: "/llms.txt", headers: [textFiles] },
+      { source: "/llms-full.txt", headers: [textFiles] },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
