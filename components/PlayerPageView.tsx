@@ -271,7 +271,8 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
       />
       <div style={{ "--tp": tp, "--ts": ts, "--accent": accent } as React.CSSProperties}>
       <header className="relative mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5 overflow-hidden rounded-2xl border border-border p-5 sm:gap-7 sm:p-8"
-        style={{ background: `linear-gradient(115deg, ${tp}cc 0%, ${tp}55 38%, #0B0F14 78%)` }}>
+        style={{ background: `linear-gradient(115deg, color-mix(in srgb, ${tp} 24%, var(--color-surface)) 0%, var(--color-surface) 48%)`, borderLeft: `4px solid ${tp}` }}>
+        <span aria-hidden="true" className="rr-ticks pointer-events-none absolute inset-0" style={{ backgroundColor: "transparent" }} />
         {teamLogo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={teamLogo} alt="" aria-hidden="true"
@@ -313,7 +314,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
             </span>
           )}
         </p>
-        {bio && <p className="mt-1.5 text-sm text-text/60" data-bio>{bio}</p>}
+        {bio && <p className="mt-1.5 text-sm text-muted" data-bio>{bio}</p>}
         {injuries[0] && (() => {
           const i0 = injuries[0];
           const side = tearSide(i0);

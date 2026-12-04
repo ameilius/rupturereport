@@ -94,7 +94,7 @@ async function PlayerList({ league }: { league: League }) {
                     <TeamLogo abbr={p.teamAbbreviation} name={p.teamName} logoPath={p.teamLogo} size={18} league={league} />
                     <span className="truncate">{[p.position, p.teamName].filter(Boolean).join(" · ")}{p.statusNote ? ` · ${p.statusNote}` : ""}</span>
                   </span>
-                  {bio && <span className="mt-0.5 block text-xs text-muted/80">{bio}</span>}
+                  {bio && <span className="mt-0.5 block text-xs text-muted">{bio}</span>}
                 </span>
               </span>
               <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:shrink-0 sm:justify-end">

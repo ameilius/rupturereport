@@ -70,13 +70,13 @@ export default function SurfaceBreakdown({ rows }: { rows: TrackerRow[] }) {
             const dim = x.sub !== "game";
             return (
               <g key={x.key} opacity={dim ? 0.55 : 1}>
-                <rect x="0" y={y} width="82%" height={BAR} rx="4" fill="#1F2933" opacity="0.5" />
-                {x.acl > 0 && <rect className="rr-grow-x" x="0" y={y} width={`${wa}%`} height={BAR} rx="4" fill="#14B8A6" />}
-                {x.ach > 0 && <rect className="rr-grow-x" x={`${wa}%`} y={y} width={`${w - wa}%`} height={BAR} rx="4" fill="#F59E0B" />}
-                {x.acl > 0 && x.ach > 0 && <rect x={`${wa}%`} y={y} width="2" height={BAR} fill="#121821" />}
-                <text x={`${w + 2}%`} y={y + BAR / 2} dominantBaseline="central" fontSize="13" fill="#E6EDF3" fontWeight="700">
+                <rect x="0" y={y} width="82%" height={BAR} rx="4" fill="var(--color-border)" opacity="0.5" />
+                {x.acl > 0 && <rect className="rr-grow-x" x="0" y={y} width={`${wa}%`} height={BAR} rx="4" fill="var(--color-teal)" />}
+                {x.ach > 0 && <rect className="rr-grow-x" x={`${wa}%`} y={y} width={`${w - wa}%`} height={BAR} rx="4" fill="var(--color-amber)" />}
+                {x.acl > 0 && x.ach > 0 && <rect x={`${wa}%`} y={y} width="2" height={BAR} fill="var(--color-surface)" />}
+                <text x={`${w + 2}%`} y={y + BAR / 2} dominantBaseline="central" fontSize="13" fill="var(--color-text)" fontWeight="700">
                   {n}
-                  <tspan fill="#8B98A5" fontWeight="400" fontSize="11">{`  ${x.acl}·${x.ach}`}</tspan>
+                  <tspan fill="var(--color-muted)" fontWeight="400" fontSize="11">{`  ${x.acl}·${x.ach}`}</tspan>
                 </text>
               </g>
             );

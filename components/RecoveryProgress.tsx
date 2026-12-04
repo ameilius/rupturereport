@@ -9,7 +9,7 @@ export function RecoveryStepper({
   stage,
   stageLabel,
   dates,
-  color = "var(--accent, #14B8A6)",
+  color = "var(--color-teal)",
 }: {
   stage: string | null;
   stageLabel: string | null;
@@ -26,7 +26,8 @@ export function RecoveryStepper({
       {TRACK.map((t, i) => {
         const done = i < cur;
         const current = i === cur;
-        const fill = reinjured && current ? "#F59E0B" : color;
+        // Chart timeline: done = teal diamonds, current = signal red (amber if re-injured, teal once back).
+        const fill = !current ? color : reinjured ? "var(--color-amber)" : t.key === "return" ? color : "var(--color-rupture)";
         return (
           <li
             key={t.key}
@@ -51,23 +52,21 @@ export function RecoveryStepper({
               style={{ animationDelay: `${i * 160}ms` }}
             >
               {current && (
-                <span className="rr-halo absolute -inset-1 rounded-full" style={{ background: fill }} />
+                <span className="rr-halo absolute inset-1 rotate-45" style={{ background: fill }} />
               )}
               <span
-                className="relative inline-flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-bold"
+                className="relative inline-flex h-4 w-4 rotate-45 items-center justify-center border"
                 style={
                   done
-                    ? { background: color, borderColor: color, color: "#0B0F14" }
+                    ? { background: color, borderColor: color }
                     : current
-                      ? { background: "#0B0F14", borderColor: fill, boxShadow: `0 0 0 4px color-mix(in srgb, ${fill} 25%, transparent)` }
-                      : { background: "#121821", borderColor: "#1F2933" }
+                      ? { background: fill, borderColor: fill, boxShadow: `0 0 0 4px color-mix(in srgb, ${fill} 22%, transparent)` }
+                      : { background: "var(--color-surface)", borderColor: "var(--color-muted)" }
                 }
-              >
-                {done ? "✓" : current ? <span className="h-2 w-2 rounded-full" style={{ background: fill }} /> : null}
-              </span>
+              />
             </span>
             <span className="min-w-0">
-              <span className={`block text-sm font-semibold ${done || current ? "text-text" : "text-muted/60"}`}>
+              <span className={`block font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${done || current ? "text-text" : "text-muted"}`}>
                 {t.label}
                 <span className="sr-only">{done ? " (completed)" : current ? " (current)" : " (upcoming)"}</span>
               </span>

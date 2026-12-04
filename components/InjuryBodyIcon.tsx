@@ -14,7 +14,7 @@ const ACHILLES_PATH = "M14.2 43 C14.8 46 15.6 48 16.2 50.2 C14.8 52.4 14.4 55 14
 const HIGHLIGHTS: Record<string, Highlight> = {
   acl: {
     label: "ACL",
-    color: "#14B8A6",
+    color: "var(--color-teal)",
     render: (small, c) => (
       <>
         <circle cx="22" cy="23" r={small ? 10 : 9} fill={c} opacity={small ? 0.22 : 0.16} />
@@ -24,7 +24,7 @@ const HIGHLIGHTS: Record<string, Highlight> = {
   },
   achilles: {
     label: "Achilles",
-    color: "#F59E0B",
+    color: "var(--color-amber)",
     render: (small, c) => (
       <>
         <path d={ACHILLES_PATH} fill="none" stroke={c} strokeWidth="8" strokeLinecap="round" opacity={small ? 0.22 : 0.16} />
@@ -89,9 +89,9 @@ export default function InjuryBodyIcon({
         <path
           mask={`url(#${fade})`}
           d={LEG}
-          fill="#8B98A5"
+          fill="var(--color-muted)"
           fillOpacity={0.1}
-          stroke="#8B98A5"
+          stroke="var(--color-muted)"
           strokeOpacity={0.85}
           strokeWidth={small ? 2.6 : 1.6}
           strokeLinejoin="round"

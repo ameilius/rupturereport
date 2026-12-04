@@ -1,10 +1,24 @@
 import Reveal from "@/components/Reveal";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const allo = localFont({
+  src: "./fonts/AlloVariableFriendly.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-allo",
+  fallback: ["system-ui", "sans-serif"],
+});
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-plex-sans" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-plex-mono" });
+
+// Pre-paint: saved choice (localStorage "rr-theme") or the OS preference; admin stays dark. Keeps theme-color and color-scheme in step.
+const THEME_SCRIPT =
+  "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('rr-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(location.pathname.indexOf('/admin')===0)t='dark';d.dataset.theme=t;d.style.colorScheme=t;var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',t==='light'?'#F6F8F7':'#0A1210')})()";
 
 const siteUrl = "https://rupturereport.com";
 const siteName = "Rupture Report";
@@ -53,8 +67,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} bg-bg text-text`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${allo.variable} ${plexSans.variable} ${plexMono.variable}`}>
+      <head>
+        <meta name="theme-color" content="#0A1210" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="bg-bg font-sans text-text">
         {/* Before paint: enable scroll-in chart animations (skipped for reduced motion; undone if JS never hydrates). */}
         <script
           dangerouslySetInnerHTML={{

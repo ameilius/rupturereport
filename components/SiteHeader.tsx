@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import CopyrightYear from "@/components/CopyrightYear";
 import LeagueSwitcher, { MainNavLinks } from "@/components/LeagueSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import XBrandLink from "@/components/XBrandLink";
 import type { League } from "@/lib/leagues";
 
@@ -17,7 +18,15 @@ export function SiteHeader({ league }: { league?: League } = {}) {
             width={427}
             height={64}
             priority
-            className="hidden h-6 w-auto sm:block"
+            className="rr-logo-dark hidden h-6 w-auto sm:block"
+          />
+          <Image
+            src="/brand/logo-horizontal-charcoal-64.png"
+            alt="Rupture Report"
+            width={427}
+            height={64}
+            loading="eager"
+            className="rr-logo-light hidden h-6 w-auto sm:block"
           />
           <Image
             src="/brand/icon-white-64.png"
@@ -25,7 +34,15 @@ export function SiteHeader({ league }: { league?: League } = {}) {
             width={64}
             height={64}
             priority
-            className="h-7 w-auto sm:hidden"
+            className="rr-logo-dark h-7 w-auto sm:hidden"
+          />
+          <Image
+            src="/brand/icon-charcoal-64.png"
+            alt="Rupture Report"
+            width={64}
+            height={64}
+            loading="eager"
+            className="rr-logo-light h-7 w-auto sm:hidden"
           />
         </Link>
         <Suspense fallback={<nav aria-label="League" className="rr-sw"><Link href="/">NFL</Link><Link href="/nba">NBA</Link></nav>}>
@@ -36,6 +53,7 @@ export function SiteHeader({ league }: { league?: League } = {}) {
             <MainNavLinks league={league} />
           </Suspense>
           <Link href="/contact" className="text-muted hover:text-text">Contact</Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
@@ -56,8 +74,9 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.6fr_3fr] md:gap-12">
           <div className="max-w-xs">
             <Link href="/" aria-label="Rupture Report home" className="inline-flex items-center gap-3">
-              <Image src="/brand/icon-white-64.png" alt="" width={64} height={64} className="h-8 w-auto" />
-              <span className="font-semibold tracking-wide text-text">Rupture Report</span>
+              <Image src="/brand/icon-white-64.png" alt="" width={64} height={64} className="rr-logo-dark h-8 w-auto" />
+              <Image src="/brand/icon-charcoal-64.png" alt="" width={64} height={64} className="rr-logo-light h-8 w-auto" />
+              <span className="font-display text-lg font-semibold text-text">Rupture Report</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Tracking every ACL and Achilles tear, league by league: NFL and NBA, from injury to return.

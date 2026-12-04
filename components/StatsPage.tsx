@@ -10,9 +10,9 @@ import { CountUp } from "@/components/StatStrip";
 import TrackEvent from "@/components/TrackEvent";
 import AdSlot from "@/components/AdSlot";
 
-const TEAL = "#14B8A6";
-const AMB = "#F59E0B";
-const MUT = "#8B98A5";
+const TEAL = "var(--color-teal)";
+const AMB = "var(--color-amber)";
+const MUT = "var(--color-muted)";
 
 const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, "\\u003c") });
 const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
@@ -54,7 +54,7 @@ function Legend({ cumulative }: { cumulative?: boolean }) {
     <div className="st-leg">
       <span><b style={{ background: TEAL }} />ACL</span>
       <span><b style={{ background: AMB }} />Achilles</span>
-      {cumulative && <span><b style={{ background: "#E6EDF3", height: 2, verticalAlign: 3 }} />Cumulative</span>}
+      {cumulative && <span><b style={{ background: "var(--color-text)", height: 2, verticalAlign: 3 }} />Cumulative</span>}
     </div>
   );
 }
@@ -79,7 +79,7 @@ function SeriesChart({ series, gran }: { series: SeriesBucket[]; gran: "week" | 
         const y = H - pb - (k / mx) * ch;
         return (
           <g key={k}>
-            <line x1={pl} x2={W - 10} y1={y} y2={y} stroke="#1F2933" />
+            <line x1={pl} x2={W - 10} y1={y} y2={y} stroke="var(--color-border)" />
             <text x={pl - 6} y={y + 4} fill={MUT} fontSize="10" textAnchor="end">{k}</text>
           </g>
         );
@@ -99,9 +99,9 @@ function SeriesChart({ series, gran }: { series: SeriesBucket[]; gran: "week" | 
       })}
       {pts.length > 0 && (
         <>
-          <polyline className="rr-draw" pathLength={1} points={pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")} fill="none" stroke="#E6EDF3" strokeWidth="2" />
-          <circle cx={last[0]} cy={last[1]} r="4" fill="#E6EDF3" />
-          <text x={last[0] - 8} y={last[1] - 8} fill="#E6EDF3" fontSize="11" textAnchor="end" fontWeight="700">
+          <polyline className="rr-draw" pathLength={1} points={pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")} fill="none" stroke="var(--color-text)" strokeWidth="2" />
+          <circle cx={last[0]} cy={last[1]} r="4" fill="var(--color-text)" />
+          <text x={last[0] - 8} y={last[1] - 8} fill="var(--color-text)" fontSize="11" textAnchor="end" fontWeight="700">
             {series.at(-1)!.cumulative} total (line: own scale)
           </text>
         </>
@@ -230,7 +230,7 @@ export default async function StatsPage({ league }: { league: League }) {
               (practice-field surfaces are rarely reported).
             </p>
             <div className="st-na">
-              <b style={{ color: "#E6EDF3" }}>Per-game rate · not shown yet.</b> A rate needs games played on each surface (the {s.label} schedule by
+              <b style={{ color: "var(--color-text)" }}>Per-game rate · not shown yet.</b> A rate needs games played on each surface (the {s.label} schedule by
               venue), which the database doesn&apos;t store. Raw counts aren&apos;t rates: they don&apos;t account for how many games each surface hosted.
             </div>
           </section>
@@ -261,7 +261,7 @@ export default async function StatsPage({ league }: { league: League }) {
               <div key={x.stage} className="st-row">
                 <span>{x.label}</span>
                 <div className="st-bar rr-grow" style={{ width: `${Math.max((x.count / Math.max(n, 1)) * 100, 4).toFixed(1)}%` }}>
-                  <i style={{ width: "100%", background: x.stage === "diagnosis" ? "#3b4a58" : TEAL }} />
+                  <i style={{ width: "100%", background: x.stage === "diagnosis" ? "color-mix(in srgb, var(--color-muted) 45%, transparent)" : TEAL }} />
                 </div>
                 <span className="st-num"><b>{x.count}</b></span>
               </div>
@@ -400,8 +400,8 @@ export default async function StatsPage({ league }: { league: League }) {
 export function StatsSkeleton() {
   return (
     <div aria-busy="true" className="animate-pulse">
-      <div className="h-4 w-48 rounded bg-white/5" />
-      <div className="mt-3 h-10 w-72 rounded bg-white/5" />
+      <div className="h-4 w-48 rounded bg-border/40" />
+      <div className="mt-3 h-10 w-72 rounded bg-border/40" />
       <div className="st-kpis mt-8">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="st-kpi h-24" />)}</div>
       <div className="st-card mt-4 h-72" />
     </div>

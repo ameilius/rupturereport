@@ -82,21 +82,21 @@ export default function StatStrip({ stats }: { stats: StatItem[] }) {
   // Bento: the first stat is the hero tile (display-size number, own surface step);
   // the rest support it. Tiles rise in reading order, 90ms apart.
   return (
-    <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
+    <dl className="rr-strip mt-6 grid grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
       {stats.map((x, i) => {
         const hero = i === 0;
         return (
           <div
             key={x.label}
             style={{ animationDelay: `${i * 90}ms` }}
-            className={`rr-tile glass lift flex flex-col rounded-xl border p-3 sm:p-4 ${hero ? "stat-hero col-span-2 lg:col-span-1" : ""}`}
+            className={`rr-tile flex min-w-0 flex-col p-3 sm:p-4 ${hero ? "stat-hero col-span-2 lg:col-span-1" : ""}`}
           >
-            <dt className="text-xs uppercase tracking-wider text-muted">{x.label}</dt>
-            <dd className={`mt-1 flex items-center gap-2 whitespace-nowrap font-bold leading-none ${hero ? "text-5xl sm:text-6xl" : "text-3xl"} ${x.tone ?? ""}`}>
+            <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{x.label}</dt>
+            <dd className={`mt-2 flex items-center gap-2 whitespace-nowrap font-display font-[560] leading-none tracking-[-0.03em] ${hero ? "text-6xl sm:text-7xl" : "text-4xl sm:text-5xl"} ${x.tone ?? ""}`}>
               <CountUp value={x.value} num={x.num} suffix={x.suffix} />
               {x.icon && <InjuryBodyIcon type={x.icon} size={hero ? 40 : 28} decorative />}
             </dd>
-            {x.sub && <dd className="mt-1.5 text-xs text-muted">{x.sub}</dd>}
+            {x.sub && <dd className="mt-2 font-mono text-[11px] leading-snug text-muted">{x.sub}</dd>}
             {x.spark && (
               <dd className="mt-auto">
                 <Sparkline {...x.spark} />

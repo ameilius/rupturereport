@@ -62,8 +62,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
   }
 
   const shareProps = { url: pageUrl || SITE_URL, title: `${pageTitle} | Rupture Report`, text: description };
-  const grad = "bg-gradient-to-r from-teal to-rupture bg-clip-text text-transparent";
-  const renderHeader = (extra?: { updated: string | null }) => (
+    const renderHeader = (extra?: { updated: string | null }) => (
     <header className="hero relative isolate pb-2">
       <div aria-hidden="true" className={`hero-bg${league === "NBA" ? " hero-bg--nba" : ""} pointer-events-none absolute -inset-x-6 -top-10 -z-10 h-[150%]`} />
       <div className="flex items-center justify-between gap-3">
@@ -80,11 +79,16 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
         </div>
         <ShareButton {...shareProps} compact />
       </div>
-      <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">
+      <h1 className="mt-3 text-balance text-4xl leading-[1.05] sm:text-6xl">
         {isCurrent ? <>{league} </> : <>{label} {league} </>}
-        <span className={grad}>ACL</span> &amp; <span className={grad}>Achilles</span>{" "}
+        <span className="text-teal">ACL</span> &amp; <span className="text-amber">Achilles</span>{" "}
         {isCurrent ? "Tear Tracker" : carryOnly ? <>Tears: Still Recovering in {fromLabel}</> : "Tears"}
       </h1>
+      <svg className="rr-ecg mt-3" viewBox="0 0 880 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 20H250l8 0 6-6 6 6H330l6 6 8-22 8 26 7-10H470" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path d="M500 20H880" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2 6" opacity=".45" vectorEffect="non-scaling-stroke" />
+        <circle cx="484" cy="20" r="3" fill="currentColor" />
+      </svg>
       <p className="mt-3 text-muted">
         {carryOnly ? (
           <>
@@ -151,9 +155,9 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
   const wk = weeklySeries(rows, isCurrent ? new Date() : new Date(0));
   const span = wk ? `per week since ${formatDate(wk.start)}` : "";
   const stats: StatItem[] = [
-    { label: carryOnly ? "Carryover tears" : "Tracked tears", value: String(s.total), num: s.total, spark: wk ? { data: wk.total, color: "#E6EDF3", title: `All tears ${span}` } : undefined },
-    { label: "ACL", value: String(s.acl), num: s.acl, tone: "text-teal", icon: "ACL", spark: wk ? { data: wk.acl, color: "#14B8A6", title: `ACL tears ${span}` } : undefined },
-    { label: "Achilles", value: String(s.achilles), num: s.achilles, tone: "text-amber", icon: "Achilles", spark: wk ? { data: wk.achilles, color: "#F59E0B", title: `Achilles tears ${span}` } : undefined },
+    { label: carryOnly ? "Carryover tears" : "Tracked tears", value: String(s.total), num: s.total, spark: wk ? { data: wk.total, color: "var(--color-rupture)", title: `All tears ${span}` } : undefined },
+    { label: "ACL", value: String(s.acl), num: s.acl, tone: "text-teal", icon: "ACL", spark: wk ? { data: wk.acl, color: "var(--color-teal)", title: `ACL tears ${span}` } : undefined },
+    { label: "Achilles", value: String(s.achilles), num: s.achilles, tone: "text-amber", icon: "Achilles", spark: wk ? { data: wk.achilles, color: "var(--color-amber)", title: `Achilles tears ${span}` } : undefined },
     nba
       ? {
           label: "In-game",
