@@ -1,6 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { contrast, initials, isCustomUpload, localImage, teamColors, textOn } from "@/lib/images";
@@ -10,13 +8,16 @@ import { STAGE_LABELS, formatInjuryType, getPlayerBySlug } from "@/lib/players";
 import { seasonLabel, type League } from "@/lib/leagues";
 import { tearContext, tearSide } from "@/lib/tear-context";
 import { TRACK, trackIndex } from "@/lib/recovery";
+import { OG, ogAssets, ogCacheHeaders } from "@/lib/og-assets";
+import { OgDiamonds, OgHeader, OgShell, TickMarks, display, mono } from "@/lib/og-chrome";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const ogSize = { width: 1200, height: 630 };
 
-/** Shared player share card (NFL and NBA). The NBA variant adds a league pill and uses the team accent for the headshot border. */
+/** Shared player share card (NFL and NBA). Chart identity, Allo display, dark only. */
 export async function renderPlayerOg(slug: string, league: League = "NFL") {
   const size = ogSize;
-  const nba = league === "NBA";
   await connection();
 
   let name = slug
@@ -38,9 +39,7 @@ export async function renderPlayerOg(slug: string, league: League = "NFL") {
     const data = await getPlayerBySlug(slug, league);
     if (data) {
       name = data.player.fullName;
-      team = [data.player.position, data.player.team?.name]
-        .filter(Boolean)
-        .join(" · ");
+      team = [data.player.position, data.player.team?.name].filter(Boolean).join(" · ");
       teamAbbr = data.player.team?.abbreviation ?? null;
       headshotPath = data.player.headshotPath;
       logoPath = data.player.team?.logoPath ?? null;
@@ -74,198 +73,127 @@ export async function renderPlayerOg(slug: string, league: League = "NFL") {
       return null;
     }
   }
-  const [headshotSrc, logoSrc] = await Promise.all([dataUrl(headshotPath), dataUrl(logoPath)]);
+  const [{ fonts, logo: brandLogo, icon }, headshotSrc, teamLogoSrc] = await Promise.all([
+    ogAssets(),
+    dataUrl(headshotPath),
+    dataUrl(logoPath),
+  ]);
   const [primary, secondary] = teamColors(teamAbbr, league);
-  const accent = contrast(primary, "#121821") >= contrast(secondary, "#121821") ? primary : secondary;
-
-  let iconSrc: string | null = null;
-  try {
-    const buf = await readFile(join(process.cwd(), "public/brand/icon-white-128.png"));
-    iconSrc = `data:image/png;base64,${buf.toString("base64")}`;
-  } catch {
-    // icon optional
-  }
+  const accent = contrast(primary, OG.surface) >= contrast(secondary, OG.surface) ? primary : secondary;
+  const badgeColor = isAch ? OG.amber : OG.teal;
+  const nameSize = name.length <= 13 ? 84 : name.length <= 18 ? 70 : 58;
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#0B0F14",
-          color: "#E6EDF3",
-          padding: "64px 72px",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {iconSrc ? (
-            <img src={iconSrc} width={44} height={47} alt="" />
-          ) : (
-            <div style={{ width: 20, height: 20, borderRadius: 10, background: "#14B8A6" }} />
-          )}
-          <div
-            style={{
-              fontSize: 30,
-              fontWeight: 700,
-              letterSpacing: 2,
-              color: "#14B8A6",
-            }}
-          >
-            RUPTURE REPORT
-          </div>
-                      <div
-              style={{
-                display: "flex",
-                fontSize: 24,
-                fontWeight: 800,
-                letterSpacing: 2,
-                color: "#E6EDF3",
-                padding: "4px 16px",
-                borderRadius: 999,
-                border: `3px solid ${nba ? accent : "#14B8A6"}`,
-              }}
-            >
-              {league}
-            </div>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40 }}>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-                flexShrink: 0,
-                whiteSpace: "nowrap",
-                fontSize: 28,
-                fontWeight: 800,
-                letterSpacing: 2,
-                padding: "6px 20px",
-                borderRadius: 999,
-                color: isAch ? "#F59E0B" : "#14B8A6",
-                background: isAch ? "rgba(245,158,11,0.15)" : "rgba(20,184,166,0.15)",
-                border: `2px solid ${isAch ? "rgba(245,158,11,0.45)" : "rgba(20,184,166,0.45)"}`,
-              }}
-            >
-              <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: isAch ? "#F59E0B" : "#14B8A6" }} />
-              {injury}
-            </div>
-            {ctx || seasonText ? (
-              <div style={{ display: "flex", whiteSpace: "nowrap", fontSize: 30, fontWeight: 600, color: "#C9D3DC" }}>{ctx ?? seasonText}</div>
-            ) : null}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: name.length <= 13 ? 92 : name.length <= 18 ? 76 : 64,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              marginTop: 12,
-            }}
-          >
-            {name}
-          </div>
-          {team ? (
-            <div
-              style={{
-                display: "flex",
-                fontSize: 36,
-                alignItems: "center",
-                color: "#8B98A5",
-                marginTop: 16,
-              }}
-            >
-              {logoSrc ? (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: 28, background: "rgba(241,245,249,0.92)", marginRight: 16 }}>
-                  <img src={logoSrc} width={40} height={40} alt="" />
+      <OgShell>
+        <OgHeader logoSrc={brandLogo} iconSrc={icon} league={league} />
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, marginRight: 36, minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  padding: "6px 14px",
+                  border: `1px solid ${badgeColor}`,
+                  color: badgeColor,
+                  fontSize: 20,
+                  letterSpacing: 1.8,
+                  ...mono,
+                }}
+              >
+                <div style={{ display: "flex", width: 8, height: 8, background: badgeColor, marginRight: 10 }} />
+                {injury}
+              </div>
+              {ctx || seasonText ? (
+                <div style={{ display: "flex", marginLeft: 16, fontSize: 24, color: OG.muted, ...mono }}>
+                  {ctx ?? seasonText}
                 </div>
               ) : null}
-              {team}
             </div>
-          ) : null}
-          {bio ? (
-            <div
-              style={{
-                display: "flex",
-                alignSelf: "flex-start",
-                fontSize: 30,
-                fontWeight: 600,
-                color: "#E6EDF3",
-                marginTop: 18,
-                padding: "8px 18px",
-                borderRadius: 10,
-                background: "#121821",
-                borderLeft: `6px solid ${accent}`,
-              }}
-            >
-              {bio}
+            <div style={{ display: "flex", fontSize: nameSize, lineHeight: 1.05, letterSpacing: -2, marginTop: 14, ...display }}>
+              {name}
             </div>
-          ) : null}
-        </div>
+            {team ? (
+              <div style={{ display: "flex", alignItems: "center", fontSize: 28, color: OG.muted, marginTop: 14, ...display }}>
+                {teamLogoSrc ? (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: 48,
+                      height: 48,
+                      background: "rgba(241,245,249,0.92)",
+                      marginRight: 14,
+                    }}
+                  >
+                    <img src={teamLogoSrc} width={36} height={36} alt="" />
+                  </div>
+                ) : null}
+                {team}
+              </div>
+            ) : null}
+            {bio ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignSelf: "flex-start",
+                  fontSize: 26,
+                  color: OG.ink,
+                  marginTop: 16,
+                  padding: "8px 16px",
+                  background: OG.surface,
+                  border: `1px solid ${OG.border}`,
+                  borderLeft: `4px solid ${accent}`,
+                  ...display,
+                }}
+              >
+                {bio}
+              </div>
+            ) : null}
+          </div>
+
           {headshotSrc ? (
-            <img
-              src={headshotSrc}
-              width={260}
-              height={260}
-              alt=""
-              style={{ borderRadius: 130, border: `6px solid ${nba ? accent : "#14B8A6"}`, background: "#121821" }}
-            />
+            <div style={{ display: "flex", position: "relative", border: `1px solid ${OG.ink}`, padding: 6, background: OG.surface }}>
+              <TickMarks size={12} weight={2} />
+              <img src={headshotSrc} width={248} height={248} alt="" style={{ objectFit: "cover" }} />
+            </div>
           ) : (
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                position: "relative",
                 width: 260,
                 height: 260,
-                borderRadius: 130,
                 background: primary,
                 color: textOn(primary),
-                fontSize: 104,
-                fontWeight: 800,
-                border: `6px solid ${nba ? accent : secondary}`,
+                fontSize: 96,
+                border: `1px solid ${OG.ink}`,
+                ...display,
               }}
             >
+              <TickMarks size={12} weight={2} />
               {initials(name)}
             </div>
           )}
         </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "2px solid #1F2933",
-            paddingTop: 28,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", fontSize: 32 }}>
-            <span style={{ color: "#8B98A5", marginRight: 12 }}>
-              Current stage:
-            </span>
-            <span style={{ color: "#14B8A6", fontWeight: 700 }}>{stage}</span>
-            {step >= 0 ? (
-              <div style={{ display: "flex", alignItems: "center", marginLeft: 22 }}>
-                {TRACK.map((t, k) => (
-                  <div key={t.key} style={{ display: "flex", alignItems: "center" }}>
-                    {k > 0 ? <div style={{ display: "flex", width: 22, height: 4, background: k <= step ? "#14B8A6" : "#1F2933" }} /> : null}
-                    <div style={{ display: "flex", width: 16, height: 16, borderRadius: 8, background: k <= step ? "#14B8A6" : "#1F2933", border: k === step ? "3px solid #99F6E4" : "3px solid transparent" }} />
-                  </div>
-                ))}
-              </div>
-            ) : null}
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8 }}>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <div style={{ display: "flex", fontSize: 20, color: OG.muted, letterSpacing: 1.4, ...mono }}>CURRENT STAGE</div>
+            <div style={{ display: "flex", fontSize: 28, color: step === TRACK.length - 1 ? OG.teal : OG.rupture, marginLeft: 14, ...display }}>
+              {stage}
+            </div>
+            {step >= 0 ? <OgDiamonds step={step} /> : null}
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#8B98A5" }}>
-            rupturereport.com
-          </div>
+          <div style={{ display: "flex", fontSize: 20, color: OG.muted, letterSpacing: 0.4, ...mono }}>rupturereport.com</div>
         </div>
-      </div>
+      </OgShell>
     ),
-    size,
+    { ...size, fonts, headers: ogCacheHeaders },
   );
 }

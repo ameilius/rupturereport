@@ -28,9 +28,10 @@ export const leagueOgImage = (league: League, v?: string | null) => ({
   alt: `Rupture Report — ${league} ACL & Achilles Tear Tracker`,
 });
 
-/** Back-compat names. */
-export const defaultOgImage = leagueOgImage("NFL");
-export const nbaOgImage = leagueOgImage("NBA");
+/** Style generation for pages without live counts (about, contact, …). Bump with the hash prefixes when the chrome changes. */
+export const OG_STYLE = "c1";
+export const defaultOgImage = leagueOgImage("NFL", OG_STYLE);
+export const nbaOgImage = leagueOgImage("NBA", OG_STYLE);
 
 export const statsOgImage = (league: League, v?: string | null) => ({
   url: withV(league === "NBA" ? "/nba/stats/opengraph-image" : "/stats/opengraph-image", v),
@@ -41,13 +42,13 @@ export const statsOgImage = (league: League, v?: string | null) => ({
 
 /** Version for league/stats cards from the live counts they print. */
 export function leagueOgVersion(s: { total: number; acl: number; achilles: number; season: number; updated: string | null }): string {
-  return ogHash(["l2", s.season, s.total, s.acl, s.achilles, s.updated]);
+  return ogHash(["c1", s.season, s.total, s.acl, s.achilles, s.updated]);
 }
 
 export function playerOgImage(d: PlayerDetail, league: League) {
   const i = d.injuries[0];
   const v = ogHash([
-    "p3",
+    "c1",
     d.player.fullName,
     d.player.team?.abbreviation,
     d.player.position,

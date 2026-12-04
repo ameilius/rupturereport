@@ -1,6 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { getSeasonInfo } from "@/lib/seasons";
@@ -9,6 +6,8 @@ import { getLeagueStats } from "@/lib/stats";
 import { leagueOgVersion } from "@/lib/og";
 import { seasonLabel, type League } from "@/lib/leagues";
 import { formatUpdatedET } from "@/lib/format";
+import { OG, ogAssets, ogCacheHeaders } from "@/lib/og-assets";
+import { OgEcg, OgHeader, OgShell, OgStrip, display, mono } from "@/lib/og-chrome";
 
 export interface LeagueSummary {
   season: number;
@@ -41,31 +40,9 @@ export async function liveLeagueOgVersion(league: League): Promise<string | null
   }
 }
 
-const TEAL = "#14B8A6";
-const AMBER = "#F59E0B";
-const MUTED = "#8B98A5";
-
-async function icon(): Promise<string | null> {
-  try {
-    const buf = await readFile(join(process.cwd(), "public/brand/icon-white-128.png"));
-    return `data:image/png;base64,${buf.toString("base64")}`;
-  } catch {
-    return null;
-  }
-}
-
-function Kpi({ n, label, color }: { n: number; label: string; color: string }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", paddingRight: 44, marginRight: 44, borderRight: "2px solid #1F2933" }}>
-      <div style={{ display: "flex", fontSize: 88, fontWeight: 900, lineHeight: 1, color }}>{String(n)}</div>
-      <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: MUTED, marginTop: 10 }}>{label}</div>
-    </div>
-  );
-}
-
 /**
  * League hub ("/", "/nba") and stats ("/stats", "/nba/stats") share cards: one design for both leagues, with live
- * current-season counts. Same header as the player cards (icon, RUPTURE REPORT, league pill).
+ * current-season counts. Chart identity, Allo display, dark only.
  */
 export async function leagueOgResponse(league: League, kind: "hub" | "stats") {
   await connection();
@@ -83,7 +60,7 @@ export async function leagueOgResponse(league: League, kind: "hub" | "stats") {
   } catch {
     s = null; // DB unavailable: card without numbers
   }
-  const iconSrc = await icon();
+  const { fonts, logo, icon, ecg } = await ogAssets();
   const label = s ? seasonLabel(league, s.season) : null;
   const max = Math.max(1, ...series.map((b) => b.acl + b.achilles));
   const path = `rupturereport.com${nba ? "/nba" : ""}${kind === "stats" ? "/stats" : ""}`;
@@ -98,63 +75,59 @@ export async function leagueOgResponse(league: League, kind: "hub" | "stats") {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0B0F14", color: "#E6EDF3", padding: "56px 72px", fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {iconSrc ? <img src={iconSrc} width={44} height={47} alt="" /> : <div style={{ width: 20, height: 20, borderRadius: 10, background: TEAL }} />}
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 700, letterSpacing: 2, color: TEAL }}>RUPTURE REPORT</div>
-          <div style={{ display: "flex", fontSize: 24, fontWeight: 800, letterSpacing: 2, padding: "4px 16px", borderRadius: 999, border: `3px solid ${TEAL}` }}>{league}</div>
-          {label ? <div style={{ display: "flex", marginLeft: "auto", fontSize: 26, fontWeight: 700, color: MUTED }}>{`${label} season`}</div> : null}
-        </div>
+      <OgShell>
+        <OgHeader logoSrc={logo} iconSrc={icon} league={league} right={label ? `${label} season` : null} />
 
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", maxWidth: kind === "stats" && series.length > 1 ? 620 : 980 }}>
             {kind === "stats" ? (
-              <div style={{ display: "flex", fontSize: 80, fontWeight: 800, lineHeight: 1.05 }}>
-                <span>{`${league}\u00a0`}</span>
-                <span style={{ color: TEAL }}>Tear Stats</span>
+              <div style={{ display: "flex", fontSize: 72, lineHeight: 1.05, letterSpacing: -2, ...display }}>
+                {`${league} Tear Stats`}
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ display: "flex", fontSize: 80, fontWeight: 800, lineHeight: 1.05 }}>{`${league} ACL & Achilles`}</div>
-                <div style={{ display: "flex", fontSize: 80, fontWeight: 800, lineHeight: 1.05, color: TEAL }}>Tear Tracker</div>
+                <div style={{ display: "flex", fontSize: 70, lineHeight: 1.05, letterSpacing: -2, ...display }}>
+                  <span>{`${league} `}</span>
+                  <span style={{ color: OG.teal }}>ACL</span>
+                  <span>{" & "}</span>
+                  <span style={{ color: OG.amber }}>Achilles</span>
+                </div>
+                <div style={{ display: "flex", fontSize: 70, lineHeight: 1.05, letterSpacing: -2, ...display }}>Tear Tracker</div>
               </div>
             )}
-            <div style={{ display: "flex", fontSize: 30, color: MUTED, marginTop: 16 }}>{sub}</div>
+            {kind === "hub" ? <OgEcg src={ecg} /> : null}
+            <div style={{ display: "flex", fontSize: 26, color: OG.muted, marginTop: kind === "hub" ? 8 : 16, ...display }}>{sub}</div>
           </div>
           {kind === "stats" && series.length > 1 ? (
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 190, paddingBottom: 4, borderBottom: "2px solid #1F2933" }}>
-              {series.map((b, i) => (
-                <div key={i} style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", width: 18, height: 186 }}>
-                  {b.achilles ? <div style={{ display: "flex", height: Math.round((b.achilles / max) * 186), background: AMBER, borderRadius: b.acl ? "3px 3px 0 0" : 3 }} /> : null}
-                  {b.acl ? <div style={{ display: "flex", height: Math.round((b.acl / max) * 186), background: TEAL, borderRadius: b.achilles ? 0 : "3px 3px 0 0" }} /> : null}
-                  {!b.acl && !b.achilles ? <div style={{ display: "flex", height: 3, background: "#1F2933" }} /> : null}
-                </div>
-              ))}
+            <div style={{ display: "flex", alignItems: "flex-end", height: 168, paddingBottom: 0, borderBottom: `1px solid ${OG.border}`, marginLeft: 24 }}>
+              {series.map((b, i) => {
+                const hAch = Math.round((b.achilles / max) * 160);
+                const hAcl = Math.round((b.acl / max) * 160);
+                return (
+                  <div key={i} style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", width: 16, height: 160, marginLeft: i === 0 ? 0 : 6 }}>
+                    {b.achilles ? <div style={{ display: "flex", height: Math.max(hAch, 2), background: OG.amber }} /> : null}
+                    {b.acl ? <div style={{ display: "flex", height: Math.max(hAcl, 2), background: OG.teal }} /> : null}
+                    {!b.acl && !b.achilles ? <div style={{ display: "flex", height: 2, background: OG.border }} /> : null}
+                  </div>
+                );
+              })}
             </div>
           ) : null}
         </div>
 
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", borderTop: "2px solid #1F2933", paddingTop: 26 }}>
-          {s ? (
-            <div style={{ display: "flex" }}>
-              <Kpi n={s.total} label={s.total === 1 ? "TEAR" : "TEARS"} color="#E6EDF3" />
-              <Kpi n={s.acl} label="ACL" color={TEAL} />
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ display: "flex", fontSize: 88, fontWeight: 900, lineHeight: 1, color: AMBER }}>{String(s.achilles)}</div>
-                <div style={{ display: "flex", fontSize: 22, fontWeight: 700, letterSpacing: 3, color: MUTED, marginTop: 10 }}>ACHILLES</div>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: 20 }}>
+          {s ? <OgStrip total={s.total} acl={s.acl} achilles={s.achilles} /> : <div style={{ display: "flex" }} />}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", marginLeft: 24, marginBottom: 6 }}>
+            {s?.updated ? (
+              <div style={{ display: "flex", fontSize: 18, color: OG.muted, marginBottom: 6, letterSpacing: 0.5, ...mono }}>
+                {`Updated ${formatUpdatedET(s.updated)}`}
               </div>
-            </div>
-          ) : (
-            <div style={{ display: "flex" }} />
-          )}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", fontSize: 26, color: MUTED }}>
-            {s?.updated ? <div style={{ display: "flex", fontSize: 22, marginBottom: 6 }}>{`Updated ${formatUpdatedET(s.updated)}`}</div> : null}
-            <div style={{ display: "flex" }}>{path}</div>
+            ) : null}
+            <div style={{ display: "flex", fontSize: 20, color: OG.muted, letterSpacing: 0.4, ...mono }}>{path}</div>
           </div>
         </div>
-      </div>
+      </OgShell>
     ),
-    // URLs carry ?v=<hash of these numbers>, so a short shared-cache window is plenty.
-    { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" } },
+    { width: 1200, height: 630, fonts, headers: ogCacheHeaders },
   );
 }
