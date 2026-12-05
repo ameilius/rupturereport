@@ -4,6 +4,7 @@ import { getCarryover, getTrackerRows, type TrackerRow } from "@/lib/tracker";
 import { getSeasonInfo } from "@/lib/seasons";
 import { cfg, seasonLabel, type League } from "@/lib/leagues";
 import { STAGE_LABELS, STAGE_ORDER, type Stage } from "@/lib/players";
+import { SURGERY_DATE_NOT_REPORTED } from "@/lib/recovery";
 
 /** One ACL/Achilles split row (every breakdown on the stats page uses this shape). */
 export interface Split {
@@ -78,11 +79,13 @@ async function extras(ids: number[]): Promise<Map<number, Extra>> {
   if (!ids.length) return new Map();
   const [rows] = await pool.query<RowDataPacket[]>(
     `SELECT i.id, p.dob, i.severity_notes,
-            (SELECT MIN(u.update_date) FROM progress_updates u WHERE u.injury_id = i.id AND u.stage = 'surgery') surgery,
+            (SELECT MIN(u.update_date) FROM progress_updates u
+              WHERE u.injury_id = i.id AND u.stage = 'surgery'
+                AND (u.notes IS NULL OR u.notes NOT LIKE ?)) surgery,
             (SELECT COUNT(*) FROM injuries x WHERE x.player_id = i.player_id) tears
        FROM injuries i JOIN players p ON p.id = i.player_id
       WHERE i.id IN (?)`,
-    [ids],
+    [`%${SURGERY_DATE_NOT_REPORTED}%`, ids],
   );
   return new Map(
     rows.map((r) => [

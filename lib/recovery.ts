@@ -14,14 +14,27 @@ export function trackIndex(stage: string | null | undefined): number {
   return TRACK.findIndex((t) => (t.stages as readonly string[]).includes(stage));
 }
 
+/**
+ * Notes phrase that marks a surgery-stage update as "stage known, calendar
+ * date of surgery unknown." Used so a report-dated Surgery update can move
+ * current stage without counting toward days-from-tear-to-surgery or filling
+ * the stepper date.
+ */
+export const SURGERY_DATE_NOT_REPORTED = "The surgery date was not reported.";
+
+export function surgeryDateKnown(u: { stage: string; notes?: string | null }): boolean {
+  return u.stage !== "surgery" || !(u.notes ?? "").includes(SURGERY_DATE_NOT_REPORTED);
+}
+
 /** Earliest known date per track step from progress updates (after the most recent re-injury). */
-export function trackDates(updates: { stage: string; updateDate: string | null }[]): (string | null)[] {
+export function trackDates(updates: { stage: string; updateDate: string | null; notes?: string | null }[]): (string | null)[] {
   const lastRe = updates.map((u) => u.stage).lastIndexOf("reinjured");
   const relevant = lastRe >= 0 ? updates.slice(lastRe) : updates;
   const out: (string | null)[] = TRACK.map(() => null);
   for (const u of relevant) {
     const i = trackIndex(u.stage);
-    if (i >= 0 && u.updateDate && (!out[i] || u.updateDate < out[i]!)) out[i] = u.updateDate;
+    const date = surgeryDateKnown(u) ? u.updateDate : null;
+    if (i >= 0 && date && (!out[i] || date < out[i]!)) out[i] = date;
   }
   return out;
 }
