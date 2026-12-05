@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Pointer devices only: don't leave hover styles sticky on touch. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /* ---------- Design tokens ("Chart" identity). Dark is the default; [data-theme="light"] overrides. ----------
    teal = ACL, amber = Achilles, rupture = signal red. Light values meet WCAG AA as text on bg/surface. */
 @theme {
@@ -18,7 +27,9 @@
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-display: var(--font-allo), system-ui, sans-serif;
 
-  /* Hairline, near-square cards (pills keep rounded-full). */
+  /* Hairline, near-square cards (chips use rounded-sm). */
+  --radius: 2px;
+  --radius-sm: 2px;
   --radius-md: 2px;
   --radius-lg: 2px;
   --radius-xl: 2px;
@@ -44,19 +55,35 @@ html {
   background: var(--color-bg);
   color: var(--color-text);
   color-scheme: dark;
+  scroll-padding-top: calc(var(--rr-header, 3.5rem) + 0.75rem);
 }
 html[data-theme="light"] { color-scheme: light; }
 
 /* Type roles: Allo for headlines, player names and big numbers; Plex Mono for small uppercase labels. */
-h1, h2, .font-display { font-family: var(--font-display); font-synthesis: none; letter-spacing: -0.025em; }
+h1, h2, h3, .font-display { font-family: var(--font-display); font-synthesis: none; letter-spacing: -0.025em; }
 h1 { font-weight: 650; letter-spacing: -0.035em; }
 .uppercase.tracking-wider, .uppercase.tracking-widest, .uppercase.tracking-wide { font-family: var(--font-mono); font-weight: 500; }
+/* Public section titles; uppercase / stats h2s stay small mono labels. */
+.site-texture h2:not(.uppercase):not(.st-h2):not(.sr-only) {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.site-texture h2.uppercase { letter-spacing: 0.08em; }
+.site-texture h3 { font-family: var(--font-display); font-synthesis: none; }
 .tabular-nums { font-variant-numeric: tabular-nums lining-nums; }
 
 /* Header theme toggle + logo swap (both icons/logos render; CSS shows the one for the active theme). */
-.rr-theme { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--color-border); color: var(--color-text); background: transparent; cursor: pointer; transition: border-color .15s, color .15s; }
-.rr-theme:hover { border-color: var(--color-text); }
+.rr-theme { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); color: var(--color-text); background: transparent; cursor: pointer; transition: border-color .15s, color .15s; }
+@media (hover: hover) {
+  .rr-theme:hover { border-color: var(--color-text); }
+}
 .rr-theme:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+.rr-logo { min-height: 44px; min-width: 44px; }
+.rr-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+html.rr-theme-switching, html.rr-theme-switching * { transition: none !important; }
 .rr-i-sun { display: block; }
 .rr-i-moon { display: none; }
 [data-theme="light"] .rr-i-sun { display: none; }
@@ -199,8 +226,10 @@ main { overflow-x: clip; }
 
 /* NFL | NBA league switcher (header). Mobile: wraps under the logo as full-width tabs. */
 .rr-sw { display: inline-flex; align-items: center; gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: 0; background: var(--color-surface); margin-left: 16px; margin-right: auto; position: relative; }
-.rr-sw a { position: relative; z-index: 1; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; padding: 5px 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); text-decoration: none; transition: color .25s ease; }
-.rr-sw a:hover { color: var(--color-text); }
+.rr-sw a { position: relative; z-index: 1; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); text-decoration: none; transition: color .25s ease; }
+@media (hover: hover) {
+  .rr-sw a:hover { color: var(--color-text); }
+}
 .rr-sw a[aria-current="page"] { color: var(--color-bg); }
 /* Sliding highlight: one solid block that glides between NFL and NBA on client navigation. */
 .rr-sw::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--color-text);
@@ -210,7 +239,7 @@ main { overflow-x: clip; }
 .rr-sw a:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 1px; }
 @media (max-width: 639px) {
   .rr-sw { order: 3; margin: 0; }
-  .rr-sw a { padding: 5px 16px; }
+  .rr-sw a { padding: 0 16px; }
 }
 
 /* ---- Stats pages (/stats, /nba/stats) ---- */
@@ -297,7 +326,15 @@ a.st-pl{color:var(--color-text);text-decoration:none;border-bottom:1px dotted va
 .row-accent:focus-within { background-color: color-mix(in srgb, var(--color-teal) 8%, transparent); box-shadow: inset 0 0 0 2px var(--color-teal); }
 
 /* Skeleton shimmer */
-.rr-shim { background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 37%, var(--color-surface) 63%); background-size: 400% 100%; animation: rr-shim 1.4s ease infinite; border-radius: 8px; }
+.rr-shim { background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 37%, var(--color-surface) 63%); background-size: 400% 100%; animation: rr-shim 1.4s ease infinite; border-radius: 2px; }
+
+/* Public-site form controls: 16px text avoids iOS focus zoom; 44px tall tap target. Admin/embeds unchanged. */
+.site-texture input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]),
+.site-texture select,
+.site-texture textarea {
+  font-size: 16px;
+  min-height: 44px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .rr-grow, .rr-grow-x, .rr-rise, .rr-draw, .rr-fill-x, .rr-fill-y, .rr-pop, .rr-halo, .rr-seg, .rr-glow, .rr-shim { animation: none !important; }

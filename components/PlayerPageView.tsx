@@ -112,7 +112,7 @@ function PlayerSkeleton() {
         <div className="min-w-0 flex-1">
           <Shim className="h-8 w-3/4 sm:h-12" />
           <Shim className="mt-3 h-5 w-1/2" />
-          <Shim className="mt-3 h-6 w-40 !rounded-full" />
+          <Shim className="mt-3 h-6 w-40 !rounded-sm" />
           <Shim className="mt-3 h-4 w-32" />
         </div>
       </div>
@@ -156,7 +156,6 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
   const [tp, ts] = teamColors(player.team?.abbreviation ?? null, league);
   // Most visible team colour on the dark background, for thin accents.
   const accent = contrast(tp, "#0B0F14") >= contrast(ts, "#0B0F14") ? tp : ts;
-  const teamLogo = player.team ? localImage(player.team.logoPath) : null;
   const shareType = injuries[0] ? formatInjuryType(injuries[0].injuryType) : "Injury";
   const summaries = injuries.map((i) => injurySentence(playerInjuryFacts(player, i)));
   const headshot = localImage(player.headshotPath);
@@ -270,27 +269,18 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         }}
       />
       <div style={{ "--tp": tp, "--ts": ts, "--accent": accent } as React.CSSProperties}>
-      <header className="relative mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5 overflow-hidden rounded-2xl border border-border p-5 sm:gap-7 sm:p-8"
-        style={{ background: `linear-gradient(115deg, color-mix(in srgb, ${tp} 24%, var(--color-surface)) 0%, var(--color-surface) 48%)`, borderLeft: `4px solid ${tp}` }}>
+      <header className="relative mt-6 flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-8"
+        style={{ borderLeft: `4px solid ${tp}` }}>
         <span aria-hidden="true" className="rr-ticks pointer-events-none absolute inset-0" style={{ backgroundColor: "transparent" }} />
-        {teamLogo && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={teamLogo} alt="" aria-hidden="true"
-            className="pointer-events-none absolute -right-10 top-1/2 h-72 w-72 -translate-y-1/2 object-contain opacity-[0.07] sm:right-4" />
-        )}
         <div className="relative shrink-0">
-          <div aria-hidden="true" className="absolute -inset-6 rounded-full blur-xl"
-            style={{ background: `radial-gradient(circle, ${ts}66 0%, ${ts}00 70%)` }} />
-          <div className="relative rounded-full p-[3px]" style={{ background: `linear-gradient(135deg, ${ts}, ${tp})` }}>
-            <PlayerAvatar
-              name={player.fullName}
-              team={player.team?.abbreviation ?? null}
-              headshotPath={player.headshotPath}
-              size={112}
-              priority
-              league={league}
-            />
-          </div>
+          <PlayerAvatar
+            name={player.fullName}
+            team={player.team?.abbreviation ?? null}
+            headshotPath={player.headshotPath}
+            size={112}
+            priority
+            league={league}
+          />
         </div>
         <div className="relative min-w-0">
         <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
@@ -309,7 +299,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           {[player.position, player.team?.name].filter(Boolean).join(" · ") ||
             league}
           {player.statusNote && (
-            <span className="rounded-full border border-border bg-bg/60 px-2.5 py-0.5 text-xs font-medium text-text/80" data-status-note>
+            <span className="rounded-sm border border-border bg-bg/60 px-2.5 py-0.5 text-xs font-medium text-text/80" data-status-note>
               {player.statusNote}
             </span>
           )}
@@ -322,7 +312,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           const ach = i0.injuryType === "Achilles";
           return (
             <p className="mt-3 flex flex-wrap items-center gap-2 text-sm" data-tear-badge>
-              <span className={`rr-pop inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${ach ? "border-amber/40 bg-amber/15 text-amber" : "border-teal/40 bg-teal/15 text-teal"}`}>
+              <span className={`rr-pop inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${ach ? "border-amber/40 bg-amber/15 text-amber" : "border-teal/40 bg-teal/15 text-teal"}`}>
                 <span className={`h-1.5 w-1.5 rounded-full ${ach ? "bg-amber" : "bg-teal"}`} aria-hidden="true" />
                 {formatInjuryType(i0.injuryType)}{side ? ` · ${side}` : ""}
               </span>
@@ -393,7 +383,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           <InjuryCard injury={injuries[0]} primary league={league} />
           {injuries.length > 1 && (
             <section aria-labelledby="earlier-tears" className="space-y-10">
-              <h2 id="earlier-tears" className="border-l-4 pl-3 text-lg font-semibold" style={{ borderLeftColor: "var(--accent)" }}>
+              <h2 id="earlier-tears" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
                 Earlier tears
               </h2>
               {injuries.slice(1).map((injury) => (
@@ -406,14 +396,14 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
       <AdSlot slot="A" />
       {faq.length > 0 && (
         <section aria-labelledby="player-faq" className="mt-14" data-player-faq>
-          <h2 id="player-faq" className="border-l-4 pl-3 text-lg font-semibold" style={{ borderLeftColor: "var(--accent)" }}>
+          <h2 id="player-faq" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
             {player.fullName} injury FAQ
           </h2>
           <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
             {faq.map((f) => (
               <div key={f.q} className="p-4 sm:p-5">
                 <dt className="font-semibold">{f.q}</dt>
-                <dd className="mt-1.5 text-sm text-muted">{f.a}</dd>
+                <dd className="mt-1.5 text-base text-muted">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -471,10 +461,10 @@ function InjuryCard({ injury, primary = false, league = "NFL" }: { injury: Injur
       style={{ borderLeftColor: "var(--accent)" }}
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${injury.injuryType === "ACL" ? "bg-teal/15 text-teal" : "bg-amber/15 text-amber"}`}>
+        <span className={`rounded-sm px-3 py-1 text-sm font-semibold ${injury.injuryType === "ACL" ? "bg-teal/15 text-teal" : "bg-amber/15 text-amber"}`}>
           {type}
         </span>
-        <h2 id={`injury-${injury.id}`} className="text-xl font-semibold underline decoration-2 underline-offset-8" style={{ textDecorationColor: "var(--accent)" }}>
+        <h2 id={`injury-${injury.id}`} className="text-2xl font-[650] underline decoration-2 underline-offset-8" style={{ textDecorationColor: "var(--accent)" }}>
           {type} tear
           {injury.season != null && <> · {seasonLabel(league, injury.season)} season</>}
           {injury.injuryDate && (
@@ -562,7 +552,7 @@ function RecoveryTimeline({ injury, primary = false }: { injury: Injury; primary
 
   return (
     <section className="mt-8" aria-labelledby={`timeline-${injury.id}`}>
-      <h3 id={`timeline-${injury.id}`} className="border-l-4 pl-3 text-lg font-semibold" style={{ borderLeftColor: "var(--accent)" }}>
+      <h3 id={`timeline-${injury.id}`} className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
         Recovery timeline
       </h3>
       <p className="mt-1 text-sm text-muted">

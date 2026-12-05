@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       <p className="mt-4 text-sm text-muted">Effective {effective}</p>
 
       <section className="mt-8 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">The short version</h2>
+        <h2 className="text-2xl font-[650] text-text">The short version</h2>
         <p>
           {SITE_NAME} tracks ACL and Achilles tears across leagues, currently the NFL and NBA. There are no accounts, sign-ups or
           comments, so we don&apos;t ask you for personal information. Like most websites, we use cookies for traffic
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Analytics (Google Analytics 4)</h2>
+        <h2 className="text-2xl font-[650] text-text">Analytics (Google Analytics 4)</h2>
         <p>
           We use Google Analytics 4 to understand how the site is used: which pages are viewed, how visitors arrive (for
           example from search or social links), and general device, browser and approximate location information. Google
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Advertising (Google AdSense)</h2>
+        <h2 className="text-2xl font-[650] text-text">Advertising (Google AdSense)</h2>
         <p>We use Google AdSense to show ads, which helps keep the site free.</p>
         <ul className="list-disc space-y-2 pl-6">
           <li>Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites.</li>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Visitors in the EEA, UK and Switzerland</h2>
+        <h2 className="text-2xl font-[650] text-text">Visitors in the EEA, UK and Switzerland</h2>
         <p>
           If you visit from the European Economic Area, the United Kingdom or Switzerland, you&apos;ll see a consent message
           provided through Google&apos;s certified consent management platform (part of the IAB Transparency &amp; Consent Framework).
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Managing cookies</h2>
+        <h2 className="text-2xl font-[650] text-text">Managing cookies</h2>
         <p>
           You can block or delete cookies in your browser settings. The site still works without them, though ads may be less
           relevant.
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Emails you send us</h2>
+        <h2 className="text-2xl font-[650] text-text">Emails you send us</h2>
         <p>
           If you email us (for example with a correction), we use your address and message only to reply and to fix the data.
           We don&apos;t add you to any mailing list.
@@ -133,12 +133,12 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Children</h2>
+        <h2 className="text-2xl font-[650] text-text">Children</h2>
         <p>The site is not directed at children under 13, and we don&apos;t knowingly collect information from them.</p>
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Changes and contact</h2>
+        <h2 className="text-2xl font-[650] text-text">Changes and contact</h2>
         <p>
           We&apos;ll update this page if our practices change and revise the effective date above. Questions about privacy:{" "}
           <EmailLink user="contact" domain="rupturereport.com" className="text-teal hover:underline" />. See also our{" "}

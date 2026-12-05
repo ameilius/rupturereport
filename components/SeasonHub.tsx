@@ -72,7 +72,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
             <SeasonSwitcher season={season} current={info.current} seasons={info.listed} league={league} />
           </span>
           {extra?.updated && (
-            <span className="rounded-full border border-border bg-surface/80 px-2.5 py-0.5 text-[11px] text-muted">
+            <span className="rounded-sm border border-border bg-surface/80 px-2.5 py-0.5 text-[11px] text-muted">
               Updated <time dateTime={extra.updated}>{formatUpdatedET(extra.updated)}</time>
             </span>
           )}
@@ -224,7 +224,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
         <section aria-labelledby="carryover-heading" className="mt-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="carryover-heading" className="text-xl font-bold sm:text-2xl">Still recovering from previous seasons</h2>
+              <h2 id="carryover-heading" className="text-2xl font-[650]">Still recovering from previous seasons</h2>
               <p className="mt-1 text-sm text-muted">
                 Tears from earlier seasons whose latest stage isn&apos;t &ldquo;Returned&rdquo;. Not counted in {label} totals.
               </p>
@@ -254,12 +254,12 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
       )}
       {faq.length > 0 && (
         <section aria-labelledby="faq-heading" className="mt-14">
-          <h2 id="faq-heading" className="text-xl font-bold sm:text-2xl">Frequently asked questions</h2>
+          <h2 id="faq-heading" className="text-2xl font-[650]">Frequently asked questions</h2>
           <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
             {faq.map((f) => (
               <div key={f.q} className="p-4 sm:p-5">
                 <dt className="font-semibold">{f.q}</dt>
-                <dd className="mt-1.5 text-sm text-muted">{f.a}</dd>
+                <dd className="mt-1.5 text-base text-muted">{f.a}</dd>
               </div>
             ))}
           </dl>
@@ -308,7 +308,7 @@ export function HubSkeleton() {
             <Shim className="h-8 w-8 shrink-0 !rounded-full" />
             <Shim className="h-3.5 w-36" />
             <Shim className="ml-6 h-3.5 w-12" />
-            <Shim className="h-5 w-14 !rounded-full" />
+            <Shim className="h-5 w-14 !rounded-sm" />
             <Shim className="h-3.5 w-16" />
             <Shim className="h-2 w-24" />
             <Shim className="h-3.5 w-20" />
@@ -321,7 +321,7 @@ export function HubSkeleton() {
             <div className="flex items-center gap-3">
               <Shim className="h-9 w-9 shrink-0 !rounded-full" />
               <div className="flex-1"><Shim className="h-4 w-36" /><Shim className="mt-1.5 h-3 w-28" /></div>
-              <Shim className="h-5 w-14 !rounded-full" />
+              <Shim className="h-5 w-14 !rounded-sm" />
             </div>
             <div className="mt-2 flex justify-between pl-12"><Shim className="h-3 w-28" /><Shim className="h-2 w-20" /></div>
           </li>

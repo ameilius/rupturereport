@@ -6,6 +6,7 @@ export const THEME_COLORS = { dark: "#0A1210", light: "#F6F8F7" } as const;
 export default function ThemeToggle() {
   const toggle = () => {
     const d = document.documentElement;
+    d.classList.add("rr-theme-switching");
     const next = d.dataset.theme === "light" ? "dark" : "light";
     d.dataset.theme = next;
     d.style.colorScheme = next;
@@ -13,6 +14,9 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem("rr-theme", next);
     } catch {}
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => d.classList.remove("rr-theme-switching"));
+    });
   };
   return (
     <button type="button" onClick={toggle} className="rr-theme" aria-label="Toggle light or dark theme" title="Toggle light / dark">

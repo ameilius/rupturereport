@@ -34,7 +34,7 @@ export default function PlayersIndex({ league = "NFL", description }: { league?:
           <span className="text-muted">Players</span>
         </nav>
         <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">
-          {nba ? "Tracked NBA " : "Tracked "}<span className="bg-gradient-to-r from-teal to-rupture bg-clip-text text-transparent">players</span>
+          {nba ? "Tracked NBA players" : "Tracked players"}
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">{description}</p>
       </header>
@@ -83,11 +83,7 @@ async function PlayerList({ league }: { league: League }) {
               className="player-card group flex flex-col gap-4 rounded-xl border border-l-4 border-border bg-surface/90 p-4 shadow-sm shadow-black/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:flex-row sm:items-center sm:justify-between sm:p-5"
             >
               <span className="flex min-w-0 items-center gap-4">
-                <span className="shrink-0 rounded-full p-0.5" style={{ background: `linear-gradient(135deg, ${accent}, ${secondary === accent ? primary : secondary})` }}>
-                  <span className="block rounded-full bg-bg p-0.5">
-                    <PlayerAvatar name={p.fullName} team={p.teamAbbreviation} headshotPath={p.headshotPath} size={52} league={league} />
-                  </span>
-                </span>
+                <PlayerAvatar name={p.fullName} team={p.teamAbbreviation} headshotPath={p.headshotPath} size={52} league={league} />
                 <span className="min-w-0">
                   <span className="block truncate text-lg font-semibold group-hover:text-teal">{p.fullName}</span>
                   <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted">
@@ -98,7 +94,7 @@ async function PlayerList({ league }: { league: League }) {
                 </span>
               </span>
               <span className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:shrink-0 sm:justify-end">
-                <span className={`inline-flex items-center gap-1.5 rounded-full py-0.5 pl-1.5 pr-2.5 font-semibold ${isAch ? "bg-amber/15 text-amber" : "bg-teal/15 text-teal"}`}>
+                <span className={`inline-flex items-center gap-1.5 rounded-sm py-0.5 pl-1.5 pr-2.5 font-semibold ${isAch ? "bg-amber/15 text-amber" : "bg-teal/15 text-teal"}`}>
                   <InjuryBodyIcon type={p.injuryType} side={p.bodySide} size={20} decorative />
                   {formatInjuryType(p.injuryType)}
                 </span>

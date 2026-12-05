@@ -43,7 +43,7 @@ export default function RelatedPlayers({
 
   return (
     <section aria-labelledby="related-players" className="mt-14">
-      <h2 id="related-players" className="border-l-4 pl-3 text-lg font-semibold" style={{ borderLeftColor: "var(--accent)" }}>
+      <h2 id="related-players" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
         Related {league} tears
       </h2>
       {sameTeam.length > 0 && (

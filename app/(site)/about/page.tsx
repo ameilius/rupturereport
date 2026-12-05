@@ -57,7 +57,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Who runs it</h2>
+        <h2 className="text-2xl font-[650] text-text">Who runs it</h2>
         <p>
           {SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by any league, team, players&apos;
           association or media outlet. You can reach the editor at{" "}
@@ -66,7 +66,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">How we source every entry</h2>
+        <h2 className="text-2xl font-[650] text-text">How we source every entry</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <span className="text-text">Confirmed tears only.</span> A tear is added once a team, the league or a named, established
@@ -86,7 +86,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">How often it&apos;s updated</h2>
+        <h2 className="text-2xl font-[650] text-text">How often it&apos;s updated</h2>
         <p>
           New tears and recovery milestones (surgery, return to practice, return to play) are added as they&apos;re reported, usually
           within a day of confirmation, and the full list is reviewed every week. Each page shows when it was last updated.
@@ -95,7 +95,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Not medical advice</h2>
+        <h2 className="text-2xl font-[650] text-text">Not medical advice</h2>
         <p className="rounded-lg border border-border bg-surface p-4 text-sm">
           {SITE_NAME} reports publicly available injury news. It is not medical advice, and recovery timelines shown here describe
           what has been reported about specific athletes, not what any individual should expect. If you&apos;re dealing with an
@@ -104,7 +104,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Using the data</h2>
+        <h2 className="text-2xl font-[650] text-text">Using the data</h2>
         <p>
           The tear data is free to reuse with attribution under CC BY 4.0. See our <Link href="/terms" className={link}>terms &amp; data license</Link>{" "}
           and <Link href="/privacy" className={link}>privacy policy</Link>.

@@ -18,7 +18,7 @@ const STAGE: Record<string, string> = {
 };
 
 const sel =
-  "rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal";
+  "rounded-sm border border-border bg-bg px-3 py-2 text-base text-text focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal";
 
 function fmt(d: string | null, year = false) {
   if (!d) return "—";
@@ -33,7 +33,7 @@ function Badge({ type, side }: { type: string; side?: string | null }) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <InjuryBodyIcon type={type} side={side} size={22} decorative />
-      <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>
+      <span className={`inline-block rounded-sm px-2 py-0.5 text-xs font-semibold ${cls}`}>
         {type === "other" ? "Other" : type}
       </span>
     </span>
@@ -122,7 +122,7 @@ export default function InjuryTracker({
 
   return (
     <section aria-labelledby={`${idPrefix}-heading`} className="mt-8">
-      <h2 id={`${idPrefix}-heading`} className={showHeading ? "text-xl font-bold sm:text-2xl" : "sr-only"}>{heading}</h2>
+      <h2 id={`${idPrefix}-heading`} className={showHeading ? "text-2xl font-[650]" : "sr-only"}>{heading}</h2>
       {filters && (
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <label className="sr-only" htmlFor={`${idPrefix}-tq`}>Search players or teams</label>

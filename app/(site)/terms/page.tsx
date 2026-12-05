@@ -45,7 +45,7 @@ export default function TermsPage() {
       <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Terms &amp; data license</h1>
 
       <section className="mt-8 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Data license: CC BY 4.0</h2>
+        <h2 className="text-2xl font-[650] text-text">Data license: CC BY 4.0</h2>
         <p>
           The tear data published on {SITE_NAME} (ACL and Achilles tear lists for every season, dates, teams, game context, playing surface, mechanism
           and recovery stages) is licensed under the{" "}
@@ -66,7 +66,7 @@ export default function TermsPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">What the license does not cover</h2>
+        <h2 className="text-2xl font-[650] text-text">What the license does not cover</h2>
         <p>
           Team logos, player photos, league marks and the {SITE_NAME} name and logo are not covered by CC BY 4.0. Team
           logos and player images are © their respective owners. Linked news articles belong to their publishers.
@@ -74,7 +74,7 @@ export default function TermsPage() {
       </section>
 
       <section className="mt-10 space-y-4 text-muted">
-        <h2 className="text-xl font-semibold text-text">Accuracy</h2>
+        <h2 className="text-2xl font-[650] text-text">Accuracy</h2>
         <p>
           Data is compiled from public team, league and media reports and is provided as-is, without warranty. It is not
           medical advice. Spotted an error? Please <Link href="/contact" className="text-teal hover:underline">send a correction</Link> with a source link.

@@ -9,9 +9,9 @@ import type { League } from "@/lib/leagues";
 
 export function SiteHeader({ league }: { league?: League } = {}) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg">
       <div className="rr-hdr mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6 sm:py-0">
-        <Link href="/" aria-label="Rupture Report home" className="flex items-center">
+        <Link href="/" aria-label="Rupture Report home" className="rr-logo flex items-center">
           <Image
             src="/brand/logo-horizontal-white-64.png"
             alt="Rupture Report"
@@ -48,7 +48,7 @@ export function SiteHeader({ league }: { league?: League } = {}) {
         <Suspense fallback={<nav aria-label="League" className="rr-sw"><Link href="/">NFL</Link><Link href="/nba">NBA</Link></nav>}>
           <LeagueSwitcher league={league} />
         </Suspense>
-        <nav aria-label="Main" className="flex items-center gap-5 text-sm">
+        <nav aria-label="Main" className="rr-nav flex items-center gap-5 text-sm">
           <Suspense fallback={<><Link href="/" className="text-muted hover:text-text">Tracker</Link><Link href="/players" className="text-muted hover:text-text">Players</Link><Link href="/stats" className="text-muted hover:text-text">Stats</Link></>}>
             <MainNavLinks league={league} />
           </Suspense>
