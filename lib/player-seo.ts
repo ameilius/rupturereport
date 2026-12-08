@@ -52,7 +52,18 @@ export function playerSeoTitle(d: PlayerDetail): { title: string; documentTitle:
 }
 
 /** ~150-160 char description: tear + date, surgery date, latest stage (or return), status label. */
+/**
+ * Hand-written meta descriptions for specific player pages (league:slug).
+ * These are STATIC: update or remove an entry when that player's recovery stage changes.
+ */
+const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  "NBA:jimmy-butler": "Jimmy Butler return date: still weight-bearing (Nov 13, 2026), no date set. Plans a G League rehab game before returning to the NBA. Torn ACL Jan 19.",
+  "NFL:devon-achane": "De'Von Achane is at the surgery stage (Nov 11, 2026): surgery done, rehab under way. The Dolphins RB tore his ACL on Sep 27, 2026.",
+};
+
 export function playerSeoDescription(d: PlayerDetail, league: League): string {
+  const override = DESCRIPTION_OVERRIDES[`${league}:${d.player.slug}`];
+  if (override) return override;
   const { player } = d;
   const i = d.injuries[0];
   if (!i) return `${player.fullName}: ${league} ACL and Achilles recovery tracker on Rupture Report.`;

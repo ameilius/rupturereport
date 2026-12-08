@@ -380,6 +380,12 @@ export default async function StatsPage({ league }: { league: League }) {
                 </li>
               ))}
             </ul>
+            {league === "NBA" && (
+              <p className="st-sub mt-2">
+                Still recovering from 2025-26:{" "}
+                <Link className="st-pl" href={playerPath("NBA", "jimmy-butler")}>Jimmy Butler (weight-bearing)</Link>
+              </p>
+            )}
           </section>
         )}
 

@@ -20,7 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ leag
   const t = light
     ? { bg: "#FFFFFF", fg: "#0B0F14", muted: "#5B6670", border: "#D9DEE3", teal: "#0D9488", amber: "#B45309", tile: "#F4F6F8" }
     : { bg: "#0B0F14", fg: "#E6EDF3", muted: "#8B98A5", border: "#1F2933", teal: "#14B8A6", amber: "#F59E0B", tile: "#121821" };
-  const home = `${SITE}${homePath(league) === "/" ? "/" : homePath(league)}`;
+  const home = `${SITE}${homePath(league) === "/" ? "/" : homePath(league)}?utm_source=embed`;
 
   let body: string;
   let status = 200;
