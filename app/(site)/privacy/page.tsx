@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-teal">Home</Link>
       </nav>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Privacy policy</h1>
+      <h1 className="rr-h1 mt-6 font-bold tracking-tight">Privacy policy</h1>
       <p className="mt-4 text-sm text-muted">Effective {effective}</p>
 
       <section className="mt-8 space-y-4 text-muted">
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Analytics (Google Analytics 4)</h2>
         <p>
           We use Google Analytics 4 to understand how the site is used: which pages are viewed, how visitors arrive (for
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Advertising (Google AdSense)</h2>
         <p>We use Google AdSense to show ads, which helps keep the site free.</p>
         <ul className="list-disc space-y-2 pl-6">
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Visitors in the EEA, UK and Switzerland</h2>
         <p>
           If you visit from the European Economic Area, the United Kingdom or Switzerland, you&apos;ll see a consent message
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Managing cookies</h2>
         <p>
           You can block or delete cookies in your browser settings. The site still works without them, though ads may be less
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Emails you send us</h2>
         <p>
           If you email us (for example with a correction), we use your address and message only to reply and to fix the data.
@@ -132,12 +132,12 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Children</h2>
         <p>The site is not directed at children under 13, and we don&apos;t knowingly collect information from them.</p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Changes and contact</h2>
         <p>
           We&apos;ll update this page if our practices change and revise the effective date above. Questions about privacy:{" "}

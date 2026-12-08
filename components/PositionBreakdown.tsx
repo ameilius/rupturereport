@@ -16,7 +16,7 @@ export default function PositionBreakdown({ rows }: { rows: TrackerRow[] }) {
   const takeaway = `${top.total} of ${total} tracked tears (${Math.round((top.total / total) * 100)}%) were ${top.bucket === "Guards" ? "guards" : top.bucket === "Bigs" ? "bigs" : "wings/forwards"}; ${total - inGame} of ${total} happened outside games.`;
 
   return (
-    <section aria-labelledby="position-heading" className="glass mt-4 rounded-xl border p-4 sm:p-5">
+    <section aria-labelledby="position-heading" className="glass mt-4 rounded-xl border p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="position-heading" className="text-xs font-semibold uppercase tracking-wider text-muted">
           Tears by position

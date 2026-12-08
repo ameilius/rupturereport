@@ -34,6 +34,11 @@
   --radius-lg: 2px;
   --radius-xl: 2px;
   --radius-2xl: 3px;
+
+  /* Motion (Porsche-inspired short/moderate timing; chart scroll-in keeps its own curves). */
+  --duration-sm: .25s;
+  --duration-md: .4s;
+  --ease: cubic-bezier(.25, .1, .25, 1);
 }
 
 :root { --tick: var(--color-text); --grid-line: rgb(230 240 235 / 0.035); }
@@ -76,7 +81,7 @@ h1 { font-weight: 650; letter-spacing: -0.035em; }
 .tabular-nums { font-variant-numeric: tabular-nums lining-nums; }
 
 /* Header theme toggle + logo swap (both icons/logos render; CSS shows the one for the active theme). */
-.rr-theme { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); color: var(--color-text); background: transparent; cursor: pointer; transition: border-color .15s, color .15s; }
+.rr-theme { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--color-border); color: var(--color-text); background: transparent; cursor: pointer; transition: border-color var(--duration-sm) var(--ease), color var(--duration-sm) var(--ease); }
 @media (hover: hover) {
   .rr-theme:hover { border-color: var(--color-text); }
 }
@@ -101,6 +106,8 @@ body {
 .site-texture {
   position: relative;
   isolation: isolate;
+  --default-transition-duration: var(--duration-sm);
+  --default-transition-timing-function: var(--ease);
 }
 .site-texture::before {
   content: "";
@@ -131,8 +138,8 @@ body {
 .lift,
 .row-accent,
 .row-accent .row-name {
-  transition-duration: 180ms;
-  transition-timing-function: ease-out;
+  transition-duration: var(--duration-sm);
+  transition-timing-function: var(--ease);
 }
 .lift { transition-property: transform, background-color, border-color; }
 .row-accent { transition-property: background-color, box-shadow; }
@@ -155,6 +162,8 @@ body {
   .row-accent,
   .row-accent .row-name { transition: none; }
   .lift:hover { transform: none; }
+  .site-texture *,
+  .rr-focus-scope * { transition-duration: 0s !important; }
 }
 
 /* ---------- Home hero ---------- */
@@ -226,17 +235,17 @@ main { overflow-x: clip; }
 
 /* NFL | NBA league switcher (header). Mobile: wraps under the logo as full-width tabs. */
 .rr-sw { display: inline-flex; align-items: center; gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: 0; background: var(--color-surface); margin-left: 16px; margin-right: auto; position: relative; }
-.rr-sw a { position: relative; z-index: 1; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); text-decoration: none; transition: color .25s ease; }
+.rr-sw a { position: relative; z-index: 1; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); text-decoration: none; transition: color var(--duration-sm) var(--ease); }
 @media (hover: hover) {
   .rr-sw a:hover { color: var(--color-text); }
 }
 .rr-sw a[aria-current="page"] { color: var(--color-bg); }
 /* Sliding highlight: one solid block that glides between NFL and NBA on client navigation. */
 .rr-sw::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: var(--color-text);
-  opacity: 0; transition: transform .35s cubic-bezier(.3,1.2,.5,1), opacity .2s ease; }
+  opacity: 0; transition: transform var(--duration-md) var(--ease), opacity var(--duration-sm) var(--ease); }
 .rr-sw[data-active="NFL"]::before { opacity: 1; }
 .rr-sw[data-active="NBA"]::before { opacity: 1; transform: translateX(100%); }
-.rr-sw a:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 1px; }
+/* Focus ring comes from the single .site-texture :focus-visible rule. */
 @media (max-width: 639px) {
   .rr-sw { order: 3; margin: 0; }
   .rr-sw a { padding: 0 16px; }
@@ -244,7 +253,7 @@ main { overflow-x: clip; }
 
 /* ---- Stats pages (/stats, /nba/stats) ---- */
 .st-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.st-card{background-color:var(--color-surface);border:1px solid var(--color-border);border-radius:2px;padding:18px 18px 16px;min-width:0}
+.st-card{background-color:var(--color-surface);border:1px solid var(--color-border);border-radius:2px;padding:16px;min-width:0}
 .st-c12{grid-column:span 12}.st-c6{grid-column:span 6}
 @media(max-width:900px){.st-c6{grid-column:span 12}}
 .st-h2{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--color-muted);margin:0}
@@ -260,14 +269,14 @@ main { overflow-x: clip; }
 .st-row{display:grid;grid-template-columns:minmax(0,130px) 1fr 58px;align-items:center;gap:10px;min-height:30px;font-size:13px}
 .st-bar{height:10px;border-radius:1px;background:var(--color-track);display:flex;overflow:hidden}.st-bar i{display:block;height:100%}
 .st-leg{display:flex;gap:14px;font-size:12px;color:var(--color-muted);flex-wrap:wrap}.st-leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.st-tbl{width:100%;border-collapse:collapse;font-size:13px}.st-tbl td,.st-tbl th{padding:7px 6px;border-bottom:1px solid var(--color-border);text-align:left}.st-tbl th{font-family:var(--font-mono);font-size:11px;color:var(--color-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.st-tbl{width:100%;border-collapse:collapse;font-size:14px}.st-tbl td,.st-tbl th{padding:12px 10px;border-bottom:1px solid var(--color-border);text-align:left}.st-tbl th{font-family:var(--font-mono);font-size:11px;color:var(--color-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
 .st-num{text-align:right!important;font-variant-numeric:tabular-nums}
 .st-ghost{border:1px dashed var(--color-border);background:repeating-linear-gradient(135deg,var(--color-surface) 0 12px,var(--color-surface-2) 12px 24px);color:var(--color-muted);text-align:center;padding:34px 18px;border-radius:2px}
 .st-na{border:1px dashed var(--color-border);border-radius:2px;padding:10px 12px;font-size:12px;color:var(--color-muted);margin-top:12px}
 .st-tabs{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}.st-tabs span{font-family:var(--font-mono);font-size:12px;padding:5px 12px;border-radius:0;border:1px solid var(--color-border);color:var(--color-muted)}.st-tabs span.on{color:var(--color-bg);border-color:var(--color-text);background:var(--color-text)}
 .st-fact{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border);font-size:13px}.st-fact:last-child{border:0}.st-fact .k{min-width:120px;color:var(--color-muted);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;padding-top:2px}
 @media(max-width:600px){.st-fact{flex-direction:column;gap:4px}}
-a.st-pl{color:var(--color-text);text-decoration:none;border-bottom:1px dotted var(--color-muted)}a.st-pl:hover{color:var(--color-teal)}
+a.st-pl{color:var(--color-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:currentColor}a.st-pl:hover{color:var(--color-teal);text-decoration-color:var(--color-teal)}
 
 /* ---------- Motion & micro-interactions (all disabled under prefers-reduced-motion) ---------- */
 @keyframes rr-grow { from { transform: scaleX(0); } }
@@ -302,17 +311,17 @@ a.st-pl{color:var(--color-text);text-decoration:none;border-bottom:1px dotted va
 .rr-tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px); white-space: nowrap;
   padding: 4px 9px; border-radius: 2px; background: var(--color-bg); border: 1px solid var(--color-border); color: var(--color-text); font-family: var(--font-mono); font-size: 11px; font-weight: 500;
   letter-spacing: 0; text-transform: none; box-shadow: 0 8px 24px rgb(0 0 0 / .25); opacity: 0; pointer-events: none; z-index: 30;
-  transition: opacity .15s ease, transform .15s ease; }
+  transition: opacity var(--duration-sm) var(--ease), transform var(--duration-sm) var(--ease); }
 .rr-tip:hover::after, .rr-tip:focus-visible::after, .rr-tip:active::after { opacity: 1; transform: translate(-50%, 0); }
 .st-row.rr-tip::after { left: auto; right: 0; transform: translateY(4px); }
 .st-row.rr-tip:hover::after, .st-row.rr-tip:focus-visible::after, .st-row.rr-tip:active::after { transform: none; }
-.st-row.rr-tip { border-radius: 6px; outline: none; transition: background-color .15s; }
+.st-row.rr-tip { border-radius: 2px; transition: background-color var(--duration-sm) var(--ease); }
 .st-row.rr-tip:hover, .st-row.rr-tip:focus-visible { background: color-mix(in srgb, var(--color-teal) 7%, transparent); }
-.st-row.rr-tip:focus-visible { box-shadow: 0 0 0 2px var(--color-teal); }
 
-.rr-tip-row { display: block; border-radius: 6px; outline: none; cursor: default; transition: background-color .15s; }
+
+.rr-tip-row { display: block; border-radius: 2px; cursor: default; transition: background-color var(--duration-sm) var(--ease); }
 .rr-tip-row:hover, .rr-tip-row:focus-visible { background: color-mix(in srgb, var(--color-teal) 7%, transparent); }
-.rr-tip-row:focus-visible { box-shadow: 0 0 0 2px var(--color-teal); }
+
 .rr-tip-row::after { left: auto; right: 0; transform: translateY(4px); }
 .rr-tip-row:hover::after, .rr-tip-row:focus-visible::after, .rr-tip-row:active::after { transform: none; }
 /* Recovery stepper: tooltip below the dot so it never covers the section heading. */
@@ -323,7 +332,32 @@ a.st-pl{color:var(--color-text);text-decoration:none;border-bottom:1px dotted va
 
 /* Whole tracker row is clickable (stretched link) with a visible keyboard ring. */
 .row-link::after { content: ""; position: absolute; inset: 0; }
-.row-accent:focus-within { background-color: color-mix(in srgb, var(--color-teal) 8%, transparent); box-shadow: inset 0 0 0 2px var(--color-teal); }
+.row-accent:focus-within { background-color: color-mix(in srgb, var(--color-teal) 8%, transparent); }
+
+/* One keyboard focus ring on the public site: 2px teal outline, 2px offset.
+   Admin and embeds do not use .site-texture, so their focus styles are unchanged. */
+.site-texture :focus-visible,
+.rr-focus-scope :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+/* Stretched row links: move that same ring onto the whole row so it outlines the row, not just the name.
+   The scroll wrapper is padded by 4px (see .rr-table-scroll) so the outside outline is not clipped. */
+.site-texture .row-link:focus-visible { outline: none; }
+.site-texture tr.row-accent:has(.row-link:focus-visible) {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+.rr-table-scroll { padding: 4px; }
+
+/* Fluid page titles. Section titles (Allo 24px) are unchanged. */
+.site-texture h1.rr-h1-home { font-size: clamp(2.25rem, 1.2vw + 1.8rem, 3.75rem); }
+.site-texture h1.rr-h1 { font-size: clamp(1.875rem, 1vw + 1.5rem, 3rem); }
+
+/* Section rhythm: large vertical gaps scale gently; medium gaps stay in the 32–48px band via the md clamp when used. */
+.rr-gap-lg { margin-top: clamp(32px, 2.75vw + 23px, 76px); }
+
+
 
 /* Skeleton shimmer */
 .rr-shim { background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 37%, var(--color-surface) 63%); background-size: 400% 100%; animation: rr-shim 1.4s ease infinite; border-radius: 2px; }

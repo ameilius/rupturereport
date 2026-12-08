@@ -167,7 +167,7 @@ export default async function StatsPage({ league }: { league: League }) {
       <header className="hero relative isolate pb-2">
         <div aria-hidden="true" className={`hero-bg${league === "NBA" ? " hero-bg--nba" : ""} pointer-events-none absolute -inset-x-6 -top-10 -z-10 h-[150%]`} />
         <p className="text-xs font-semibold uppercase tracking-wider text-teal">{s.label} {league} season · Stats</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-5xl">{league} tear stats</h1>
+        <h1 className="rr-h1 mt-2 font-black tracking-tight">{league} tear stats</h1>
         <p className="mt-3 max-w-3xl text-muted">
           Charts and breakdowns for every tracked ACL and Achilles tear of the {s.label} {league} season. Computed live from the same data as
           the <Link className="text-teal" href={homePath(league)}>tracker</Link>; {league} only.
@@ -277,6 +277,7 @@ export default async function StatsPage({ league }: { league: League }) {
           {s.surgery.length ? (
             <div className="overflow-x-auto">
               <table className="st-tbl mt-2">
+                <caption className="sr-only">Days from tear to surgery</caption>
                 <thead>
                   <tr><th>Player</th><th>Tear</th><th className="st-num">Tear date</th><th className="st-num">Days</th></tr>
                 </thead>

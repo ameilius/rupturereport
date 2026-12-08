@@ -9,7 +9,7 @@ import type { League } from "@/lib/leagues";
 
 export function SiteHeader({ league }: { league?: League } = {}) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg">
+    <header className="rr-focus-scope sticky top-0 z-40 border-b border-border bg-bg">
       <div className="rr-hdr mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 sm:px-6 sm:py-0">
         <Link href="/" aria-label="Rupture Report home" className="rr-logo flex items-center">
           <Image
@@ -69,7 +69,7 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-bg">
+    <footer className="rr-focus-scope mt-20 border-t border-border bg-bg">
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-6 sm:px-6">
         <div className="grid gap-10 md:grid-cols-[1.6fr_3fr] md:gap-12">
           <div className="max-w-xs">

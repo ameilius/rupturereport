@@ -17,7 +17,7 @@ export default function XBrandLink({ className = "" }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Rupture Report on X"
-      className={`inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${className}`}
+      className={`inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-teal ${className}`}
     >
       <XMark className="h-4 w-4 shrink-0" />
       <span className="whitespace-nowrap">@rupturereports</span>

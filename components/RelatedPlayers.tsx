@@ -42,7 +42,7 @@ export default function RelatedPlayers({
   if (!sameTeam.length && !sameSeason.length) return null;
 
   return (
-    <section aria-labelledby="related-players" className="mt-14">
+    <section aria-labelledby="related-players" className="rr-gap-lg">
       <h2 id="related-players" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
         Related {league} tears
       </h2>
@@ -84,7 +84,7 @@ function Group({ title, items, league }: { title: string; items: PlayerListItem[
               <Link
                 href={playerPath(league, p.slug)}
                 style={{ borderLeftColor: accent }}
-                className="group flex min-w-0 flex-col rounded-xl border border-l-4 border-border bg-surface/90 px-4 py-3 transition hover:border-teal/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="group flex min-w-0 flex-col rounded-xl border border-l-4 border-border bg-surface/90 px-4 py-3 transition hover:border-teal/40"
               >
                 <span className="truncate font-semibold group-hover:text-teal">
                   {p.fullName} <span className={isAch ? "text-amber" : "text-teal"}>{type} tear</span>

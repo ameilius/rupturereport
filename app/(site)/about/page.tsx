@@ -40,7 +40,7 @@ export default function AboutPage() {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-teal">Home</Link>
       </nav>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">About {SITE_NAME}</h1>
+      <h1 className="rr-h1 mt-6 font-bold tracking-tight">About {SITE_NAME}</h1>
 
       <section className="mt-8 space-y-4 text-muted">
         <p className="text-lg text-text">
@@ -56,7 +56,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Who runs it</h2>
         <p>
           {SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by any league, team, players&apos;
@@ -65,7 +65,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">How we source every entry</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
@@ -85,7 +85,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">How often it&apos;s updated</h2>
         <p>
           New tears and recovery milestones (surgery, return to practice, return to play) are added as they&apos;re reported, usually
@@ -94,7 +94,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Not medical advice</h2>
         <p className="rounded-lg border border-border bg-surface p-4 text-sm">
           {SITE_NAME} reports publicly available injury news. It is not medical advice, and recovery timelines shown here describe
@@ -103,7 +103,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Using the data</h2>
         <p>
           The tear data is free to reuse with attribution under CC BY 4.0. See our <Link href="/terms" className={link}>terms &amp; data license</Link>{" "}

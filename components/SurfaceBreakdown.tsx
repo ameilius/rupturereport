@@ -42,7 +42,7 @@ export default function SurfaceBreakdown({ rows }: { rows: TrackerRow[] }) {
     : "No game-day tears recorded yet.";
 
   return (
-    <section aria-labelledby="surface-heading" className="glass mt-4 rounded-xl border p-4 sm:p-5">
+    <section aria-labelledby="surface-heading" className="glass mt-4 rounded-xl border p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="surface-heading" className="text-xs font-semibold uppercase tracking-wider text-muted">
           Surface breakdown

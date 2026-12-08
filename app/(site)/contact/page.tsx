@@ -57,7 +57,7 @@ export default function ContactPage() {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-teal">Home</Link>
       </nav>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Contact</h1>
+      <h1 className="rr-h1 mt-6 font-bold tracking-tight">Contact</h1>
       <p className="mt-4 text-lg text-muted">
         Rupture Report tracks every NFL ACL and Achilles tear, season by season. We&apos;d like to hear from you if you have:
       </p>
@@ -75,7 +75,7 @@ export default function ContactPage() {
           <p className="text-sm text-muted">Questions about the dataset, citations, or press.</p>
         </li>
       </ul>
-      <div className="mt-8 rounded-xl border border-teal/40 bg-teal/10 p-5">
+      <div className="mt-8 rounded-xl border border-teal/40 bg-teal/10 p-4">
         <p className="text-sm uppercase tracking-wider text-muted">Email</p>
         <EmailLink user="contact" domain="rupturereport.com" className="mt-1 inline-block text-xl font-semibold text-teal hover:underline sm:text-2xl" />
         <p className="mt-2 text-sm text-muted">Corrections are reviewed against the source you link; we update the tracker when it checks out.</p>

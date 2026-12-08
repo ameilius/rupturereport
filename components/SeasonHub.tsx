@@ -79,7 +79,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
         </div>
         <ShareButton {...shareProps} compact />
       </div>
-      <h1 className="mt-3 text-balance text-4xl leading-[1.05] sm:text-6xl">
+      <h1 className="rr-h1-home mt-3 text-balance leading-[1.05]">
         {isCurrent ? <>{league} </> : <>{label} {league} </>}
         <span className="text-teal">ACL</span> &amp; <span className="text-amber">Achilles</span>{" "}
         {isCurrent ? "Tear Tracker" : carryOnly ? <>Tears: Still Recovering in {fromLabel}</> : "Tears"}
@@ -114,7 +114,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
     return (
       <>
         {renderHeader()}
-        <p className="mt-8 rounded-xl border border-border bg-surface p-6 text-muted">
+        <p className="mt-8 rounded-xl border border-border bg-surface p-4 text-muted">
           Tear data is temporarily unavailable. Please check back shortly.
         </p>
       </>
@@ -221,7 +221,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
       />
       <AdSlot slot="B" />
       {showCarry && (
-        <section aria-labelledby="carryover-heading" className="mt-12">
+        <section aria-labelledby="carryover-heading" className="rr-gap-lg">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 id="carryover-heading" className="text-2xl font-[650]">Still recovering from previous seasons</h2>
@@ -246,18 +246,18 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
               league={league}
             />
           ) : (
-            <p className="mt-4 rounded-xl border border-border bg-surface p-6 text-muted">
+            <p className="mt-4 rounded-xl border border-border bg-surface p-4 text-muted">
               Every tracked player from earlier seasons has returned.
             </p>
           )}
         </section>
       )}
       {faq.length > 0 && (
-        <section aria-labelledby="faq-heading" className="mt-14">
+        <section aria-labelledby="faq-heading" className="rr-gap-lg">
           <h2 id="faq-heading" className="text-2xl font-[650]">Frequently asked questions</h2>
           <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
             {faq.map((f) => (
-              <div key={f.q} className="p-4 sm:p-5">
+              <div key={f.q} className="p-4">
                 <dt className="font-semibold">{f.q}</dt>
                 <dd className="mt-1.5 text-base text-muted">{f.a}</dd>
               </div>
@@ -286,7 +286,7 @@ export function HubSkeleton() {
           </div>
         ))}
       </div>
-      <div className="mt-4 rounded-xl border border-border bg-surface/60 p-4 sm:p-5">
+      <div className="mt-4 rounded-xl border border-border bg-surface/60 p-4">
         <Shim className="h-3 w-40" />
         {[82, 64, 30, 96].map((w, i) => (
           <div key={i} className="mt-4 flex items-center gap-3">

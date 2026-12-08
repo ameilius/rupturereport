@@ -42,7 +42,7 @@ export default function TermsPage() {
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href="/" className="hover:text-teal">Home</Link>
       </nav>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Terms &amp; data license</h1>
+      <h1 className="rr-h1 mt-6 font-bold tracking-tight">Terms &amp; data license</h1>
 
       <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Data license: CC BY 4.0</h2>
@@ -65,7 +65,7 @@ export default function TermsPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">What the license does not cover</h2>
         <p>
           Team logos, player photos, league marks and the {SITE_NAME} name and logo are not covered by CC BY 4.0. Team
@@ -73,7 +73,7 @@ export default function TermsPage() {
         </p>
       </section>
 
-      <section className="mt-10 space-y-4 text-muted">
+      <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Accuracy</h2>
         <p>
           Data is compiled from public team, league and media reports and is provided as-is, without warranty. It is not

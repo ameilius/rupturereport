@@ -131,7 +131,7 @@ export default function ShareButton({ url, title, text, className = "", compact 
     { name: "Reddit", method: "reddit", icon: Icons.reddit, href: `https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(title)}` },
   ];
   const item =
-    "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-text hover:bg-border/60 focus:bg-border/60 focus:outline-none";
+    "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-text hover:bg-border/60 focus:bg-border/60";
 
   return (
     <div ref={wrap} data-ga-share="" className={`relative inline-block ${className}`}>
@@ -143,7 +143,7 @@ export default function ShareButton({ url, title, text, className = "", compact 
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        className={`inline-flex items-center gap-2 rounded-sm ${compact ? "max-sm:p-2" : ""} border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text transition-colors hover:border-teal hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal`}
+        className={`inline-flex items-center gap-2 rounded-sm ${compact ? "max-sm:p-2" : ""} border border-border bg-surface px-3 py-1.5 text-sm font-medium text-text transition-colors hover:border-teal hover:text-teal`}
       >
         {Icons.share}
         <span className={compact ? "max-sm:sr-only" : undefined}>Share</span>

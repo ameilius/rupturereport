@@ -18,7 +18,7 @@ const STAGE: Record<string, string> = {
 };
 
 const sel =
-  "rounded-sm border border-border bg-bg px-3 py-2 text-base text-text focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal";
+  "rounded-sm border border-border bg-bg px-3 py-2 text-base text-text focus:border-teal";
 
 function fmt(d: string | null, year = false) {
   if (!d) return "—";
@@ -190,13 +190,14 @@ export default function InjuryTracker({
       )}
 
       {filtered.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-border bg-surface p-6 text-muted">
+        <p className="mt-6 rounded-xl border border-border bg-surface p-4 text-muted">
           {rows.length === 0 ? empty : "No tears match these filters."}
         </p>
       ) : (
         <>
-          <div className="glass mt-4 hidden overflow-x-auto rounded-xl border md:block">
-            <table className="w-full text-left text-sm">
+          <div className="glass rr-table-scroll mt-4 hidden overflow-x-auto rounded-xl border md:block">
+            <table className="w-full text-left text-base">
+              <caption className="sr-only">{heading}</caption>
               <thead className="bg-surface text-xs uppercase tracking-wider text-muted">
                 <tr>
                   <th scope="col" className="px-4 py-3">Player</th>
@@ -213,7 +214,7 @@ export default function InjuryTracker({
                 {filtered.map((r) => (
                   <tr key={r.id} className="row-accent relative">
                     <td className="px-4 py-2.5 font-medium">
-                      <Link href={playerPath(league, r.slug)} className="row-name row-link flex items-center gap-3 hover:text-teal focus:outline-none">
+                      <Link href={playerPath(league, r.slug)} className="row-name row-link flex items-center gap-3 hover:text-teal">
                         <PlayerAvatar name={r.name} team={r.team} headshotPath={r.headshot} size={32} league={league} />
                         {r.name}
                       </Link>
@@ -240,12 +241,12 @@ export default function InjuryTracker({
             </table>
           </div>
 
-          <ul className="glass mt-4 divide-y divide-border overflow-hidden rounded-xl border md:hidden">
+          <ul className="glass mt-4 divide-y divide-border rounded-xl border md:hidden">
             {filtered.map((r) => {
               const surf = nba ? null : surfaceLabel(r);
               return (
                 <li key={r.id}>
-                  <Link href={playerPath(league, r.slug)} className="block px-3.5 py-3 transition-colors active:bg-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal">
+                  <Link href={playerPath(league, r.slug)} className="block px-3.5 py-3 transition-colors active:bg-border/40">
                     <div className="flex items-center gap-3">
                       <PlayerAvatar name={r.name} team={r.team} headshotPath={r.headshot} size={36} league={league} />
                       <div className="min-w-0 flex-1">

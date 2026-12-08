@@ -107,7 +107,7 @@ function PlayerSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading player">
       <Shim className="mt-1 h-3.5 w-32" />
-      <div className="mt-6 flex items-center gap-5 rounded-2xl border border-border bg-surface/60 p-5 sm:gap-7 sm:p-8">
+      <div className="mt-6 flex items-center gap-5 rounded-2xl border border-border bg-surface/60 p-4 sm:gap-7">
         <Shim className="h-[118px] w-[118px] shrink-0 !rounded-full" />
         <div className="min-w-0 flex-1">
           <Shim className="h-8 w-3/4 sm:h-12" />
@@ -116,7 +116,7 @@ function PlayerSkeleton() {
           <Shim className="mt-3 h-4 w-32" />
         </div>
       </div>
-      <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-5 sm:p-6">
+      <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-4">
         <Shim className="h-3 w-36" />
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-5">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -269,7 +269,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         }}
       />
       <div style={{ "--tp": tp, "--ts": ts, "--accent": accent } as React.CSSProperties}>
-      <header className="relative mt-6 flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-8"
+      <header className="relative mt-6 flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:gap-7"
         style={{ borderLeft: `4px solid ${tp}` }}>
         <span aria-hidden="true" className="rr-ticks pointer-events-none absolute inset-0" style={{ backgroundColor: "transparent" }} />
         <div className="relative shrink-0">
@@ -283,7 +283,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           />
         </div>
         <div className="relative min-w-0">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="rr-h1 font-bold tracking-tight">
           {player.fullName}
         </h1>
         <p className="mt-3 flex items-center gap-2 text-lg text-text/80">
@@ -347,7 +347,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
       {injuries[0] && (() => {
         const latest = injuries[0].updates.at(-1);
         return (
-          <section aria-labelledby="recovery-progress" className="glass lift mt-6 rounded-2xl border p-5 sm:p-6">
+          <section aria-labelledby="recovery-progress" className="glass lift mt-6 rounded-2xl border p-4">
             <h2 id="recovery-progress" className="text-xs font-semibold uppercase tracking-wider text-muted">
               Recovery progress{injuries.length > 1 ? ` · latest tear (${formatInjuryType(injuries[0].injuryType)}, ${seasonLabel(league, injuries[0].season ?? 0)} season)` : ""}
             </h2>
@@ -375,14 +375,14 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
       )}
 
       {injuries.length === 0 ? (
-        <p className="mt-10 rounded-xl border border-border bg-surface p-6 text-muted">
+        <p className="mt-8 rounded-xl border border-border bg-surface p-4 text-muted">
           No injuries recorded for this player yet.
         </p>
       ) : (
-        <div className="mt-10 space-y-10">
+        <div className="mt-8 space-y-8">
           <InjuryCard injury={injuries[0]} primary league={league} />
           {injuries.length > 1 && (
-            <section aria-labelledby="earlier-tears" className="space-y-10">
+            <section aria-labelledby="earlier-tears" className="space-y-8">
               <h2 id="earlier-tears" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
                 Earlier tears
               </h2>
@@ -395,13 +395,13 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
       )}
       <AdSlot slot="A" />
       {faq.length > 0 && (
-        <section aria-labelledby="player-faq" className="mt-14" data-player-faq>
+        <section aria-labelledby="player-faq" className="rr-gap-lg" data-player-faq>
           <h2 id="player-faq" className="border-l-4 pl-3 text-2xl font-[650]" style={{ borderLeftColor: "var(--accent)" }}>
             {player.fullName} injury FAQ
           </h2>
           <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
             {faq.map((f) => (
-              <div key={f.q} className="p-4 sm:p-5">
+              <div key={f.q} className="p-4">
                 <dt className="font-semibold">{f.q}</dt>
                 <dd className="mt-1.5 text-base text-muted">{f.a}</dd>
               </div>
@@ -457,7 +457,7 @@ function InjuryCard({ injury, primary = false, league = "NFL" }: { injury: Injur
   return (
     <article
       aria-labelledby={`injury-${injury.id}`}
-      className="glass lift rounded-2xl border border-l-4 p-5 sm:p-8"
+      className="glass lift rounded-2xl border border-l-4 p-4"
       style={{ borderLeftColor: "var(--accent)" }}
     >
       <div className="flex flex-wrap items-center gap-3">

@@ -27,7 +27,7 @@ export default function CopyText({ text, label, event, multiline = false }: { te
       <button
         type="button"
         onClick={copy}
-        className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface px-3 py-1 text-xs font-semibold text-text/90 transition hover:border-teal/50 hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+        className="mt-2 inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface px-3 py-1 text-xs font-semibold text-text/90 transition hover:border-teal/50 hover:text-teal"
       >
         {copied ? "Copied" : label}
       </button>

@@ -33,13 +33,13 @@ export default function PlayersIndex({ league = "NFL", description }: { league?:
           <span aria-hidden="true" className="text-muted">/</span>
           <span className="text-muted">Players</span>
         </nav>
-        <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="rr-h1 mt-3 text-balance font-bold tracking-tight">
           {nba ? "Tracked NBA players" : "Tracked players"}
         </h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">{description}</p>
       </header>
       <Suspense
-        fallback={<p className="mt-10 text-muted">Loading players…</p>}
+        fallback={<p className="mt-8 text-muted">Loading players…</p>}
       >
         <PlayerList league={league} />
       </Suspense>
@@ -59,7 +59,7 @@ async function PlayerList({ league }: { league: League }) {
 
   if (players.length === 0) {
     return (
-      <p className="mt-10 rounded-xl border border-border bg-surface p-6 text-muted">
+      <p className="mt-8 rounded-xl border border-border bg-surface p-4 text-muted">
         {failed
           ? "Player data is temporarily unavailable. Please check back shortly."
           : "No players are being tracked yet. Check back soon as the season unfolds."}
@@ -80,7 +80,7 @@ async function PlayerList({ league }: { league: League }) {
             <Link
               href={playerPath(league, p.slug)}
               style={{ borderLeftColor: accent }}
-              className="player-card group flex flex-col gap-4 rounded-xl border border-l-4 border-border bg-surface/90 p-4 shadow-sm shadow-black/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              className="player-card group flex flex-col gap-4 rounded-xl border border-l-4 border-border bg-surface/90 p-4 shadow-sm shadow-black/30 transition sm:flex-row sm:items-center sm:justify-between"
             >
               <span className="flex min-w-0 items-center gap-4">
                 <PlayerAvatar name={p.fullName} team={p.teamAbbreviation} headshotPath={p.headshotPath} size={52} league={league} />

@@ -10,7 +10,7 @@ export default function SeasonSwitcher({ season, current, seasons, league = "NFL
   }
   return (
     <details className="group relative">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-xs font-semibold uppercase tracking-widest text-teal hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-xs font-semibold uppercase tracking-widest text-teal hover:text-text [&::-webkit-details-marker]:hidden">
         {label}
         <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <span className="sr-only">: choose a season</span>
