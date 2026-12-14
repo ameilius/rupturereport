@@ -3,15 +3,17 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session-token";
 import { playerSlugExists } from "@/lib/player-slugs";
 import { getSeasonInfo, parseSeason } from "@/lib/seasons";
 import { parseSeasonSegment } from "@/lib/leagues";
+import { getArticle } from "@/lib/articles";
 
 const PLAYER_PAGE = /^\/players\/([^/]+)\/?$/;
 const PLAYER_STATIC_FILE = /^\/players\/[^/]+\.(?:png|jpe?g|webp|gif|svg|avif|ico)$/i;
 const NBA_SEGMENT = /^\/nba\/([^/.]+)\/?$/;
 const NBA_PLAYER_PAGE = /^\/nba\/players\/([^/]+)\/?$/;
+const GUIDE_PAGE = /^\/guides\/([^/]+)\/?$/;
 
 const SINGLE_SEGMENT = /^\/([^/.]+)\/?$/;
 // Real top-level pages; anything else with one segment is a season (/2025) or a 404.
-const TOP_LEVEL = new Set(["opengraph-image", "players", "stats", "terms", "contact", "privacy", "about", "admin", "nba"]);
+const TOP_LEVEL = new Set(["opengraph-image", "players", "stats", "terms", "contact", "privacy", "about", "admin", "nba", "guides", "methodology", "changelog"]);
 // One-segment paths with a dot ("/ads.txt") skip the season check above. Only these real files may pass;
 // any other dotted path gets a real 404 instead of streaming the season page's "not found" with a 200.
 const DOTTED_SEGMENT = /^\/([^/]*\.[^/]*)$/;
@@ -77,6 +79,10 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // Data guides: only registered slugs exist; anything else is a real 404 before streaming.
+  const guide = GUIDE_PAGE.exec(pathname);
+  if (guide) return getArticle(guide[1]) ? NextResponse.next() : notFoundRewrite(req);
+
   const nbaPlayer = NBA_PLAYER_PAGE.exec(pathname);
   if (nbaPlayer) {
     let slug = nbaPlayer[1];
@@ -122,4 +128,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*", "/players/:slug", "/:segment", "/nba/:segment", "/nba/players/:slug"] };
+export const config = { matcher: ["/admin", "/admin/:path*", "/players/:slug", "/:segment", "/nba/:segment", "/nba/players/:slug", "/guides/:slug"] };

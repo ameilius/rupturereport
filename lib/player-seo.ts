@@ -4,8 +4,8 @@
  */
 import { formatDate } from "@/lib/format";
 import { STAGE_LABELS, formatInjuryType, type Injury, type PlayerDetail, type ProgressUpdate } from "@/lib/players";
-import { cfg, seasonLabel, type League } from "@/lib/leagues";
-import { injurySentence, playerInjuryFacts } from "@/lib/summaries";
+import { cfg, type League } from "@/lib/leagues";
+import { surgeryDateKnown } from "@/lib/recovery";
 
 const BRAND = " | Rupture Report";
 /** Titles longer than this drop the brand suffix (Google truncates around 60). */
@@ -34,6 +34,11 @@ function currentUpdates(i: Injury): ProgressUpdate[] {
 
 function surgeries(i: Injury): ProgressUpdate[] {
   return currentUpdates(i).filter((u) => u.stage === "surgery" && u.updateDate);
+}
+
+/** Surgery updates whose date is the surgery date (not a later report of an undated surgery). */
+function datedSurgeries(i: Injury): ProgressUpdate[] {
+  return surgeries(i).filter(surgeryDateKnown);
 }
 
 /** Status label without a redundant leading "Surgery:" (the stage already says it). */
@@ -74,7 +79,7 @@ export function playerSeoDescription(d: PlayerDetail, league: League): string {
   const ups = currentUpdates(i);
   const latest = ups.at(-1) ?? null;
   const latestDate = latest ? formatDate(latest.updateDate) : null;
-  const firstSurgery = surgeries(i)[0] ?? null;
+  const firstSurgery = datedSurgeries(i)[0] ?? null;
   const surgery =
     firstSurgery && firstSurgery !== latest ? sentence(`Surgery: ${formatDate(firstSurgery.updateDate)}`) : "";
 
@@ -141,17 +146,16 @@ export function playerFaq(d: PlayerDetail, league: League): Faq[] {
     }
   }
 
-  const facts = { ...playerInjuryFacts(player, i), league, stage: null, stageDate: null };
-  const earlier = injuries.slice(1).map((e) => {
-    const ed = formatDate(e.injuryDate);
-    return `${formatInjuryType(e.injuryType)} tear in the ${seasonLabel(league, e.season ?? 0)} season${ed ? ` (${ed})` : ""}`;
-  });
-  faq.push({
-    q: `What injury did ${name} suffer?`,
-    a: [injurySentence(facts), earlier.length ? sentence(`Earlier: ${earlier.join("; ")}`) : ""].filter(Boolean).join(" "),
-  });
+  // "What injury did X suffer?" was dropped: it repeated the summary sentence shown at the top of the page.
 
-  const ops = surgeries(i);
+  const ops = datedSurgeries(i);
+  const undated = surgeries(i).find((u) => !surgeryDateKnown(u));
+  if (!ops.length && undated) {
+    faq.push({
+      q: `When did ${name} have surgery?`,
+      a: sentence(`The surgery date has not been reported. ${name}'s surgery was first reported on ${formatDate(undated.updateDate)}`),
+    });
+  }
   if (ops.length) {
     const lbl = (u: ProgressUpdate) => {
       const l = cleanLabel(u.statusLabel, "surgery");

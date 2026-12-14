@@ -9,6 +9,7 @@ import { formatUpdatedET } from "@/lib/format";
 import { CountUp } from "@/components/StatStrip";
 import TrackEvent from "@/components/TrackEvent";
 import AdSlot from "@/components/AdSlot";
+import { articlePath, articlesFor } from "@/lib/articles";
 
 const TEAL = "var(--color-teal)";
 const AMB = "var(--color-amber)";
@@ -380,6 +381,12 @@ export default async function StatsPage({ league }: { league: League }) {
                 </li>
               ))}
             </ul>
+            <p className="st-sub mt-2">
+              Data guides:{" "}
+              {articlesFor(league).map((a, i) => (
+                <span key={a.slug}>{i > 0 && " · "}<Link className="st-pl" href={articlePath(a.slug)}>{a.title}</Link></span>
+              ))}
+            </p>
             {league === "NBA" && (
               <p className="st-sub mt-2">
                 Still recovering from 2025-26:{" "}

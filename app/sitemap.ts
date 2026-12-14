@@ -3,6 +3,8 @@ import { connection } from "next/server";
 import { getAllPlayerSlugs } from "@/lib/players";
 import { getSeasonInfo } from "@/lib/seasons";
 import { playerPath, seasonLabel } from "@/lib/leagues";
+import { ARTICLES, articlePath, GUIDES_PATH } from "@/lib/articles";
+import { CHANGELOG } from "@/lib/changelog";
 
 const siteUrl = "https://rupturereport.com";
 
@@ -43,6 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    { url: `${siteUrl}/methodology`, lastModified: new Date("2026-12-14"), changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteUrl}/changelog`, lastModified: CHANGELOG[0] ? new Date(CHANGELOG[0].date) : undefined, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${siteUrl}${GUIDES_PATH}`, changeFrequency: "weekly", priority: 0.7 },
+    ...ARTICLES.map((a) => ({ url: `${siteUrl}${articlePath(a.slug)}`, changeFrequency: "weekly" as const, priority: 0.7 })),
   ];
 
   try {

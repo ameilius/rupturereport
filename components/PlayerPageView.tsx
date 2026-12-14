@@ -30,6 +30,11 @@ import { playerFaq, playerSeoDescription, playerSeoTitle } from "@/lib/player-se
 import { getSeasonInfo } from "@/lib/seasons";
 import RelatedPlayers from "@/components/RelatedPlayers";
 import AdSlot from "@/components/AdSlot";
+import { KeyNumbers, PageHistory, SameTeam, TimelineCompare, WhatHappened } from "@/components/PlayerEnrichment";
+import { getNarrative } from "@/lib/narratives";
+import { getPlayerInsights, type PlayerInsights } from "@/lib/player-insights";
+import { playerSources } from "@/lib/sources";
+import { editorRef } from "@/lib/editorial";
 
 const siteUrl = "https://rupturereport.com";
 
@@ -143,14 +148,18 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
   const faq = playerFaq(data, league);
   let related: PlayerListItem[] = [];
   let currentSeason: number | null = null;
+  let insights: PlayerInsights | null = null;
   try {
-    [related, currentSeason] = await Promise.all([
+    [related, currentSeason, insights] = await Promise.all([
       getInjuredPlayersList(league),
       getSeasonInfo(league).then((i) => i.current),
+      getPlayerInsights(data, league).catch(() => null),
     ]);
   } catch {
     related = [];
   }
+  const narrative = getNarrative(league, player.slug);
+  const sources = playerSources(injuries);
   const url = `${siteUrl}${playerPath(league, player.slug)}`;
   const bio = bioLine(player);
   const [tp, ts] = teamColors(player.team?.abbreviation ?? null, league);
@@ -188,6 +197,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         primaryImageOfPage: { "@type": "ImageObject", url: ogImage },
         ...(published ? { datePublished: published } : {}),
         ...(lastModified ? { dateModified: lastModified } : {}),
+        ...(narrative ? { lastReviewed: narrative.reviewed, reviewedBy: editorRef } : {}),
       },
       {
         "@type": "Article",
@@ -200,7 +210,9 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         ...(published ? { datePublished: published } : {}),
         ...(lastModified ? { dateModified: lastModified } : {}),
         author: organizationRef,
+        ...(narrative ? { editor: editorRef } : {}),
         publisher: organizationRef,
+        ...(sources.length ? { citation: sources } : {}),
         about: [{ "@id": `${url}#person` }, ...conditions.map((c) => ({ "@id": c["@id"] }))],
         ...(summaries.length ? { abstract: summaries.join(" ") } : {}),
         inLanguage: "en-US",
@@ -327,6 +339,11 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
               <time dateTime={lastModified}>{formatUpdatedET(lastModified)}</time>
             </p>
           )}
+          {narrative && (
+            <p className="text-sm text-text/70">
+              Reviewed <time dateTime={narrative.reviewed}>{formatDate(narrative.reviewed)}</time>
+            </p>
+          )}
           <TrackEvent
             name="view_player"
             params={{
@@ -374,6 +391,9 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         </div>
       )}
 
+      {insights && injuries[0] && <KeyNumbers insights={insights} injury={injuries[0]} league={league} />}
+      {narrative && <WhatHappened narrative={narrative} sources={sources} />}
+
       {injuries.length === 0 ? (
         <p className="mt-8 rounded-xl border border-border bg-surface p-4 text-muted">
           No injuries recorded for this player yet.
@@ -393,6 +413,9 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           )}
         </div>
       )}
+      {insights && injuries[0] && (
+        <TimelineCompare insights={insights} injury={injuries[0]} league={league} name={player.fullName} />
+      )}
       <AdSlot slot="A" />
       {faq.length > 0 && (
         <section aria-labelledby="player-faq" className="rr-gap-lg" data-player-faq>
@@ -409,6 +432,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
           </dl>
         </section>
       )}
+      {insights && <SameTeam insights={insights} league={league} />}
       <RelatedPlayers
         league={league}
         slug={player.slug}
@@ -420,6 +444,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         players={related}
       />
       <AdSlot slot="C" />
+      <PageHistory injuries={injuries} lastModified={lastModified} reviewed={narrative?.reviewed ?? null} />
       </div>
     </>
   );

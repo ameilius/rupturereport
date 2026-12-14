@@ -36,6 +36,13 @@ export function MainNavLinks({ league: forced }: { league?: League } = {}) {
       >
         Stats
       </Link>
+      <Link
+        href={league === "NBA" ? "/guides#nba" : "/guides"}
+        aria-current={pathname?.startsWith("/guides") ? "page" : undefined}
+        className={pathname?.startsWith("/guides") ? "font-semibold text-teal" : "text-muted hover:text-text"}
+      >
+        Guides
+      </Link>
     </>
   );
 }

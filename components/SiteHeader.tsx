@@ -49,7 +49,7 @@ export function SiteHeader({ league }: { league?: League } = {}) {
           <LeagueSwitcher league={league} />
         </Suspense>
         <nav aria-label="Main" className="rr-nav flex items-center gap-5 text-sm">
-          <Suspense fallback={<><Link href="/" className="text-muted hover:text-text">Tracker</Link><Link href="/players" className="text-muted hover:text-text">Players</Link><Link href="/stats" className="text-muted hover:text-text">Stats</Link></>}>
+          <Suspense fallback={<><Link href="/" className="text-muted hover:text-text">Tracker</Link><Link href="/players" className="text-muted hover:text-text">Players</Link><Link href="/stats" className="text-muted hover:text-text">Stats</Link><Link href="/guides" className="text-muted hover:text-text">Guides</Link></>}>
             <MainNavLinks league={league} />
           </Suspense>
           <Link href="/contact" className="text-muted hover:text-text">Contact</Link>
@@ -64,7 +64,7 @@ type FooterLink = [label: string, href: string];
 const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   { title: "NFL", links: [["Tracker", "/"], ["Players", "/players"], ["Stats", "/stats"]] },
   { title: "NBA", links: [["Tracker", "/nba"], ["Players", "/nba/players"], ["Stats", "/nba/stats"]] },
-  { title: "Company", links: [["About", "/about"], ["Contact", "/contact"]] },
+  { title: "Company", links: [["Data guides", "/guides"], ["Methodology", "/methodology"], ["Changelog", "/changelog"], ["About", "/about"], ["Contact", "/contact"]] },
 ];
 
 export function SiteFooter() {

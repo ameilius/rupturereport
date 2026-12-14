@@ -302,3 +302,10 @@ export async function getLeagueStats(league: League): Promise<LeagueStats> {
   s.carryover.label = prevSeasons.map((y) => seasonLabel(league, y)).join(", ");
   return s;
 }
+
+/** Stats for any one season of a league (player pages compare a tear with its own season). Carryover count is not computed. */
+export async function getSeasonStats(league: League, season: number): Promise<LeagueStats> {
+  const rows = await getTrackerRows({ league, season });
+  const ex = await extras(rows.map((r) => r.id));
+  return computeLeagueStats(league, season, rows, ex, 0);
+}

@@ -83,6 +83,11 @@ export default function AboutPage() {
           </li>
           <li><span className="text-text">Leagues never mix.</span> Each league has its own pages, seasons and totals.</li>
         </ul>
+        <p>
+          The full rules, including how recovery stages and medians are computed, are in our{" "}
+          <Link href="/methodology" className={link}>methodology</Link>. Pages are edited by{" "}
+          <a href="https://x.com/rupturereports" rel="author noopener" target="_blank" className={link}>@rupturereports</a>.
+        </p>
       </section>
 
       <section className="mt-8 space-y-4 text-muted">
@@ -90,7 +95,10 @@ export default function AboutPage() {
         <p>
           New tears and recovery milestones (surgery, return to practice, return to play) are added as they&apos;re reported, usually
           within a day of confirmation, and the full list is reviewed every week. Each page shows when it was last updated.
-          Spotted an error or a missing player? <Link href="/contact" className={link}>Send a correction</Link> with a source link.
+          Spotted an error or a missing player? <Link href="/contact" className={link}>Send a correction</Link> with a source link;
+          see the <Link href="/methodology#corrections" className={link}>corrections policy</Link>. Every correction and data batch is
+          dated in the <Link href="/changelog" className={link}>changelog</Link>, and longer reads live in our{" "}
+          <Link href="/guides" className={link}>data guides</Link>.
         </p>
       </section>
 

@@ -1,0 +1,52 @@
+/**
+ * Public changelog, newest first. Seeded from the git history and migration notes (each entry's date is the day the
+ * change shipped). Add an entry with every data correction, new tear batch or reader-facing feature.
+ */
+export type ChangeKind = "Data" | "Correction" | "Method" | "Site";
+
+export interface ChangeEntry {
+  date: string; // YYYY-MM-DD (US Eastern)
+  kind: ChangeKind;
+  league?: "NFL" | "NBA";
+  text: string;
+  /** Optional internal link for more detail. */
+  href?: string;
+}
+
+export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-14", kind: "Correction", league: "NFL", href: "/players/devon-achane", text: "De'Von Achane: his Nov 11 surgery update is now marked \"surgery date not reported\" (coach Jeff Hafley confirmed the surgery but not its date). Tear-to-surgery stats no longer count it as 45 days. The NFL 2026 median stays at 3 days, now from 6 dated surgeries instead of 7." },
+  { date: "2026-12-14", kind: "Site", href: "/guides", text: "New data guides built from our own data: NFL Achilles tears by position, turf vs grass and games vs practice, tear-to-surgery times, ACL return timelines, and NBA 2026-27 Achilles tears." },
+  { date: "2026-12-14", kind: "Site", text: "Player pages now include a sourced \"What happened\" account with its sources, review date and byline, plus days since the tear, tear-to-surgery vs the season median (with n), tracked comparable returns, same-team context and a dated page history. The duplicate \"What injury did he suffer?\" FAQ answer was removed." },
+  { date: "2026-12-14", kind: "Method", href: "/methodology", text: "Published the methodology and corrections policy, and this changelog." },
+  { date: "2026-12-08", kind: "Correction", league: "NFL", href: "/players/deshaun-watson", text: "Deshaun Watson moved back to Diagnosis. The Nov 30 surgery repaired a tibial plateau fracture and a torn LCL; ACL reconstruction is expected in March (ESPN). The Dec 5 surgery-stage entry was removed." },
+  { date: "2026-12-08", kind: "Data", league: "NFL", href: "/players/jarrian-jones", text: "Added Jarrian Jones (JAX CB): torn left ACL, Week 12 vs the Titans." },
+  { date: "2026-12-07", kind: "Site", text: "Visual polish: one focus ring across the site, consistent section spacing and roomier tables." },
+  { date: "2026-12-05", kind: "Data", league: "NFL", href: "/players/jadarian-price", text: "Added Jadarian Price (SEA RB): torn ACL in practice on Dec 3." },
+  { date: "2026-12-05", kind: "Method", text: "Surgeries reported without a date are kept on the timeline but left out of tear-to-surgery stats." },
+  { date: "2026-12-04", kind: "Site", text: "New look with a light/dark theme toggle; share cards restyled (dark)." },
+  { date: "2026-12-03", kind: "Data", league: "NFL", href: "/players/deshaun-watson", text: "Noted that Deshaun Watson's 2026 left ACL tear is his third torn ACL." },
+  { date: "2026-12-01", kind: "Data", league: "NFL", text: "Added Jackson Powers-Johnson (LV G): torn Achilles in practice on Nov 27. Micah Parsons marked as returned (Nov 25 at the Rams)." },
+  { date: "2026-12-01", kind: "Site", href: "/about", text: "Added the About and Privacy pages." },
+  { date: "2026-11-30", kind: "Data", league: "NFL", text: "Added Deshaun Watson (CLE QB), torn left ACL in Week 12 vs the Raiders, and Malik Washington (MIA WR), torn ACL in Week 12 vs the Jets." },
+  { date: "2026-11-27", kind: "Data", league: "NFL", href: "/players/bill-murray", text: "Added Bill Murray (LAR G): torn Achilles, Week 12 vs the Packers." },
+  { date: "2026-11-26", kind: "Site", text: "\"Last updated\" dates now use US Eastern time." },
+  { date: "2026-11-24", kind: "Data", league: "NBA", href: "/nba/players/donte-divincenzo", text: "Donte DiVincenzo cleared for team activities and 5-on-5 scrimmages (ESPN)." },
+  { date: "2026-11-24", kind: "Data", league: "NFL", text: "Added 2025-season NFL carryovers still recovering into 2026, including Tyrell Shavers (BUF WR), who returned Nov 22. They are never counted in 2026 totals." },
+  { date: "2026-11-24", kind: "Site", text: "Stats pages gained \"Cite this data\" and \"Embed this\"; player pages gained a short FAQ." },
+  { date: "2026-11-23", kind: "Data", league: "NFL", href: "/players/micah-parsons", text: "Added Micah Parsons (GB DE) as the first NFL 2025-season carryover: torn left ACL, Dec 14, 2025." },
+  { date: "2026-11-17", kind: "Data", text: "Weekly update. NFL: De'Von Achane surgery confirmed by his coach. NBA: Jimmy Butler plans a G League rehab game." },
+  { date: "2026-11-16", kind: "Data", league: "NFL", href: "/players/aidan-hutchinson", text: "Added Aidan Hutchinson (DET DE): torn right ACL, Week 10 vs the Patriots in Munich." },
+  { date: "2026-11-10", kind: "Data", league: "NBA", text: "Weekly update: progress notes for Jimmy Butler and Donte DiVincenzo. No new confirmed tears." },
+  { date: "2026-11-03", kind: "Data", league: "NBA", text: "Weekly update: Johnny Furphy practicing with the G League's Noblesville Boom; Thomas Sorber limited at camp. No new confirmed tears." },
+  { date: "2026-10-30", kind: "Site", href: "/stats", text: "Launched the NFL and NBA stats pages." },
+  { date: "2026-10-29", kind: "Data", league: "NFL", href: "/players/erick-all-jr", text: "Added Erick All Jr. (CIN TE): torn right ACL, Week 7 at Baltimore." },
+  { date: "2026-10-28", kind: "Data", league: "NBA", href: "/nba", text: "Launched NBA tracking: 2026-27 tears plus 2025-26 carryovers (Jimmy Butler, Johnny Furphy, Thomas Sorber, Vince Williams Jr.)." },
+  { date: "2026-10-27", kind: "Data", league: "NFL", text: "Weekly update: Thaddeus Dixon seen rehabbing on the field with trainers. No new confirmed tears." },
+  { date: "2026-10-23", kind: "Data", league: "NFL", href: "/players/anton-harrison", text: "Added Anton Harrison (JAX OT): torn ACL found during knee surgery on Oct 22." },
+  { date: "2026-10-22", kind: "Data", league: "NFL", href: "/players/mario-edwards-jr", text: "Added Mario Edwards Jr.'s ACL surgery update." },
+  { date: "2026-10-20", kind: "Data", league: "NFL", href: "/players/blake-grupe", text: "Added Blake Grupe (LAR K): torn ACL, Week 6 vs the Cardinals. Javon Hargrave moved to IR." },
+  { date: "2026-10-15", kind: "Method", league: "NFL", text: "Non-game tears show the practice site, and a practice surface only when a credible report states it. Game-surface stats still use game-day stadiums only." },
+  { date: "2026-10-13", kind: "Data", league: "NFL", text: "Backfilled Mario Edwards Jr. (HOU DT), torn ACL in Week 3. Added player bios (birth date, height, weight) where ESPN lists them." },
+  { date: "2026-10-13", kind: "Site", text: "Season archive pages, recovery-stage stepper on player pages and the turf vs grass breakdown." },
+  { date: "2026-10-12", kind: "Data", league: "NFL", text: "Launched with 25 confirmed 2026 NFL ACL and Achilles tears, each with sources, plus the first surgery updates." },
+];
