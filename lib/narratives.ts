@@ -17,6 +17,13 @@ const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:stephen-carlson": {
+    reviewed: R,
+    paragraphs: [
+      "Stephen Carlson hurt his left knee on the Bears' opening drive of their win over the Dolphins in Miami on Dec. 13, 2026. The tight end was trying to corral a pass and left the field with the help of a trainer, ESPN reported. He did not return. The next day, Ian Rapoport reported that Carlson had torn his ACL.",
+      "Carlson was the latest injury in a thin Bears tight end room: Cole Kmet suffered a season-ending knee injury in Week 7, and Colston Loveland missed the Miami game with a knee injury. Linebacker Devin Bush tore his ACL in the same game. No surgery date or return timeline has been reported.",
+    ],
+  },
   "NFL:devin-bush": {
     reviewed: R,
     paragraphs: [

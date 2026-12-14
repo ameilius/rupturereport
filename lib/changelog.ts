@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/stephen-carlson", text: "Added Stephen Carlson (CHI TE): torn left ACL in the Week 14 win at the Dolphins on Dec 13." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/devin-bush", text: "Added Devin Bush (CHI LB): torn right ACL in the Week 14 win at the Dolphins on Dec 13; out for the season." },
   { date: "2026-12-14", kind: "Site", text: "Renamed the footer column with Data guides, Methodology, Changelog, About and Contact from \"Company\" to \"The tracker\"." },
   { date: "2026-12-14", kind: "Correction", league: "NFL", href: "/players/devon-achane", text: "De'Von Achane: his Nov 11 surgery update is now marked \"surgery date not reported\" (coach Jeff Hafley confirmed the surgery but not its date). Tear-to-surgery stats no longer count it as 45 days. The NFL 2026 median stays at 3 days, now from 6 dated surgeries instead of 7." },
