@@ -64,7 +64,7 @@ type FooterLink = [label: string, href: string];
 const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   { title: "NFL", links: [["Tracker", "/"], ["Players", "/players"], ["Stats", "/stats"]] },
   { title: "NBA", links: [["Tracker", "/nba"], ["Players", "/nba/players"], ["Stats", "/nba/stats"]] },
-  { title: "Company", links: [["Data guides", "/guides"], ["Methodology", "/methodology"], ["Changelog", "/changelog"], ["About", "/about"], ["Contact", "/contact"]] },
+  { title: "The tracker", links: [["Data guides", "/guides"], ["Methodology", "/methodology"], ["Changelog", "/changelog"], ["About", "/about"], ["Contact", "/contact"]] },
 ];
 
 export function SiteFooter() {

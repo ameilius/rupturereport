@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-14", kind: "Site", text: "Renamed the footer column with Data guides, Methodology, Changelog, About and Contact from \"Company\" to \"The tracker\"." },
   { date: "2026-12-14", kind: "Correction", league: "NFL", href: "/players/devon-achane", text: "De'Von Achane: his Nov 11 surgery update is now marked \"surgery date not reported\" (coach Jeff Hafley confirmed the surgery but not its date). Tear-to-surgery stats no longer count it as 45 days. The NFL 2026 median stays at 3 days, now from 6 dated surgeries instead of 7." },
   { date: "2026-12-14", kind: "Site", href: "/guides", text: "New data guides built from our own data: NFL Achilles tears by position, turf vs grass and games vs practice, tear-to-surgery times, ACL return timelines, and NBA 2026-27 Achilles tears." },
   { date: "2026-12-14", kind: "Site", text: "Player pages now include a sourced \"What happened\" account with its sources, review date and byline, plus days since the tear, tear-to-surgery vs the season median (with n), tracked comparable returns, same-team context and a dated page history. The duplicate \"What injury did he suffer?\" FAQ answer was removed." },
