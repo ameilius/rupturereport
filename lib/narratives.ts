@@ -17,6 +17,13 @@ const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:devin-bush": {
+    reviewed: R,
+    paragraphs: [
+      "Devin Bush tore the ACL in his right knee early in the third quarter of the Bears' win over the Dolphins in Miami on Dec. 13, 2026. The linebacker went down awkwardly while defending a short pass, grabbed at his right knee and was carted off. The first fear was an MCL sprain, but an MRI showed the torn ACL, Adam Schefter reported the next day. The injury ends his season.",
+      "Bush, from nearby Pembroke Pines, Florida, was the Bears' guest captain for the game and had 71 tackles, second-most on the team, and two sacks before the injury, according to ESPN. He tore the ACL in the same knee in 2020, his second season with the Steelers. No surgery date has been reported.",
+    ],
+  },
   "NFL:brian-burns": {
     reviewed: R,
     paragraphs: [
