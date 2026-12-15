@@ -11,12 +11,26 @@ export interface Narrative {
   /** Date (YYYY-MM-DD) an editor last checked this paragraph against its sources. */
   reviewed: string;
   paragraphs: string[];
+  /** Extra reports the paragraphs cite that are not stored on a tear or update row; listed with the page's sources. */
+  sources?: string[];
 }
 
 const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:cole-kmet": {
+    reviewed: "2026-12-14",
+    paragraphs: [
+      "Cole Kmet hurt his right knee with 5:46 left in the fourth quarter of the Bears' 30-24 home win over the Patriots at Soldier Field on Oct. 22, 2026. The tight end had just caught an 8-yard pass when Patriots defenders Christian Gonzalez and Robert Spillane brought him down along the Bears' sideline. He could not put weight on his right leg and was carted off. After testing the next day, coach Ben Johnson said Kmet would miss the rest of the season, and the Bears placed him on injured reserve, ESPN reported.",
+      "The Bears have never publicly named the ligament; the team has called it a serious knee injury. The ACL diagnosis comes from media reports: CBS Sports wrote on Dec. 14 that Kmet \"is out for the year with his torn ACL from October,\" and Pro Football Rumors and NBC Sports' Pro Football Talk have also reported it as an ACL tear.",
+      "In a December interview on the Hoge & Jahns podcast, Kmet said he had surgery in Los Angeles with Dr. Neal ElAttrache a few days after arriving there and has started rehab, as reported by A to Z Sports. The surgery date was not reported.",
+    ],
+    sources: [
+      "https://www.profootballrumors.com/2026/12/bears-stephen-carlson-suffers-acl-tear",
+      "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-te-stephen-carlson-tore-his-acl-sunday",
+    ],
+  },
   "NFL:stephen-carlson": {
     reviewed: R,
     paragraphs: [

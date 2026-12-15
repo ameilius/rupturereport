@@ -159,7 +159,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
     related = [];
   }
   const narrative = getNarrative(league, player.slug);
-  const sources = playerSources(injuries);
+  const sources = [...playerSources(injuries), ...(narrative?.sources ?? [])].filter((u, i, a) => a.indexOf(u) === i);
   const url = `${siteUrl}${playerPath(league, player.slug)}`;
   const bio = bioLine(player);
   const [tp, ts] = teamColors(player.team?.abbreviation ?? null, league);

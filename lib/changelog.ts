@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/cole-kmet", text: "Added Cole Kmet (CHI TE): right knee injury in the Week 7 home win over the Patriots on Oct 22, now reported as a torn ACL (CBS Sports and others; the Bears have not named the ligament). Surgery reported without a date." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/stephen-carlson", text: "Added Stephen Carlson (CHI TE): torn left ACL in the Week 14 win at the Dolphins on Dec 13." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/devin-bush", text: "Added Devin Bush (CHI LB): torn right ACL in the Week 14 win at the Dolphins on Dec 13; out for the season." },
   { date: "2026-12-14", kind: "Site", text: "Renamed the footer column with Data guides, Methodology, Changelog, About and Contact from \"Company\" to \"The tracker\"." },
