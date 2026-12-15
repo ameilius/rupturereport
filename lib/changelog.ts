@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-15", kind: "Data", league: "NBA", href: "/nba/players/johnny-furphy", text: "Weekly update. NBA: Johnny Furphy moved to Full practice after playing his first G League game since the tear (Dec 6, Noblesville Boom); Henri Veesaar moved to Surgery, per the NBA injury report (date not reported). NFL: no stage changes. No new confirmed tears beyond the Dec 14 additions." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/cole-kmet", text: "Added Cole Kmet (CHI TE): right knee injury in the Week 7 home win over the Patriots on Oct 22, now reported as a torn ACL (CBS Sports and others; the Bears have not named the ligament). Surgery reported without a date." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/stephen-carlson", text: "Added Stephen Carlson (CHI TE): torn left ACL in the Week 14 win at the Dolphins on Dec 13." },
   { date: "2026-12-14", kind: "Data", league: "NFL", href: "/players/devin-bush", text: "Added Devin Bush (CHI LB): torn right ACL in the Week 14 win at the Dolphins on Dec 13; out for the season." },

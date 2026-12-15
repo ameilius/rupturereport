@@ -331,10 +331,11 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NBA:henri-veesaar": {
-    reviewed: R,
+    reviewed: "2026-12-15",
     paragraphs: [
       "Henri Veesaar, the No. 52 pick in the 2026 NBA draft, tore his right ACL during a workout on Sept. 15, 2026, before his rookie season with the Hawks began.",
-      "Atlanta announced the injury on Sept. 21, said surgery was planned for October, and said the center is expected to miss the entire 2026-27 season. A completed surgery and its date have not been reported, so his timeline stays at the Diagnosis stage.",
+      "Atlanta announced the injury on Sept. 21, said surgery was planned for October, and said the center is expected to miss the entire 2026-27 season.",
+      "The NBA's official injury report listed him with a \"Right ACL Tear\" through Nov. 22; starting with the Nov. 26 report, the listing changed to \"Right ACL Repair / Surgery,\" so the surgery has been done. The surgery date was not reported.",
     ],
   },
   "NBA:donte-divincenzo": {
@@ -374,11 +375,12 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NBA:johnny-furphy": {
-    reviewed: R,
+    reviewed: "2026-12-15",
     paragraphs: [
       "Johnny Furphy was hurt late in the third quarter of the Pacers' 122-104 loss in Toronto on Feb. 8, 2026. He finished a one-handed dunk, landed, immediately clutched his right knee and left the floor in a wheelchair. An MRI at the Hospital for Special Surgery in New York confirmed a torn right ACL the next day.",
       "Dr. Brian Cole repaired it at Rush in Chicago on Feb. 24, and coach Rick Carlisle called the surgery \"very successful.\" In late September, Pacers executives said Furphy had hit all of his rehab benchmarks and that a return around the middle of the season was still the target.",
-      "On Oct. 30 he was assigned to the G League's Noblesville Boom to get practice time, then recalled on Oct. 31. No firm return date has been set.",
+      "On Oct. 30 he was assigned to the G League's Noblesville Boom to get practice time, then recalled on Oct. 31.",
+      "On Dec. 6 he played his first game since the injury, on assignment with the Boom: 14 points on 7-of-7 shooting in 14 minutes of a 153-116 win over the Cleveland Charge, according to the team's recap. The Pacers still list him out for NBA games (return-to-competition reconditioning), and no NBA return date has been set.",
     ],
   },
   "NBA:thomas-sorber": {
