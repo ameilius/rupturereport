@@ -322,6 +322,13 @@ export const NARRATIVES: Record<string, Narrative> = {
   },
 
   // ---------------------------------------------------------------- NBA
+  "NBA:ajay-mitchell": {
+    reviewed: "2026-12-19",
+    paragraphs: [
+      "Ajay Mitchell suffered a torn ACL and MCL in his left knee during the second quarter of the Thunder's 121-109 loss to the Hornets in Charlotte on Dec. 18, 2026. His knee buckled on a drive to the basket and he had to be carried off the court. Oklahoma City announced the diagnosis the next day, ruling the guard out for the remainder of the 2026-27 season, ESPN and Shams Charania reported.",
+      "The 24-year-old third-year guard had moved into a starting role as Oklahoma City's No. 2 offensive option behind Shai Gilgeous-Alexander, averaging 17.2 points and 4.0 assists per game before the injury. The Thunder said surgery has not yet been scheduled.",
+    ],
+  },
   "NBA:jimmy-butler": {
     reviewed: R,
     paragraphs: [
