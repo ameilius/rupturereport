@@ -19,7 +19,7 @@ const TOP_LEVEL = new Set(["opengraph-image", "players", "stats", "terms", "cont
 const DOTTED_SEGMENT = /^\/([^/]*\.[^/]*)$/;
 const ROOT_FILES = new Set([
   "ads.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "favicon.ico", "icon.png", "apple-icon.png",
-  "manifest.webmanifest", "opengraph-image.png", "twitter-image.png",
+  "manifest.webmanifest", "opengraph-image.png", "twitter-image.png", "c67a44f7fac4e5b7a7e58420b9c4c2ac.txt",
 ]);
 
 function notFoundRewrite(req: NextRequest, league: "NFL" | "NBA" = "NFL") {

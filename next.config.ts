@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       key: "Cache-Control",
       value: "public, max-age=300, s-maxage=3600",
     };
+    const sitemapCache = {
+      key: "Cache-Control",
+      value: "public, max-age=300, s-maxage=300",
+    };
     return [
       { source: "/players/:slug.png", headers: [images] },
       { source: "/brand/:path*", headers: [images] },
@@ -31,7 +35,8 @@ const nextConfig: NextConfig = {
       { source: "/media/:path*", headers: [images] },
       { source: "/ads.txt", headers: [textFiles, { key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       { source: "/robots.txt", headers: [textFiles] },
-      { source: "/sitemap.xml", headers: [textFiles] },
+      { source: "/sitemap.xml", headers: [sitemapCache] },
+      { source: "/c67a44f7fac4e5b7a7e58420b9c4c2ac.txt", headers: [textFiles, { key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       { source: "/llms.txt", headers: [textFiles] },
       { source: "/llms-full.txt", headers: [textFiles] },
     ];

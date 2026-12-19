@@ -47,8 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${siteUrl}/methodology`, lastModified: new Date("2026-12-14"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/changelog`, lastModified: CHANGELOG[0] ? new Date(CHANGELOG[0].date) : undefined, changeFrequency: "weekly", priority: 0.5 },
-    { url: `${siteUrl}${GUIDES_PATH}`, changeFrequency: "weekly", priority: 0.7 },
-    ...ARTICLES.map((a) => ({ url: `${siteUrl}${articlePath(a.slug)}`, changeFrequency: "weekly" as const, priority: 0.7 })),
+    { url: `${siteUrl}${GUIDES_PATH}`, lastModified: new Date(ARTICLES.reduce((m, a) => (a.published > m ? a.published : m), "2026-12-14")), changeFrequency: "weekly", priority: 0.7 },
+    ...ARTICLES.map((a) => ({ url: `${siteUrl}${articlePath(a.slug)}`, lastModified: new Date(a.published), changeFrequency: "weekly" as const, priority: 0.7 })),
   ];
 
   try {
@@ -86,6 +86,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       null,
     );
     const nbaLast = newestNba ? new Date(newestNba) : undefined;
+    // Guides compute their numbers live from each league's tracker data; advance lastmod when league data is newer than published.
+    const nflLast = newest ? new Date(newest) : undefined;
+    let guidesLatest: Date | undefined;
+    for (const entry of entries) {
+      const a = ARTICLES.find((art) => `${siteUrl}${articlePath(art.slug)}` === entry.url);
+      if (!a) continue;
+      const pub = new Date(a.published);
+      const leagueLast = a.league === "NBA" ? nbaLast : nflLast;
+      const effective = leagueLast && leagueLast > pub ? leagueLast : pub;
+      entry.lastModified = effective;
+      if (!guidesLatest || effective > guidesLatest) guidesLatest = effective;
+    }
+    const guidesIndex = entries.find((e) => e.url === `${siteUrl}${GUIDES_PATH}`);
+    if (guidesIndex && guidesLatest) guidesIndex.lastModified = guidesLatest;
     entries.push(
       { url: `${siteUrl}/nba`, lastModified: nbaLast, changeFrequency: "daily", priority: 1 },
       { url: `${siteUrl}/nba/players`, lastModified: nbaLast, changeFrequency: "daily", priority: 0.9 },

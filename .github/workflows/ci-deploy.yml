@@ -73,3 +73,6 @@ jobs:
       - name: Overflow + status + console errors (390 / 1440)
         timeout-minutes: 8
         run: NODE_PATH=/tmp/pw/node_modules node scripts/audit/overflow-check.mjs
+      - name: Notify IndexNow (Bing, DuckDuckGo, ChatGPT Search, Yandex)
+        continue-on-error: true
+        run: node scripts/ping-indexnow.mjs
