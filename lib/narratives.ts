@@ -382,13 +382,15 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NBA:johnny-furphy": {
-    reviewed: "2026-12-15",
+    reviewed: "2026-12-22",
     paragraphs: [
       "Johnny Furphy was hurt late in the third quarter of the Pacers' 122-104 loss in Toronto on Feb. 8, 2026. He finished a one-handed dunk, landed, immediately clutched his right knee and left the floor in a wheelchair. An MRI at the Hospital for Special Surgery in New York confirmed a torn right ACL the next day.",
       "Dr. Brian Cole repaired it at Rush in Chicago on Feb. 24, and coach Rick Carlisle called the surgery \"very successful.\" In late September, Pacers executives said Furphy had hit all of his rehab benchmarks and that a return around the middle of the season was still the target.",
       "On Oct. 30 he was assigned to the G League's Noblesville Boom to get practice time, then recalled on Oct. 31.",
-      "On Dec. 6 he played his first game since the injury, on assignment with the Boom: 14 points on 7-of-7 shooting in 14 minutes of a 153-116 win over the Cleveland Charge, according to the team's recap. The Pacers still list him out for NBA games (return-to-competition reconditioning), and no NBA return date has been set.",
+      "On Dec. 6 he played his first game since the injury, on assignment with the Boom: 14 points on 7-of-7 shooting in 14 minutes of a 153-116 win over the Cleveland Charge, according to the team's recap.",
+      "He returned to the NBA court on Dec. 20, 2026, playing seven minutes with three rebounds in Indiana's win at the LA Clippers, his first NBA appearance since the tear. The next night he played 10 minutes and scored four points in a loss at the Lakers.",
     ],
+    sources: ["https://www.nba.com/game/ind-vs-lal-0022600418/box-score"],
   },
   "NBA:thomas-sorber": {
     reviewed: R,
