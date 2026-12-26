@@ -346,14 +346,15 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NBA:donte-divincenzo": {
-    reviewed: "2026-12-24",
+    reviewed: "2026-12-26",
     paragraphs: [
       "Donte DiVincenzo went down 1:19 into Game 4 of the Timberwolves' first-round playoff series against the Nuggets at Target Center on April 25, 2026, slipping to the court while chasing a ball. He put little to no weight on his right foot and left the arena in a wheelchair; Minnesota won the game to lead the series 3-1.",
       "An MRI the next day by Dr. Craig Bennett at Mayo Clinic Sports Medicine showed a ruptured right Achilles, and the team announced that Dr. Martin O'Malley of the Hospital for Special Surgery operated in New York that afternoon.",
       "In a video the team released on Nov. 1, O'Malley said he was \"on schedule, if not certainly ahead of schedule.\" On Nov. 24, Shams Charania reported that DiVincenzo had been fully cleared for team activities, had completed 5-on-5 scrimmages and was targeting a debut around the New Year.",
       "On Dec. 24, ESPN's Shams Charania and Dave McMenamin reported that DiVincenzo is set to make his 2026-27 season debut on Christmas Day, Dec. 25, against the Oklahoma City Thunder, 244 days after the tear. ESPN noted that 244 days is one of the fastest returns from an Achilles tear in NBA history.",
+      "He returned to the NBA court on Christmas Day, Dec. 25, 2026, making his season debut against the Oklahoma City Thunder 244 days after the tear. He played 23:42 off the bench and finished with 13 points (4-of-10 FG, 4-of-9 from three), 0 rebounds and 3 assists in Minnesota's 114-107 loss, according to the NBA.com box score.",
     ],
-    sources: ["https://www.espn.com/nba/story/_/id/50868864/minnesota-timberwolves-donte-divincenzo-achilles-nba"],
+    sources: ["https://www.espn.com/nba/story/_/id/50868864/minnesota-timberwolves-donte-divincenzo-achilles-nba", "https://www.nba.com/game/okc-vs-min-0022600013/box-score"],
   },
   "NBA:jamir-watkins": {
     reviewed: R,
