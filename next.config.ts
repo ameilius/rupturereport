@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  poweredByHeader: false,
   experimental: {
     agentFeedback: true,
     // admin image uploads (5 MB cap enforced server-side) + multipart overhead
@@ -28,7 +29,39 @@ const nextConfig: NextConfig = {
       key: "Cache-Control",
       value: "public, max-age=300, s-maxage=300",
     };
+    // Security headers. Pages use a CSP that allows Next.js inline hydration scripts, GA4 and AdSense
+    // (Google notes AdSense domains change over time, so the Google hosts use wildcards).
+    // /embed/* is excluded: those cards are meant to be framed anywhere and send their own
+    // "frame-ancestors *" CSP from app/embed/[league]/route.ts.
+    const baseSecurity = [
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ];
+    const csp = [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.google-analytics.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://*.gstatic.com https://static.cloudflareinsights.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://*.gstatic.com https://cloudflareinsights.com",
+      "frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com",
+      "worker-src 'self' blob:",
+      "upgrade-insecure-requests",
+    ].join("; ");
     return [
+      {
+        source: "/",
+        headers: [...baseSecurity, { key: "X-Frame-Options", value: "DENY" }, { key: "Content-Security-Policy", value: csp }],
+      },
+      {
+        source: "/((?!embed(?:/|$)).*)",
+        headers: [...baseSecurity, { key: "X-Frame-Options", value: "DENY" }, { key: "Content-Security-Policy", value: csp }],
+      },
+      { source: "/embed/:path*", headers: baseSecurity },
       { source: "/players/:slug.png", headers: [images] },
       { source: "/brand/:path*", headers: [images] },
       { source: "/teams/:path*", headers: [images] },
