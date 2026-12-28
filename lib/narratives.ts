@@ -19,6 +19,13 @@ const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:jeremiah-trotter-jr": {
+    reviewed: "2026-12-28",
+    paragraphs: [
+      "Jeremiah Trotter Jr. hurt his knee early in the second quarter of the Eagles' 17-13 home loss to the Texans at Lincoln Financial Field on Dec. 24, 2026. His leg appeared to give out while he was engaged in a block, and he was carted to the locker room after being evaluated in the medical tent, ESPN reported. The Eagles ruled him out.",
+      "On Dec. 28, Mike Garafolo reported, citing sources, that Trotter had suffered a torn ACL in the loss to the Texans, calling it a tough end to a breakout season for the linebacker, who had 97 tackles and 1.5 sacks in 14 games with eight starts. The side, the mechanism and a surgery date have not been reported.",
+    ],
+  },
   "NFL:maliek-collins": {
     reviewed: "2026-12-28",
     paragraphs: [
