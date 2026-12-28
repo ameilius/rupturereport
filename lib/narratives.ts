@@ -19,6 +19,14 @@ const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:maliek-collins": {
+    reviewed: "2026-12-28",
+    paragraphs: [
+      "Maliek Collins tore his Achilles on the second play of overtime in the Browns' 23-20 loss to the Ravens at M&T Bank Stadium in Baltimore on Dec. 27, 2026. The defensive tackle did not return and was helped off the field, ESPN reported.",
+      "On Dec. 28, Adam Schefter reported that Collins had torn his Achilles, citing a source, and said he is expected to be back for the start of next season. The injury ends his 2026 season. It is his second straight season-ending injury: a quad injury in December 2025 cost him the final five games of last season.",
+      "The side, the mechanism and a surgery date have not been reported.",
+    ],
+  },
   "NFL:cole-kmet": {
     reviewed: "2026-12-14",
     paragraphs: [

@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/maliek-collins", text: "Added Maliek Collins (CLE DT): torn Achilles on the second play of overtime in the Week 16 loss at Baltimore on Dec 27; out for the season." },
   { date: "2026-12-26", kind: "Data", league: "NBA", href: "/nba/players/donte-divincenzo", text: "Donte DiVincenzo (MIN G) moved to Returned after his Christmas Day season debut on Dec. 25 against the Thunder, 244 days after his April 25 Achilles tear. He played 23:42 with 13 points, 0 rebounds and 3 assists in Minnesota's 114-107 loss." },
   { date: "2026-12-24", kind: "Data", league: "NBA", href: "/nba/players/donte-divincenzo", text: "Donte DiVincenzo (MIN G) is set to make his 2026-27 season debut on Christmas Day (Dec. 25) against the Thunder, 244 days after his April 25 Achilles tear, ESPN reported. His stage remains Full practice until he plays." },
   { date: "2026-12-22", kind: "Data", league: "NBA", href: "/nba/players/johnny-furphy", text: "Weekly update. NBA: Johnny Furphy moved to Returned after making his 2026-27 NBA season debut on Dec. 20 at the LA Clippers. NFL: no stage changes. No new confirmed tears." },
