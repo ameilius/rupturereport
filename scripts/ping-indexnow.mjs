@@ -46,20 +46,24 @@ async function main() {
   console.log(`IndexNow: submitting ${urlList.length} URL(s) for ${HOST}`);
   for (const u of urlList) console.log(`  - ${u}`);
 
-  const post = await fetch("https://api.indexnow.org/IndexNow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: HOST,
-      key: KEY,
-      keyLocation: KEY_LOCATION,
-      urlList,
-    }),
-  });
-  const body = (await post.text()).trim();
-  console.log(`IndexNow HTTP ${post.status}${body ? ` — ${body.slice(0, 200)}` : ""}`);
-  if (post.status !== 200 && post.status !== 202) {
-    console.warn(`IndexNow non-success status ${post.status} (non-fatal)`);
+  // Shared endpoint forwards to all IndexNow engines; Bing direct makes submissions show in Bing Webmaster Tools.
+  const ENDPOINTS = ["https://api.indexnow.org/IndexNow", "https://www.bing.com/indexnow"];
+  const payload = JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList });
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const post = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: payload,
+      });
+      const body = (await post.text()).trim();
+      console.log(`IndexNow ${endpoint} HTTP ${post.status}${body ? `: ${body.slice(0, 200)}` : ""}`);
+      if (post.status !== 200 && post.status !== 202) {
+        console.warn(`IndexNow non-success status ${post.status} from ${endpoint} (non-fatal)`);
+      }
+    } catch (err) {
+      console.warn(`IndexNow error from ${endpoint} (non-fatal): ${err?.message || err}`);
+    }
   }
 }
 
