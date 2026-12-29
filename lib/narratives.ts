@@ -19,6 +19,18 @@ const R = "2026-12-14";
 
 export const NARRATIVES: Record<string, Narrative> = {
   // ---------------------------------------------------------------- NFL
+  "NFL:josiah-trotter": {
+    reviewed: "2026-12-28",
+    paragraphs: [
+      "Josiah Trotter tore his ACL early in the third quarter of the Buccaneers' 26-9 road win over the Falcons at Mercedes-Benz Stadium on Dec. 27, 2026. The rookie linebacker suffered a non-contact knee injury on a pass rush when his knee buckled as he tried to change directions, NBC Sports reported. He was carted off and ruled out. ESPN's play-by-play records the injury with 14:10 left in the third quarter.",
+      "On Dec. 28, Adam Schefter reported, per league sources, that tests revealed Trotter had torn his ACL. Pro Football Rumors reported that the injury ends his rookie season. His brother, Eagles linebacker Jeremiah Trotter Jr., also tore his ACL in Week 16, on Dec. 24 against the Texans. The side and a surgery date have not been reported.",
+    ],
+    sources: [
+      "https://www.nbcsports.com/nfl/josiah-trotter/0000019f-af74-dd3d-abdf-bf7df0900000/news",
+      "https://www.espn.com/nfl/game/_/gameId/401873146",
+      "https://www.profootballrumors.com/2026/12/bucs-lb-josiah-trotter-suffers-torn-acl",
+    ],
+  },
   "NFL:jeremiah-trotter-jr": {
     reviewed: "2026-12-28",
     paragraphs: [

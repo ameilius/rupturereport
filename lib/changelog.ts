@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/josiah-trotter", text: "Added Josiah Trotter (TB LB): torn ACL early in the third quarter of the Week 16 win at Atlanta on Dec 27; out for the rest of his rookie season." },
   { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/jeremiah-trotter-jr", text: "Added Jeremiah Trotter Jr. (PHI LB): torn ACL early in the second quarter of the Week 16 home loss to the Texans on Dec 24, reported by Mike Garafolo on Dec 28." },
   { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/maliek-collins", text: "Added Maliek Collins (CLE DT): torn Achilles on the second play of overtime in the Week 16 loss at Baltimore on Dec 27; out for the season." },
   { date: "2026-12-26", kind: "Data", league: "NBA", href: "/nba/players/donte-divincenzo", text: "Donte DiVincenzo (MIN G) moved to Returned after his Christmas Day season debut on Dec. 25 against the Thunder, 244 days after his April 25 Achilles tear. He played 23:42 with 13 points, 0 rebounds and 3 assists in Minnesota's 114-107 loss." },
