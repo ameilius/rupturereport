@@ -127,8 +127,13 @@ export default function PrivacyPage() {
       <section className="mt-8 space-y-4 text-muted">
         <h2 className="text-2xl font-[650] text-text">Emails you send us</h2>
         <p>
-          If you email us (for example with a correction), we use your address and message only to reply and to fix the data.
-          We don&apos;t add you to any mailing list.
+          If you email us or use the contact form (for example with a correction), we use your address and message only to reply
+          and to fix the data. We don&apos;t add you to any mailing list. The contact form uses Cloudflare Turnstile to block
+          spam, which may process technical information such as your IP address and browser details; see{" "}
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/" className={ext} rel="noopener" target="_blank">
+            Cloudflare&apos;s Turnstile privacy policy
+          </a>
+          .
         </p>
       </section>
 

@@ -176,7 +176,7 @@ export function SameTeam({ insights, league }: { insights: PlayerInsights; leagu
 }
 
 /** Dated history of this page's facts: tear, every recorded update, last data change and editorial review. */
-export function PageHistory({ injuries, lastModified, reviewed }: { injuries: Injury[]; lastModified: string | null; reviewed: string | null }) {
+export function PageHistory({ injuries, lastModified, reviewed, playerName }: { injuries: Injury[]; lastModified: string | null; reviewed: string | null; playerName?: string }) {
   const events: { date: string; text: string }[] = [];
   for (const i of injuries) {
     if (i.injuryDate) events.push({ date: i.injuryDate.slice(0, 10), text: `${formatInjuryType(i.injuryType)} tear` });
@@ -204,7 +204,8 @@ export function PageHistory({ injuries, lastModified, reviewed }: { injuries: In
         Facts come only from the cited reports; details that haven&apos;t been reported stay blank.{" "}
         <Link href="/methodology" className={link}>Methodology &amp; corrections policy</Link> ·{" "}
         <Link href="/changelog" className={link}>Changelog</Link> ·{" "}
-        <Link href="/contact" className={link}>Report a correction</Link>
+        {/* Hash prefill: the fragment is never sent to the server or indexed, so no crawlable /contact?... URLs. */}
+        <Link href={playerName ? "/contact#topic=correction&player=" + encodeURIComponent(playerName) : "/contact"} className={`${link} whitespace-nowrap`}>Report a correction</Link>
       </p>
     </footer>
   );

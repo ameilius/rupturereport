@@ -444,7 +444,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         players={related}
       />
       <AdSlot slot="C" />
-      <PageHistory injuries={injuries} lastModified={lastModified} reviewed={narrative?.reviewed ?? null} />
+      <PageHistory injuries={injuries} lastModified={lastModified} reviewed={narrative?.reviewed ?? null} playerName={player.fullName} />
       </div>
     </>
   );
