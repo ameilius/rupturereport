@@ -269,10 +269,11 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:blake-grupe": {
-    reviewed: R,
+    reviewed: "2026-12-29",
     paragraphs: [
       "Blake Grupe tore his ACL making a tackle on a kickoff return about five minutes into his Rams debut, an 18-16 Week 6 home loss to the Cardinals at SoFi Stadium on Oct. 18, 2026. He had made a 44-yard field goal earlier in the game.",
-      "Head coach Sean McVay announced the tear the next day and said the kicker would miss the rest of the season, and the Rams placed him on injured reserve on Oct. 19. A surgery date has not been reported.",
+      "Head coach Sean McVay announced the tear the next day and said the kicker would miss the rest of the season, and the Rams placed him on injured reserve on Oct. 19.",
+      "Dr. Neal ElAttrache performed surgery on his knee on Nov. 17, 30 days after the tear. His father, Brad Grupe, told the Sedalia Democrat that the surgery went well and that Grupe planned to rehab under the direction of the Rams.",
     ],
   },
   "NFL:anton-harrison": {
