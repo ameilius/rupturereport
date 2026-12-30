@@ -14,6 +14,11 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/maliek-collins", text: "Surgery dates added after a check of every tracked player missing one. Maliek Collins (CLE DT) moved to Surgery: Mary Kay Cabot reported he had Achilles surgery on Dec 30, 3 days after the tear." },
+  { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/jackson-powers-johnson", text: "Jackson Powers-Johnson (LV G) moved to Surgery: his Instagram story on Dec 4 showed his leg in a cast after Achilles surgery, 7 days after the tear (date approximate)." },
+  { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/nic-scourton", text: "Nic Scourton (CAR LB) and Alex Wright (CLE DE) moved to Surgery. Coach Dave Canales confirmed Scourton's surgery on Aug 24, and News 5 Cleveland reported Wright's completed surgery on Sep 10. Neither surgery date was reported, so both stay out of tear-to-surgery stats." },
+  { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/tyrell-shavers", text: "Added surgery dates for two 2025 carryovers without changing their stages: Tyrell Shavers (BUF WR) had ACL surgery on Jan 20, 2026, per his own post, and Omarr Norman-Lott (KC DT) had ACL surgery on Oct 29, 2025, per a family member's post." },
+  { date: "2026-12-30", kind: "Method", league: "NFL", href: "/stats#days-to-surgery", text: "The NFL 2026 tear-to-surgery median stays at 3 days, now from 9 dated surgeries instead of 7, 3 of them approximate." },
   { date: "2026-12-30", kind: "Site", href: "/players", text: "Filled the empty slot in the player page key numbers row with a muted Date not available tile when the tear-to-surgery interval is unavailable." },
   { date: "2026-12-30", kind: "Site", href: "/contact", text: "Added a contact form for corrections, tear tips and recovery updates, and data and media questions, with the player filled in from the Report a correction link on player pages." },
   { date: "2026-12-30", kind: "Site", href: "/", text: "Added a short link for visits from our Instagram bio, so we can tell those visits apart in analytics." },

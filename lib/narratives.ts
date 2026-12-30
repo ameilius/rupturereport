@@ -39,11 +39,11 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:maliek-collins": {
-    reviewed: "2026-12-28",
+    reviewed: "2026-12-30",
     paragraphs: [
       "Maliek Collins tore his Achilles on the second play of overtime in the Browns' 23-20 loss to the Ravens at M&T Bank Stadium in Baltimore on Dec. 27, 2026. The defensive tackle did not return and was helped off the field, ESPN reported.",
       "On Dec. 28, Adam Schefter reported that Collins had torn his Achilles, citing a source, and said he is expected to be back for the start of next season. The injury ends his 2026 season. It is his second straight season-ending injury: a quad injury in December 2025 cost him the final five games of last season.",
-      "The side, the mechanism and a surgery date have not been reported.",
+      "On Dec. 30, Mary Kay Cabot of cleveland.com reported that Collins had surgery that day to repair his ruptured Achilles, three days after the tear. The side and the mechanism have not been reported.",
     ],
   },
   "NFL:cole-kmet": {
@@ -101,9 +101,9 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:omarr-norman-lott": {
-    reviewed: R,
+    reviewed: "2026-12-30",
     paragraphs: [
-      "Omarr Norman-Lott was hurt late in the third quarter of the Chiefs' Week 7 home win over the Raiders on Oct. 19, 2025. He fell while chasing running back Ashton Jeanty, and Raiders tackle Stone Forsythe landed on top of him, drawing an unnecessary roughness flag. Patrick Mahomes and teammates helped him off the field. ESPN and Ian Rapoport reported the next day that he had torn the ACL in his right knee, ending his rookie season.",
+      "Omarr Norman-Lott was hurt late in the third quarter of the Chiefs' Week 7 home win over the Raiders on Oct. 19, 2025. He fell while chasing running back Ashton Jeanty, and Raiders tackle Stone Forsythe landed on top of him, drawing an unnecessary roughness flag. Patrick Mahomes and teammates helped him off the field. ESPN and Ian Rapoport reported the next day that he had torn the ACL in his right knee, ending his rookie season. A family member's post on Oct. 29, 2025, ten days after the tear, said he was going into surgery that day.",
       "On Oct. 28, 2026, the Chiefs designated him to return from the physically unable to perform list, opening his 21-day practice window (Sam McDowell, Kansas City Star). Kansas City activated him to the 53-man roster on Nov. 18. He practiced on a limited basis that week but was inactive for the Nov. 22 game against Arizona, so as of the latest update he had not played in 2026.",
     ],
   },
@@ -143,10 +143,10 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:nic-scourton": {
-    reviewed: R,
+    reviewed: "2026-12-30",
     paragraphs: [
       "Nic Scourton tore his right ACL in the Panthers' first practice of 2026 training camp on July 23, at the team's practice fields in Charlotte. Ian Rapoport reported the tear that day, and The Athletic reported on the knee injury from camp.",
-      "Carolina placed the linebacker on injured reserve on July 24, ruling him out for the 2026 season. No surgery date has been reported.",
+      "Carolina placed the linebacker on injured reserve on July 24, ruling him out for the 2026 season. On Aug. 24, Panthers coach Dave Canales said Scourton had a \"really successful surgery\" about two weeks earlier. The exact surgery date has not been reported.",
     ],
   },
   "NFL:ethan-downs": {
@@ -213,10 +213,10 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:alex-wright": {
-    reviewed: R,
+    reviewed: "2026-12-30",
     paragraphs: [
       "Alex Wright ruptured his right Achilles during a one-on-one pass-rush drill in the Browns' joint practice with the Bills on Aug. 20, 2026, at the team's training facility in Berea, Ohio. ESPN reported the injury and that he would miss the season.",
-      "News 5 Cleveland reported on Aug. 23 that the defensive end had been diagnosed with a ruptured Achilles and would miss 2026, and the Browns placed him on injured reserve. No surgery date has been reported.",
+      "News 5 Cleveland reported on Aug. 23 that the defensive end had been diagnosed with a ruptured Achilles and would miss 2026, and the Browns placed him on injured reserve. News 5 Cleveland reported on Sep. 10 that Wright had undergone surgery to repair the Achilles and was rehabbing. The surgery date has not been reported.",
     ],
   },
   "NFL:dylan-horton": {
@@ -306,9 +306,9 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:tyrell-shavers": {
-    reviewed: R,
+    reviewed: "2026-12-30",
     paragraphs: [
-      "Tyrell Shavers was hurt during the Bills' AFC Wild Card win at Jacksonville on Jan. 11, 2026, but came back in and finished the game, catching one pass for 14 yards and playing more than half of the team's snaps. Further tests revealed a torn ACL, head coach Sean McDermott announced on Jan. 13, and he missed the rest of the postseason.",
+      "Tyrell Shavers was hurt during the Bills' AFC Wild Card win at Jacksonville on Jan. 11, 2026, but came back in and finished the game, catching one pass for 14 yards and playing more than half of the team's snaps. Further tests revealed a torn ACL, head coach Sean McDermott announced on Jan. 13, and he missed the rest of the postseason. On Jan. 20, 2026, nine days after the tear, Shavers posted that his surgery went well.",
       "Buffalo opened his 21-day practice window on Oct. 28 while he stayed on the physically unable to perform list, and activated him to the 53-man roster on Nov. 18, which the team said marked the completion of his recovery. He made his 2026 debut in a 26-9 win over Miami on Nov. 22, 315 days after the tear, playing 27 offensive and 16 special-teams snaps.",
     ],
   },
@@ -335,10 +335,10 @@ export const NARRATIVES: Record<string, Narrative> = {
     ],
   },
   "NFL:jackson-powers-johnson": {
-    reviewed: R,
+    reviewed: "2026-12-30",
     paragraphs: [
       "Jackson Powers-Johnson tore his Achilles during the Raiders' Friday practice on Nov. 27, 2026, ahead of Week 12. Las Vegas placed the guard on injured reserve on Nov. 28.",
-      "Coach Klint Kubiak confirmed on Nov. 30 that he will have season-ending surgery, according to the Las Vegas Review-Journal, and said a return timetable won't be known until after the operation. He could miss the start of the 2027 season. The side has not been reported.",
+      "Coach Klint Kubiak confirmed on Nov. 30 that he will have season-ending surgery, according to the Las Vegas Review-Journal, and said a return timetable won't be known until after the operation. He could miss the start of the 2027 season. His verified Instagram story, posted the evening of Friday, Dec. 4, showed his leg in a cast with the caption \"We are re-attached,\" indicating the surgery had been done (reported Dec. 5; date approximate). The side has not been reported.",
     ],
   },
   "NFL:jarrian-jones": {
