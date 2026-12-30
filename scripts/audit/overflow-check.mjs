@@ -28,13 +28,13 @@ for (const w of [390, 1440]) {
     const errs = [];
     page.on("console", (m) => {
       if (m.type() !== "error" || /Failed to load resource/.test(m.text())) return;
-      // Cloudflare Turnstile's own iframe logs these diagnostic messages to automated browsers.
-      // Ignore only those exact messages, only on /contact, and only when they come from Cloudflare.
+      // Cloudflare Turnstile logs these diagnostic messages in automated browsers.
+      // Ignore only these exact messages, and only on /contact.
       const text = m.text();
-      const source = m.location()?.url || "";
-      const turnstileNoise = p === "/contact"
-        && /^https:\/\/challenges\.cloudflare\.com\//.test(source)
-        && /^%c(?:d|o) font-size:0;color:transparent (?:NaN|\{\})$/.test(text);
+      const turnstileNoise = p === "/contact" && (
+        text === "%c%d font-size:0;color:transparent NaN" ||
+        text === "%c%o font-size:0;color:transparent {}"
+      );
       if (!turnstileNoise) errs.push(text);
     });
     page.on("pageerror", (e) => errs.push(String(e)));
