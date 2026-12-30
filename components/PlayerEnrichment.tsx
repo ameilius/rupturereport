@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Byline from "@/components/Byline";
 import { formatDate } from "@/lib/format";
@@ -43,6 +44,43 @@ export function KeyNumbers({ insights, injury, league }: { insights: PlayerInsig
     });
   }
   if (!tiles.length) return null;
+  if (tiles.length === 1) {
+    const t = tiles[0];
+    return (
+      <section aria-label="Key numbers" className="mt-6 grid overflow-hidden rounded-2xl border border-border bg-border" data-key-numbers>
+        <div className={tile}>
+          <p className={label}>{t.k}</p>
+          <p className={big}>{t.v}</p>
+          {t.note && <p className="mt-1.5 text-xs text-muted">{t.note}</p>}
+        </div>
+      </section>
+    );
+  }
+  if (tiles.length === 2 && !insights.surgery) {
+    return (
+      <section aria-label="Key numbers" className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3" data-key-numbers>
+        {tiles.map((t) => (
+          <Fragment key={t.k}>
+            {t.k === "Current stage" && (
+              <div className="rr-kn-placeholder">
+                <div className="rr-kn-placeholder-inner">
+                  <p className={label}>Tear to surgery</p>
+                  <p className="rr-kn-placeholder-value">Date not available</p>
+                </div>
+              </div>
+            )}
+            <div className={tile}>
+              <p className={label}>{t.k}</p>
+              <p className={big}>{t.v}</p>
+              {t.note && !(t.k === "Current stage" && latest?.stage === "surgery" && !surgeryDateKnown(latest)) && (
+                <p className="mt-1.5 text-xs text-muted">{t.note}</p>
+              )}
+            </div>
+          </Fragment>
+        ))}
+      </section>
+    );
+  }
   return (
     <section aria-label="Key numbers" className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3" data-key-numbers>
       {tiles.map((t) => (
