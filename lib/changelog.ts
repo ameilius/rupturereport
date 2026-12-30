@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-30", kind: "Site", href: "/players", text: "Filled the empty slot in the player page key numbers row with a muted Date not available tile when the tear-to-surgery interval is unavailable." },
   { date: "2026-12-30", kind: "Site", href: "/contact", text: "Added a contact form for corrections, tear tips and recovery updates, and data and media questions, with the player filled in from the Report a correction link on player pages." },
   { date: "2026-12-30", kind: "Site", href: "/", text: "Added a short link for visits from our Instagram bio, so we can tell those visits apart in analytics." },
   { date: "2026-12-30", kind: "Site", href: "/about", text: "Rupture Report is now on Instagram as @rupturereports, linked alongside X." },
