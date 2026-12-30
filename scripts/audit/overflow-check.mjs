@@ -26,7 +26,17 @@ for (const w of [390, 1440]) {
   for (const p of paths) {
     const page = await ctx.newPage();
     const errs = [];
-    page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
+    page.on("console", (m) => {
+      if (m.type() !== "error" || /Failed to load resource/.test(m.text())) return;
+      // Cloudflare Turnstile's own iframe logs these diagnostic messages to automated browsers.
+      // Ignore only those exact messages, only on /contact, and only when they come from Cloudflare.
+      const text = m.text();
+      const source = m.location()?.url || "";
+      const turnstileNoise = p === "/contact"
+        && /^https:\/\/challenges\.cloudflare\.com\//.test(source)
+        && /^%c(?:d|o) font-size:0;color:transparent (?:NaN|\{\})$/.test(text);
+      if (!turnstileNoise) errs.push(text);
+    });
     page.on("pageerror", (e) => errs.push(String(e)));
     let ok = false, status = 0;
     for (let t = 0; t < 3 && !ok; t++) {
