@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-30", kind: "Site", href: "/contact", text: "Added a contact form for corrections, tear tips and recovery updates, and data and media questions, with the player filled in from the Report a correction link on player pages." },
   { date: "2026-12-30", kind: "Site", href: "/", text: "Added a short link for visits from our Instagram bio, so we can tell those visits apart in analytics." },
   { date: "2026-12-30", kind: "Site", href: "/about", text: "Rupture Report is now on Instagram as @rupturereports, linked alongside X." },
   { date: "2026-12-29", kind: "Data", league: "NFL", href: "/players/blake-grupe", text: "Blake Grupe (LAR K) moved to Surgery: Dr. Neal ElAttrache operated on his knee on Nov 17, 30 days after the ACL tear, per the Sedalia Democrat." },

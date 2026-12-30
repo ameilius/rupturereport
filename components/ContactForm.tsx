@@ -4,12 +4,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 /**
- * Contact form (mockup). Posts JSON to /api/contact, which is planned as a Cloudflare Worker
- * on rupturereport.com/api/contact (same pattern as Cigar Nexus). Prefill comes from the URL
- * hash (#topic=correction&player=Name), so player pages never link to crawlable /contact?... URLs.
- *
- * MOCKUP ONLY: the spam check is a visual stand-in. The real Cloudflare Turnstile widget
- * (loaded only on this page) replaces it once a rupturereport.com widget exists.
+ * Contact form. Posts JSON to /api/contact, handled by the Cloudflare Worker
+ * rupturereport-contact (same pattern as Cigar Nexus), which emails contact@rupturereport.com.
+ * Prefill comes from the URL hash (#topic=correction&player=Name), so player pages never link
+ * to crawlable /contact?... URLs. Cloudflare Turnstile loads only on this page.
  */
 
 const TOPICS = [
@@ -22,6 +20,23 @@ type Topic = (typeof TOPICS)[number]["value"];
 
 const isTopic = (v: string): v is Topic => TOPICS.some((t) => t.value === v);
 
+// Public Turnstile site key (safe to publish). The secret lives only in Cloudflare.
+const TURNSTILE_SITEKEY = "0x4AAAAAAHJd0Mwdjd6VID9V";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const FALLBACK = "Something went wrong. Please try again, or email contact@rupturereport.com.";
+
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id?: string) => void;
+  getResponse: (id?: string) => string | undefined;
+  remove: (id?: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
 const field =
   "mt-1.5 block w-full rounded-lg border border-border bg-bg px-3 py-2.5 text-base text-text placeholder:text-muted/70 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30";
 const label = "block text-sm font-semibold text-text";
@@ -32,8 +47,12 @@ export default function ContactForm() {
   const [player, setPlayer] = useState("");
   const [prefilled, setPrefilled] = useState(false);
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const tsRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const tokenRef = useRef("");
 
   useEffect(() => {
     const apply = () => {
@@ -54,9 +73,55 @@ export default function ContactForm() {
     return () => window.removeEventListener("hashchange", apply);
   }, []);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  // Load Turnstile only on the contact page, after the form mounts.
+  useEffect(() => {
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !tsRef.current || !window.turnstile || widgetId.current !== null) return;
+      const light = document.documentElement.getAttribute("data-theme") === "light";
+      widgetId.current = window.turnstile.render(tsRef.current, {
+        sitekey: TURNSTILE_SITEKEY,
+        action: "contact",
+        theme: light ? "light" : "dark",
+        callback: (t: string) => { tokenRef.current = t; },
+        "expired-callback": () => { tokenRef.current = ""; },
+        "error-callback": () => { tokenRef.current = ""; },
+      });
+    };
+    if (window.turnstile) {
+      render();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
+      if (!script) {
+        script = document.createElement("script");
+        script.src = TURNSTILE_SRC;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", render);
+    }
+    return () => {
+      cancelled = true;
+      if (widgetId.current !== null && window.turnstile) {
+        try { window.turnstile.remove(widgetId.current); } catch {}
+      }
+      widgetId.current = null;
+    };
+  }, [sent]);
+
+  function resetWidget() {
+    tokenRef.current = "";
+    if (widgetId.current !== null && window.turnstile) {
+      try { window.turnstile.reset(widgetId.current); } catch {}
+    }
+  }
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    if (sending) return;
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
     const message = String(data.get("message") || "").trim();
     const email = String(data.get("email") || "").trim();
     const source = String(data.get("source") || "").trim();
@@ -68,9 +133,41 @@ export default function ContactForm() {
     }
     if (source && !/^https?:\/\/\S+\.\S+/i.test(source)) return setStatus("The source link should start with https://");
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus("That email address does not look right. Leave it blank if you do not need a reply.");
+    let token = tokenRef.current;
+    if (!token && widgetId.current !== null && window.turnstile) {
+      try { token = window.turnstile.getResponse(widgetId.current) || ""; } catch {}
+    }
+    if (!token) return setStatus("Please wait for the spam check to finish, then press Send again.");
     setStatus("");
-    // Mockup: no endpoint yet. Show the confirmation state.
-    setSent(true);
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          topic,
+          player: player.trim(),
+          source,
+          email,
+          message,
+          company: String(data.get("company") || ""),
+          "cf-turnstile-response": token,
+        }),
+      });
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (res.ok && body?.ok) {
+        setSent(true);
+      } else {
+        setStatus(body?.error || FALLBACK);
+        resetWidget();
+      }
+    } catch {
+      setStatus("Could not reach the server. Please try again, or email contact@rupturereport.com.");
+      resetWidget();
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -78,7 +175,7 @@ export default function ContactForm() {
       <div className="rounded-xl border border-teal/40 bg-teal/10 p-6" role="status" data-contact-success>
         <p className="text-xl font-semibold">Thanks, your message is on its way.</p>
         <p className="mt-2 text-sm text-muted">We read every message. If you left an email and need a reply, we&apos;ll get back to you there.</p>
-        <button type="button" onClick={() => setSent(false)} className="mt-4 text-sm text-teal underline underline-offset-2 hover:no-underline">
+        <button type="button" onClick={() => { setSent(false); setStatus(""); }} className="mt-4 text-sm text-teal underline underline-offset-2 hover:no-underline">
           Send another message
         </button>
       </div>
@@ -136,16 +233,11 @@ export default function ContactForm() {
         <input id="cf-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {/* Mockup stand-in for the Cloudflare Turnstile widget (real widget loads only on /contact). */}
-      <div className="mt-5 flex h-[65px] w-full max-w-[300px] items-center gap-3 rounded border border-border bg-bg px-3" data-turnstile-placeholder aria-hidden="true">
-        <span className="h-6 w-6 rounded-sm border-2 border-muted" />
-        <span className="text-sm text-text">Verify you are human</span>
-        <span className="ml-auto text-right text-[10px] leading-tight text-muted">Spam check<br />Cloudflare</span>
-      </div>
+      <div ref={tsRef} className="mt-5 min-h-[65px]" data-turnstile />
 
       <div className="mt-5 flex flex-wrap items-center gap-4">
-        <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal px-6 py-2.5 font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
-          Send message
+        <button type="submit" disabled={sending} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-teal px-6 py-2.5 font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:opacity-60">
+          {sending ? "Sending..." : "Send message"}
         </button>
         <p className="text-sm text-rupture" role="alert" aria-live="polite">{status}</p>
       </div>
