@@ -31,6 +31,8 @@ export interface TrackerRow {
   practiceVenue: string | null;
   stage: string | null;
   stageDate: string | null;
+  /** First "returned" update date (same basis as the tear-to-return numbers). */
+  returnDate?: string | null;
   lastModified: string | null;
 }
 
@@ -61,6 +63,7 @@ export async function getTrackerRows(opts: { season?: number; before?: number; l
               ORDER BY u.update_date DESC, u.id DESC LIMIT 1) stage,
             (SELECT u.update_date FROM progress_updates u WHERE u.injury_id = i.id
               ORDER BY u.update_date DESC, u.id DESC LIMIT 1) stage_date,
+            (SELECT MIN(u.update_date) FROM progress_updates u WHERE u.injury_id = i.id AND u.stage = 'returned') return_date,
             GREATEST(p.updated_at, i.updated_at,
               COALESCE((SELECT MAX(u.created_at) FROM progress_updates u WHERE u.injury_id = i.id), i.updated_at)) last_modified
        FROM injuries i
@@ -99,6 +102,7 @@ export async function getTrackerRows(opts: { season?: number; before?: number; l
     practiceVenue: r.practice_venue ?? null,
     stage: r.stage ?? null,
     stageDate: iso(r.stage_date),
+    returnDate: iso(r.return_date),
     lastModified: r.last_modified ? new Date(r.last_modified).toISOString() : null,
   }));
 }

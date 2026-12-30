@@ -97,7 +97,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
             tracking starts in {fromLabel}.{" "}
           </>
         ) : (
-          <>Every torn ACL and Achilles of the {label} season, with {nba ? "" : "surface, "}game context and recovery status.{" "}</>
+          <>Confirmed ACL and Achilles tears we track in the {label} season, with {nba ? "" : "surface, "}game context and recovery status.{" "}</>
         )}
         <Link href={playersPath(league)} className="text-teal hover:underline">All players →</Link>{" "}
         <Link href={nba ? "/guides#nba" : "/guides"} className="text-teal hover:underline">Data guides →</Link>

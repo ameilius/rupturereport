@@ -31,7 +31,7 @@ export function KeyNumbers({ insights, injury, league }: { insights: PlayerInsig
     tiles.push({
       k: "Tear to surgery",
       v: <span className="text-teal">{s.days} <span className="text-base">{s.days === 1 ? "day" : "days"}</span></span>,
-      note: s.median != null ? `${league} ${s.season} median: ${s.median} days (n=${s.n})` : `Not enough dated ${league} ${s.season} surgeries for a median (n=${s.n})`,
+      note: s.median != null ? `${league} ${s.season} median: ${s.median} days (n=${s.n}${s.approxN ? `, ${s.approxN} approx.` : ""})` : `Not enough dated ${league} ${s.season} surgeries for a median (n=${s.n})`,
     });
   }
   if (latest) {
@@ -115,6 +115,8 @@ export function TimelineCompare({ insights, injury, league, name }: { insights: 
             {s.median != null
               ? `Median of every ${league} ${s.season} tear with a reported surgery date. Surgeries reported without a date are left out.`
               : `Only ${s.n} ${league} ${s.season} ${s.n === 1 ? "tear has" : "tears have"} a reported surgery date, too few for a median.`}{" "}
+            {s.approximate && `The surgery date for ${name} is approximate: the report date is used because no exact date was given. `}
+            {s.median != null && s.approxN > 0 && `The median includes ${s.approxN} approximate surgery date${s.approxN === 1 ? "" : "s"}. `}
             <Link href={statsPath(league)} className={link}>All {league} stats</Link>
           </p>
         </div>

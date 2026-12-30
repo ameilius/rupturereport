@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Rupture Report — NFL ACL & Achilles Tear Tracker",
     short_name: "Rupture Report",
-    description: "Tracking every NFL ACL and Achilles tear, season by season.",
+    description: "Tracking confirmed NFL ACL and Achilles tears, season by season.",
     start_url: "/",
     display: "standalone",
     theme_color: "#0B0F14",

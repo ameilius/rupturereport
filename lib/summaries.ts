@@ -22,6 +22,32 @@ export interface InjuryFacts {
   stadium: string | null;
   stage: string | null;
   stageDate: string | null;
+  /** Date of the first "returned" update, when known. Defaults to stageDate. */
+  returnDate?: string | null;
+}
+
+/** Whole days from the tear to the return, or null when either date is missing or the order is wrong. */
+export function daysToReturn(tear: string | null | undefined, ret: string | null | undefined): number | null {
+  if (!tear || !ret) return null;
+  const n = Math.round((Date.parse(`${ret.slice(0, 10)}T00:00:00Z`) - Date.parse(`${tear.slice(0, 10)}T00:00:00Z`)) / 86400000);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+/**
+ * Fixed pattern used everywhere a return is stated: "[Player] returned N days after tearing his [ACL/Achilles] on [date]."
+ * scripts/weekly/dump-db.mjs parses it, so change both together.
+ */
+export function returnSentence(name: string, type: string, tear: string | null | undefined, ret: string | null | undefined): string | null {
+  if (type !== "ACL" && type !== "Achilles") return null;
+  const n = daysToReturn(tear, ret);
+  const d = formatDate(tear ?? null);
+  if (n == null || !d) return null;
+  return `${name} returned ${n} day${n === 1 ? "" : "s"} after tearing his ${type} on ${d}.`;
+}
+
+/** Return sentence for a row whose current stage is returned. */
+function factsReturn(f: InjuryFacts): string | null {
+  return f.stage === "returned" ? returnSentence(f.name, f.injuryType, f.injuryDate, f.returnDate ?? f.stageDate) : null;
 }
 
 export function injuryNoun(type: string): string {
@@ -69,6 +95,9 @@ export function injurySentence(f: InjuryFacts): string {
     parts.push(f.league === "NBA" ? "during preseason practice" : "during offseason/preseason practice");
   }
   let out = parts.join(" ") + ".";
+  // Kept before "Current stage:" so the weekly parser still finds the stage at the end.
+  const back = factsReturn(f);
+  if (back) out += ` ${back}`;
   const st = stageLabel(f.stage);
   if (st) {
     const sd = formatDate(f.stageDate);
@@ -94,6 +123,7 @@ export function trackerRowFacts(r: TrackerRow, league: "NFL" | "NBA" = "NFL"): I
     stadium: r.stadium,
     stage: r.stage,
     stageDate: r.stageDate,
+    returnDate: r.returnDate ?? null,
   };
 }
 
@@ -163,6 +193,14 @@ export function trackerFaq(
     });
   }
 
+  const returns = rows.map((r) => factsReturn(trackerRowFacts(r, nba ? "NBA" : "NFL"))).filter((x): x is string => !!x);
+  if (returns.length) {
+    faq.push({
+      q: `How long did tracked ${season} ${league} players take to return from an ACL or Achilles tear?`,
+      a: returns.join(" "),
+    });
+  }
+
   const latest = rows[0];
   if (latest) {
     faq.push({
@@ -194,7 +232,10 @@ function carryoverFaq(rows: TrackerRow[], league: string, season: string, c: { f
     const back = new Set(rows.filter((r) => r.stage === "returned").map((r) => r.slug)).size;
     faq.push({
       q: `How many of these ${season} ${league} players are back on the ${c.returnPlace}?`,
-      a: `${back} of ${plural(players.size, "player")} listed here ${back === 1 ? "has" : "have"} returned to game action.`,
+      a: [
+        `${back} of ${plural(players.size, "player")} listed here ${back === 1 ? "has" : "have"} returned to game action.`,
+        ...rows.map((r) => factsReturn(trackerRowFacts(r, league === "NBA" ? "NBA" : "NFL"))).filter(Boolean),
+      ].join(" "),
     });
   }
   return faq;
@@ -215,6 +256,8 @@ export function playerInjuryFacts(
   },
 ): InjuryFacts {
   const latest = injury.updates.at(-1);
+  const lastRe = injury.updates.map((u) => u.stage).lastIndexOf("reinjured");
+  const firstBack = (lastRe >= 0 ? injury.updates.slice(lastRe) : injury.updates).find((u) => u.stage === "returned" && u.updateDate);
   return {
     league: player.league ?? "NFL",
     name: player.fullName,
@@ -231,6 +274,7 @@ export function playerInjuryFacts(
     stadium: injury.stadium?.name ?? null,
     stage: latest?.stage ?? null,
     stageDate: latest?.updateDate ?? null,
+    returnDate: firstBack?.updateDate ?? null,
   };
 }
 

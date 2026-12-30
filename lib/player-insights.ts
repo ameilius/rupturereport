@@ -6,7 +6,7 @@ import type { RowDataPacket } from "mysql2/promise";
 import { pool } from "@/lib/db";
 import { getSeasonStats, type LeagueStats } from "@/lib/stats";
 import { seasonLabel, type League } from "@/lib/leagues";
-import { surgeryDateKnown } from "@/lib/recovery";
+import { surgeryDateApproximate, surgeryDateKnown } from "@/lib/recovery";
 import type { Injury, PlayerDetail } from "@/lib/players";
 
 import { MIN_MEDIAN_N } from "@/lib/editorial";
@@ -28,7 +28,7 @@ export interface PlayerInsights {
   /** Days from the tear to the first game back, when a return is recorded. */
   daysToReturn: number | null;
   asOf: string;
-  surgery: { days: number; median: number | null; n: number; season: string } | null;
+  surgery: { days: number; median: number | null; n: number; season: string; approximate: boolean; approxN: number } | null;
   comparables: Comparable[];
   sameTeam: {
     teamName: string;
@@ -111,6 +111,8 @@ export function buildInsights(d: PlayerDetail, league: League, stats: LeagueStat
         median: stats && n >= MIN_MEDIAN_N ? stats.medianDaysToSurgery : null,
         n,
         season: seasonLabel(league, i.season ?? 0),
+        approximate: surgeryDateApproximate(op),
+        approxN: stats?.surgery.filter((x) => x.approximate).length ?? 0,
       };
     }
   }

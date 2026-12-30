@@ -4,7 +4,7 @@ import { getCarryover, getTrackerRows, type TrackerRow } from "@/lib/tracker";
 import { getSeasonInfo } from "@/lib/seasons";
 import { cfg, seasonLabel, type League } from "@/lib/leagues";
 import { STAGE_LABELS, STAGE_ORDER, type Stage } from "@/lib/players";
-import { SURGERY_DATE_NOT_REPORTED } from "@/lib/recovery";
+import { SURGERY_DATE_APPROXIMATE, SURGERY_DATE_NOT_REPORTED } from "@/lib/recovery";
 
 /** One ACL/Achilles split row (every breakdown on the stats page uses this shape). */
 export interface Split {
@@ -42,7 +42,7 @@ export interface LeagueStats {
   teams: (Split & { abbr: string })[];
   teamsWithTears: number;
   stages: { stage: Stage; label: string; count: number }[];
-  surgery: { name: string; slug: string; team: string | null; type: string; tearDate: string; days: number }[];
+  surgery: { name: string; slug: string; team: string | null; type: string; tearDate: string; days: number; approximate: boolean }[];
   medianDaysToSurgery: number | null;
   ages: { known: number; average: number | null; youngest: AgePick | null; oldest: AgePick | null };
   repeats: { name: string; slug: string; team: string | null; note: string }[];
@@ -65,6 +65,7 @@ interface Extra {
   injuryId: number;
   dob: string | null;
   surgery: string | null;
+  approximate: boolean;
   notes: string | null;
   playerTears: number;
 }
@@ -82,15 +83,17 @@ async function extras(ids: number[]): Promise<Map<number, Extra>> {
             (SELECT MIN(u.update_date) FROM progress_updates u
               WHERE u.injury_id = i.id AND u.stage = 'surgery'
                 AND (u.notes IS NULL OR u.notes NOT LIKE ?)) surgery,
+            (SELECT COUNT(*) FROM progress_updates u
+              WHERE u.injury_id = i.id AND u.stage = 'surgery' AND u.notes LIKE ?) approx,
             (SELECT COUNT(*) FROM injuries x WHERE x.player_id = i.player_id) tears
        FROM injuries i JOIN players p ON p.id = i.player_id
       WHERE i.id IN (?)`,
-    [`%${SURGERY_DATE_NOT_REPORTED}%`, ids],
+    [`%${SURGERY_DATE_NOT_REPORTED}%`, `%${SURGERY_DATE_APPROXIMATE}%`, ids],
   );
   return new Map(
     rows.map((r) => [
       Number(r.id),
-      { injuryId: Number(r.id), dob: iso(r.dob), surgery: iso(r.surgery), notes: r.severity_notes ?? null, playerTears: Number(r.tears) },
+      { injuryId: Number(r.id), dob: iso(r.dob), surgery: iso(r.surgery), approximate: Number(r.approx) > 0, notes: r.severity_notes ?? null, playerTears: Number(r.tears) },
     ]),
   );
 }
@@ -223,6 +226,7 @@ export function computeLeagueStats(
         type: r.injuryType,
         tearDate: r.injuryDate,
         days: Math.round((day(s).getTime() - day(r.injuryDate).getTime()) / 86400000),
+        approximate: ex.get(r.id)?.approximate ?? false,
       };
     })
     .filter((x): x is NonNullable<typeof x> => !!x && x.days >= 0)

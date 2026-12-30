@@ -5,8 +5,30 @@ import { getSeasonInfo } from "@/lib/seasons";
 import { playerPath, seasonLabel } from "@/lib/leagues";
 import { ARTICLES, articlePath, GUIDES_PATH } from "@/lib/articles";
 import { CHANGELOG } from "@/lib/changelog";
+import { getNarrative } from "@/lib/narratives";
+import { getTrackerRows } from "@/lib/tracker";
+import type { League } from "@/lib/leagues";
 
 const siteUrl = "https://rupturereport.com";
+
+/**
+ * Player lastmod: the newer of the last data change and the narrative's fixed review date.
+ * Both are stored dates, so lastmod never moves just because the site was redeployed.
+ */
+function playerLastmod(p: { slug: string; league: League; lastModified: string | null }): Date | undefined {
+  const data = p.lastModified ? new Date(p.lastModified) : undefined;
+  const reviewed = getNarrative(p.league, p.slug)?.reviewed;
+  if (!reviewed) return data;
+  const rev = new Date(reviewed);
+  return data && data >= rev ? data : rev;
+}
+
+/** Newest data change among one archive season's tears. */
+async function seasonLastmod(league: League, season: number): Promise<Date | undefined> {
+  const rows = await getTrackerRows({ league, season });
+  const times = rows.map((r) => (r.lastModified ? Date.parse(r.lastModified) : NaN)).filter((t) => !Number.isNaN(t));
+  return times.length ? new Date(Math.max(...times)) : undefined;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
@@ -69,12 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Archive season hubs (the current season is "/", so it is not listed twice).
     const info = await getSeasonInfo();
     for (const y of info.withData.filter((y) => y !== info.current)) {
-      entries.push({ url: `${siteUrl}/${y}`, changeFrequency: "weekly", priority: 0.7 });
+      entries.push({ url: `${siteUrl}/${y}`, lastModified: await seasonLastmod("NFL", y), changeFrequency: "weekly", priority: 0.7 });
     }
     for (const p of players) {
       entries.push({
         url: `${siteUrl}/players/${p.slug}`,
-        lastModified: p.lastModified ? new Date(p.lastModified) : undefined,
+        lastModified: playerLastmod(p),
         changeFrequency: "daily",
         priority: 0.8,
       });
@@ -107,12 +129,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
     const nbaInfo = await getSeasonInfo("NBA");
     for (const y of nbaInfo.withData.filter((y) => y !== nbaInfo.current)) {
-      entries.push({ url: `${siteUrl}/nba/${seasonLabel("NBA", y)}`, changeFrequency: "weekly", priority: 0.7 });
+      entries.push({ url: `${siteUrl}/nba/${seasonLabel("NBA", y)}`, lastModified: await seasonLastmod("NBA", y), changeFrequency: "weekly", priority: 0.7 });
     }
     for (const p of nbaPlayers) {
       entries.push({
         url: `${siteUrl}${playerPath("NBA", p.slug)}`,
-        lastModified: p.lastModified ? new Date(p.lastModified) : undefined,
+        lastModified: playerLastmod(p),
         changeFrequency: "daily",
         priority: 0.8,
       });

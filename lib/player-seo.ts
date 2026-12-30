@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/format";
 import { STAGE_LABELS, formatInjuryType, type Injury, type PlayerDetail, type ProgressUpdate } from "@/lib/players";
 import { cfg, type League } from "@/lib/leagues";
 import { surgeryDateKnown } from "@/lib/recovery";
+import { returnSentence } from "@/lib/summaries";
 
 const BRAND = " | Rupture Report";
 /** Titles longer than this drop the brand suffix (Google truncates around 60). */
@@ -34,6 +35,12 @@ function currentUpdates(i: Injury): ProgressUpdate[] {
 
 function surgeries(i: Injury): ProgressUpdate[] {
   return currentUpdates(i).filter((u) => u.stage === "surgery" && u.updateDate);
+}
+
+/** Fixed days-to-return sentence, from the first recorded return (same basis as lib/player-insights.ts). */
+function returnLine(name: string, i: Injury): string | null {
+  const ret = currentUpdates(i).find((u) => u.stage === "returned" && u.updateDate);
+  return ret ? returnSentence(name, i.injuryType, i.injuryDate, ret.updateDate) : null;
 }
 
 /** Surgery updates whose date is the surgery date (not a later report of an undated surgery). */
@@ -68,7 +75,8 @@ const DESCRIPTION_OVERRIDES: Record<string, string> = {
 
 export function playerSeoDescription(d: PlayerDetail, league: League): string {
   const override = DESCRIPTION_OVERRIDES[`${league}:${d.player.slug}`];
-  if (override) return override;
+  // Overrides describe players still recovering; once a return is recorded the generated copy wins.
+  if (override && d.injuries[0]?.updates.at(-1)?.stage !== "returned") return override;
   const { player } = d;
   const i = d.injuries[0];
   if (!i) return `${player.fullName}: ${league} ACL and Achilles recovery tracker on Rupture Report.`;
@@ -96,6 +104,12 @@ export function playerSeoDescription(d: PlayerDetail, league: League): string {
     }
   }
   const tail = "Full recovery timeline, updates and sources.";
+  const back = latest?.stage === "returned" ? returnLine(player.fullName, i) : null;
+  if (back) {
+    const place = sentence(`Back on the ${cfg(league).returnPlace}${latestDate ? ` on ${latestDate}` : ""}`);
+    const opts = [`${back} ${place} ${tail}`, `${back} ${place}`, `${back} ${tail}`, back];
+    return opts.find((o) => o.length <= DESC_MAX) ?? back;
+  }
   const join = (parts: string[]) => parts.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
   const withStatus = (lbl: boolean) => (status && !lbl && label ? sentence(status) : status + (lbl ? label : ""));
   const options = [
@@ -128,9 +142,11 @@ export function playerFaq(d: PlayerDetail, league: League): Faq[] {
     const date = formatDate(latest.updateDate);
     const label = cleanLabel(latest.statusLabel, latest.stage);
     if (latest.stage === "returned") {
+      const back = returnLine(name, i);
+      const retDate = formatDate(ups.find((u) => u.stage === "returned" && u.updateDate)?.updateDate ?? null);
       faq.push({
         q: `When did ${name} return from his ${i.injuryType === "other" ? "injury" : `${formatInjuryType(i.injuryType)} tear`}?`,
-        a: [sentence(`${name} returned to the ${cfg(league).returnPlace}${date ? ` on ${date}` : ""}`), label ? sentence(label) : ""].filter(Boolean).join(" "),
+        a: [back ? `${back} ${sentence(`He returned to the ${cfg(league).returnPlace} on ${retDate}`)}` : sentence(`${name} returned to the ${cfg(league).returnPlace}${date ? ` on ${date}` : ""}`), label ? sentence(label) : ""].filter(Boolean).join(" "),
       });
     } else {
       faq.push({

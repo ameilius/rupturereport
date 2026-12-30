@@ -59,7 +59,7 @@ export default function ContactPage() {
       </nav>
       <h1 className="rr-h1 mt-6 font-bold tracking-tight">Contact</h1>
       <p className="mt-4 text-lg text-muted">
-        Rupture Report tracks every NFL ACL and Achilles tear, season by season. We&apos;d like to hear from you if you have:
+        Rupture Report tracks confirmed NFL ACL and Achilles tears, season by season. We&apos;d like to hear from you if you have:
       </p>
       <ul className="mt-6 space-y-3">
         <li className="rounded-xl border border-border bg-surface p-4">

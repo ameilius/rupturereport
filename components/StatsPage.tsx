@@ -25,8 +25,8 @@ export function statsCopy(league: League, label: string) {
   const c = cfg(league);
   const title = `${league} ACL & Achilles Tear Stats: ${label} Season`;
   const description = c.hasSurface
-    ? `Charts and breakdowns of every torn ACL and Achilles in the ${label} ${league} season: tears per week, games vs practice, turf vs grass, contact vs non-contact, positions, teams, recovery stage and days to surgery.`
-    : `Charts and breakdowns of every torn ACL and Achilles in the ${label} ${league} season: tears per month, games vs practice, contact vs non-contact, positions, teams, recovery stage and days to surgery.`;
+    ? `Charts and breakdowns of the confirmed ACL and Achilles tears we track in the ${label} ${league} season: tears per week, games vs practice, turf vs grass, contact vs non-contact, positions, teams, recovery stage and days to surgery.`
+    : `Charts and breakdowns of the confirmed ACL and Achilles tears we track in the ${label} ${league} season: tears per month, games vs practice, contact vs non-contact, positions, teams, recovery stage and days to surgery.`;
   return { title, description, path: statsPath(league) };
 }
 
@@ -157,6 +157,7 @@ export default async function StatsPage({ league }: { league: League }) {
   const diag = s.stages.find((x) => x.stage === "diagnosis")?.count ?? 0;
   const longest = s.surgery.length > 1 ? s.surgery[s.surgery.length - 1] : null;
   const sm = s.medianDaysToSurgery;
+  const approx = s.surgery.filter((x) => x.approximate);
   const updatedLabel = s.updated ? formatUpdatedET(s.updated) : null;
   const citation = `Source: Rupture Report, ${league} ACL & Achilles Tear Tracker, ${s.label} season, ${url}${updatedLabel ? ` (updated ${updatedLabel})` : ""}.`;
 
@@ -180,7 +181,7 @@ export default async function StatsPage({ league }: { league: League }) {
       </header>
       <h2 className="sr-only">{title}</h2>
 
-      <dl className="st-kpis">
+      <dl id="totals" className="st-kpis">
         <div className="st-kpi"><dt>Tracked tears</dt><dd><CountUp value={String(n)} num={n} /></dd></div>
         <div className="st-kpi"><dt>ACL</dt><dd style={{ color: TEAL }}><CountUp value={String(s.acl)} num={s.acl} /></dd></div>
         <div className="st-kpi"><dt>Achilles</dt><dd style={{ color: AMB }}><CountUp value={String(s.achilles)} num={s.achilles} /></dd></div>
@@ -192,12 +193,12 @@ export default async function StatsPage({ league }: { league: League }) {
         <div className="st-kpi">
           <dt>Median tear → surgery</dt>
           <dd>{sm !== null ? <CountUp value={fmtNum(sm)} num={Number.isInteger(sm) ? sm : undefined} /> : "—"}<span className="st-x"> days</span></dd>
-          <div className="st-x">{s.surgery.length ? `n=${s.surgery.length} with a reported surgery date` : "Not reported yet"}</div>
+          <div className="st-x">{s.surgery.length ? `n=${s.surgery.length} with a reported surgery date${approx.length ? `, ${approx.length} approximate` : ""}` : "Not reported yet"}</div>
         </div>
       </dl>
 
       <div className="st-grid mt-4">
-        <section className="st-card st-c12">
+        <section id="tears-over-time" className="st-card st-c12">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="st-h2">Tears per {s.granularity} · cumulative</h2>
             <Legend cumulative />
@@ -212,17 +213,17 @@ export default async function StatsPage({ league }: { league: League }) {
           </p>
         </section>
 
-        <section className="st-card st-c6">
+        <section id="setting" className="st-card st-c6">
           <h2 className="st-h2">Where tears happened</h2>
           <Bars rows={s.where} max={n} />
           <p className="st-sub mt-2">{c.gameScope}</p>
-          <h2 className="st-h2 mt-[18px]">Contact vs non-contact</h2>
+          <h2 id="mechanism" className="st-h2 mt-[18px]">Contact vs non-contact</h2>
           <Bars rows={s.mechanism} max={n} />
           <p className="st-sub mt-2">Only {s.mechanismKnown} of {n} tears have a reported mechanism; unknowns stay unknown.</p>
         </section>
 
         {s.surface && (
-          <section className="st-card st-c6">
+          <section id="surface" className="st-card st-c6">
             <h2 className="st-h2">Playing surface · game tears</h2>
             <Bars rows={s.surface.rows} max={s.inGame} />
             <p className="st-sub mt-2">
@@ -237,7 +238,7 @@ export default async function StatsPage({ league }: { league: League }) {
           </section>
         )}
 
-        <section className="st-card st-c6">
+        <section id="positions" className="st-card st-c6">
           <h2 className="st-h2">By position</h2>
           <Bars rows={nba ? s.positions : s.positions.filter((p) => p.total)} />
           <p className="st-sub mt-2">
@@ -247,7 +248,7 @@ export default async function StatsPage({ league }: { league: League }) {
           </p>
         </section>
 
-        <section className="st-card st-c6">
+        <section id="teams" className="st-card st-c6">
           <h2 className="st-h2">Team leaderboard</h2>
           <Bars rows={top.map((t) => ({ ...t, label: t.abbr }))} />
           <p className="st-sub mt-2">
@@ -255,7 +256,7 @@ export default async function StatsPage({ league }: { league: League }) {
           </p>
         </section>
 
-        <section className="st-card st-c6">
+        <section id="recovery-stage" className="st-card st-c6">
           <h2 className="st-h2">Recovery stage now</h2>
           <div className="mt-3">
             {s.stages.map((x) => (
@@ -273,7 +274,7 @@ export default async function StatsPage({ league }: { league: League }) {
           </p>
         </section>
 
-        <section className="st-card st-c6">
+        <section id="days-to-surgery" className="st-card st-c6">
           <h2 className="st-h2">Days from tear to surgery</h2>
           {s.surgery.length ? (
             <div className="overflow-x-auto">
@@ -288,7 +289,7 @@ export default async function StatsPage({ league }: { league: League }) {
                       <td><Link className="st-pl" href={playerPath(league, x.slug)}>{x.name}</Link> <span className="st-sub">{x.team}</span></td>
                       <td>{x.type}</td>
                       <td className="st-num">{short(x.tearDate)}</td>
-                      <td className="st-num"><b>{x.days}</b></td>
+                      <td className="st-num"><b>{x.days}</b>{x.approximate && <span style={{ color: AMB }}> *</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -301,9 +302,15 @@ export default async function StatsPage({ league }: { league: League }) {
             Only players with a reported surgery date (n={s.surgery.length}).{sm !== null ? ` Median ${fmtNum(sm)} days.` : ""}
             {longest ? ` Longest: ${longest.name}, ${longest.days} days.` : ""}
           </p>
+          {approx.length > 0 && (
+            <p className="st-sub mt-1.5">
+              <span style={{ color: AMB }}>*</span>{" "}
+              {`Approximate surgery date${approx.length === 1 ? "" : "s"} for ${approx.map((x) => x.name).join(" and ")} (${approx.length} of ${s.surgery.length}). No exact date was given, so the report date is used. The median includes ${approx.length === 1 ? "it" : "them"}.`}
+            </p>
+          )}
         </section>
 
-        <section className="st-card st-c12">
+        <section id="notable" className="st-card st-c12">
           <h2 className="st-h2">Notable</h2>
           <div className="mt-1.5">
             <div className="st-fact">

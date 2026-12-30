@@ -20,7 +20,8 @@ async function fromLive() {
   const txt = await res.text();
   const out = { source: `${SITE}/llms-full.txt`, fetchedAt: new Date().toISOString(), leagues: {} };
   for (const league of ["NFL", "NBA"]) {
-    const tot = new RegExp(`## ${league}\\n\\n(\\S+) season totals \\(computed live, data last updated ([^)]+)\\): (\\d+) tracked tears — (\\d+) ACL and (\\d+) Achilles`).exec(txt);
+    // Accepts the current ":" separator and the older dash, which caches may still serve.
+    const tot = new RegExp(`## ${league}\\n\\n(\\S+) season totals \\(computed live, data last updated ([^)]+)\\): (\\d+) tracked tears(?::| \\u2014) (\\d+) ACL and (\\d+) Achilles`).exec(txt);
     const sec = new RegExp(`## ${league} players \\((\\d+)\\)\\n\\n([\\s\\S]*?)(?=\\n## |$)`).exec(txt);
     const players = [];
     for (const line of (sec?.[2] ?? "").split("\n")) {
@@ -41,6 +42,7 @@ async function fromLive() {
         inGame: /during .*(practice|workout)/.test(body) ? false : / in (Week|a |Game|the )| (vs|at) the /.test(body) ? true : null,
         stage: stage?.[1]?.trim() ?? null,
         stageUpdated: iso(stage?.[2]),
+        daysToReturn: ((r) => (r ? +r[1] : null))(/ returned (\d+) days? after tearing his (?:ACL|Achilles) on /.exec(body)),
         summary: body,
       });
     }

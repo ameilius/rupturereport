@@ -22,6 +22,13 @@ export function trackIndex(stage: string | null | undefined): number {
  */
 export const SURGERY_DATE_NOT_REPORTED = "The surgery date was not reported.";
 
+/** Notes phrase for a surgery update dated by its report date. The date still counts, but is labeled approximate. */
+export const SURGERY_DATE_APPROXIMATE = "date approximate";
+
+export function surgeryDateApproximate(u: { stage: string; notes?: string | null }): boolean {
+  return u.stage === "surgery" && (u.notes ?? "").toLowerCase().includes(SURGERY_DATE_APPROXIMATE);
+}
+
 export function surgeryDateKnown(u: { stage: string; notes?: string | null }): boolean {
   return u.stage !== "surgery" || !(u.notes ?? "").includes(SURGERY_DATE_NOT_REPORTED);
 }

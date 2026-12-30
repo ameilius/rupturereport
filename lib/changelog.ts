@@ -14,6 +14,8 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-29", kind: "Method", league: "NFL", href: "/stats#days-to-surgery", text: "The NFL tear-to-surgery median now shows how many of its surgery dates are approximate (Ethan Downs and Arian Smith, where the report date stands in for an unreported exact date). Those dates stay in the median and are marked on the stats page and player pages." },
+  { date: "2026-12-29", kind: "Site", href: "/stats", text: "Players who have returned now state their days from tear to return in the page summary and FAQ. Stats blocks have direct links, and site descriptions say we cover the confirmed tears we track." },
   { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/josiah-trotter", text: "Added Josiah Trotter (TB LB): torn ACL early in the third quarter of the Week 16 win at Atlanta on Dec 27; out for the rest of his rookie season." },
   { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/jeremiah-trotter-jr", text: "Added Jeremiah Trotter Jr. (PHI LB): torn ACL early in the second quarter of the Week 16 home loss to the Texans on Dec 24, reported by Mike Garafolo on Dec 28." },
   { date: "2026-12-28", kind: "Data", league: "NFL", href: "/players/maliek-collins", text: "Added Maliek Collins (CLE DT): torn Achilles on the second play of overtime in the Week 16 loss at Baltimore on Dec 27; out for the season." },

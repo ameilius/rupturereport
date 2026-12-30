@@ -3,6 +3,7 @@ import { injurySentence, trackerFaq, trackerRowFacts } from "@/lib/summaries";
 import { DATA_LICENSE_URL, SITE_NAME, SITE_URL, TERMS_URL } from "@/lib/structured-data";
 import { computeStats, getCarryover, getTrackerRows } from "@/lib/tracker";
 import { getSeasonInfo, isCarryoverOnly } from "@/lib/seasons";
+import { articlePath, articlesFor, GUIDES_PATH } from "@/lib/articles";
 import { LEAGUE_CONFIG, playerPath, seasonLabel, type League } from "@/lib/leagues";
 
 interface LeagueData {
@@ -24,12 +25,12 @@ async function loadLeague(league: League): Promise<LeagueData> {
   return { league, info, label: seasonLabel(league, info.current), all, rows, carry, stats: computeStats(rows), updated };
 }
 
-/** Per-league totals paragraph (NFL wording is unchanged from the single-league file). */
+/** Per-league totals paragraph. scripts/weekly/dump-db.mjs parses the opening, so change both together. */
 function totalsLine(d: LeagueData): string {
   const { stats: s, carry, label, league, updated } = d;
   const nba = league === "NBA";
   return (
-    `${label} season totals (computed live${updated ? `, data last updated ${formatUpdatedET(updated)}` : ""}): ${s.total} tracked tears — ${s.acl} ACL and ${s.achilles} Achilles.` +
+    `${label} season totals (computed live${updated ? `, data last updated ${formatUpdatedET(updated)}` : ""}): ${s.total} tracked tears: ${s.acl} ACL and ${s.achilles} Achilles.` +
     (nba
       ? s.total
         ? ` ${s.inGame} happened in games; ${s.total - s.inGame} in practices, workouts or other non-game settings.`
@@ -46,25 +47,18 @@ function totalsLine(d: LeagueData): string {
 export async function buildLlmsTxt(full: boolean): Promise<string> {
   const [nfl, nba] = await Promise.all([loadLeague("NFL"), loadLeague("NBA")]);
   const both = [nfl, nba];
-  const total = nfl.stats.total + nba.stats.total;
-  const acl = nfl.stats.acl + nba.stats.acl;
-  const ach = nfl.stats.achilles + nba.stats.achilles;
-  const players = new Set([...nfl.all, ...nba.all].map((r) => r.slug)).size;
   const L: string[] = [];
   L.push(`# ${SITE_NAME}`, "");
   L.push(
-    `> ${SITE_NAME} is an independent tracker of every torn ACL and Achilles in the NFL and the NBA, league by league and season by season (each season includes its offseason, preseason and regular season; NBA also covers Summer League and the playoffs), with tear date, team, position, game context, venue, playing surface (NFL: artificial turf vs natural grass), mechanism and recovery stage for each player. Current seasons: NFL ${nfl.label}, NBA ${nba.label}.`,
+    `> ${SITE_NAME} is an independent injury tracker. It covers the confirmed ACL and Achilles tears we track in the NFL and the NBA, league by league and season by season (each season includes its offseason, preseason and regular season; NBA also covers Summer League and the playoffs), with tear date, team, position, game context, venue, playing surface (NFL: artificial turf vs natural grass), mechanism and recovery stage for each player. Current seasons: NFL ${nfl.label}, NBA ${nba.label}.`,
     "",
   );
-  L.push(
-    `Combined totals across both leagues' current seasons (computed live): ${total} tracked tears — ${acl} ACL and ${ach} Achilles (NFL ${nfl.stats.total}, NBA ${nba.stats.total}). ${players} players are tracked across all seasons (NFL ${new Set(nfl.all.map((r) => r.slug)).size}, NBA ${new Set(nba.all.map((r) => r.slug)).size}).`,
-    "",
-  );
+  // No cross-league totals: each league's numbers live only in its own section.
   for (const d of both) {
     L.push(`## ${d.league}`, "", totalsLine(d), "");
   }
   L.push("## Data and license", "");
-  L.push(`- Data license: Creative Commons Attribution 4.0 (CC BY 4.0) — ${DATA_LICENSE_URL}`);
+  L.push(`- Data license: Creative Commons Attribution 4.0 (CC BY 4.0): ${DATA_LICENSE_URL}`);
   L.push(`- Attribution: cite "${SITE_NAME}" and link to ${SITE_URL} (or the specific player page).`);
   L.push(`- Terms: ${TERMS_URL}`);
   L.push("- Facts only: fields are published only when reported by credible sources; unknown values are left blank, not estimated.", "");
@@ -91,6 +85,12 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   }
   L.push(`- [All NBA players](${SITE_URL}/nba/players): index of every tracked NBA player`);
   L.push(`- [NBA tear stats, ${nba.label} season](${SITE_URL}/nba/stats): charts and breakdowns (tears per month, games vs practice, mechanism, positions, teams, recovery stage, days to surgery)`);
+  L.push(`- [Methodology and corrections policy](${SITE_URL}/methodology): what counts as a tear, sourcing, recovery stages and how numbers are computed`);
+  L.push(`- [Changelog](${SITE_URL}/changelog): dated log of new tears, updates and corrections`);
+  L.push(`- [Data guides](${SITE_URL}${GUIDES_PATH}): index of guides built from tracked data`);
+  for (const d of both) {
+    for (const a of articlesFor(d.league)) L.push(`- [Guide: ${a.title}](${SITE_URL}${articlePath(a.slug)}): ${a.description}`);
+  }
   L.push(`- [Terms & data license](${TERMS_URL})`);
   L.push(`- [Contact](${SITE_URL}/contact): corrections and data requests (contact@rupturereport.com)`);
   L.push(`- [Sitemap](${SITE_URL}/sitemap.xml)`);

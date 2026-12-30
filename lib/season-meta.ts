@@ -46,8 +46,8 @@ export function seasonCopy(
         ? `NBA ACL & Achilles Tears ${label}: Injured Players List`
         : `${label} NBA ACL & Achilles Tears: Season Archive`,
       description: isCurrent
-        ? `Every NBA player with a torn ACL or Achilles in the ${label} season${so} with dates, teams, game context and recovery stage.`
-        : `Every torn ACL and Achilles of the ${label} NBA season: dates, teams, positions, game context, mechanism and recovery stage for each player.`,
+        ? `Confirmed NBA ACL and Achilles tears we track in the ${label} season${so} with dates, teams, game context and recovery stage.`
+        : `Confirmed ACL and Achilles tears we track from the ${label} NBA season: dates, teams, positions, game context, mechanism and recovery stage for each player.`,
       path: seasonHubPath("NBA", season, isCurrent ? season : season + 1),
     };
   }
@@ -55,8 +55,8 @@ export function seasonCopy(
     ? `${LEAGUE} ACL & Achilles Injuries ${season}: Tear List & Tracker`
     : `${season} ${LEAGUE} ACL & Achilles Tears: Season Archive`;
   const description = isCurrent
-    ? `Every ${LEAGUE} player with a torn ACL or Achilles in the ${season} season${so} with dates, teams, turf vs grass and recovery stage.`
-    : `Every torn ACL and Achilles of the ${season} ${LEAGUE} season: dates, teams, turf vs grass, mechanism and recovery stage for each player.`;
+    ? `Confirmed ${LEAGUE} ACL and Achilles tears we track in the ${season} season${so} with dates, teams, turf vs grass and recovery stage.`
+    : `Confirmed ACL and Achilles tears we track from the ${season} ${LEAGUE} season: dates, teams, turf vs grass, mechanism and recovery stage for each player.`;
   const path = isCurrent ? "/" : `/${season}`;
   return { title, description, path };
 }

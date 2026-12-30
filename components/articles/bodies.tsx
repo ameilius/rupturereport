@@ -382,9 +382,9 @@ export function NflAclReturns({ milestones }: { milestones: Milestones[] }) {
         <h2 id="takeaways" className={h2}>What these cases show</h2>
         {ret.map((m) => (
           <p key={m.slug}>
-            <Link href={playerPath(L, m.slug)} className={link}>{m.name}</Link> played his first game {d(m.tearDate, m.returned)} days after the tear
-            {m.practice ? `, after returning to practice on day ${d(m.tearDate, m.practice)}` : ""}
-            {m.surgery ? ` (surgery on day ${d(m.tearDate, m.surgery)})` : " (his surgery date was not reported)"}.
+            <Link href={playerPath(L, m.slug)} className={link}>{m.name}</Link> returned {d(m.tearDate, m.returned)} days after tearing his ACL on {formatDate(m.tearDate)}.
+            {m.practice ? ` He was back at practice on day ${d(m.tearDate, m.practice)}` : ""}
+            {m.surgery ? (m.practice ? `, with surgery on day ${d(m.tearDate, m.surgery)}.` : ` Surgery was on day ${d(m.tearDate, m.surgery)}.`) : m.practice ? "; his surgery date was not reported." : " His surgery date was not reported."}
           </p>
         ))}
         {pending.map((m) => (

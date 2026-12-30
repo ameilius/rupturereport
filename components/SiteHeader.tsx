@@ -79,7 +79,7 @@ export function SiteFooter() {
               <span className="font-display text-lg font-semibold text-text">Rupture Report</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Tracking every ACL and Achilles tear, league by league: NFL and NBA, from injury to return.
+              Tracking confirmed ACL and Achilles tears, league by league: NFL and NBA, from injury to return.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/contact" className="text-sm text-teal hover:underline">contact<span>@</span>rupturereport.com</Link>

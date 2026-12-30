@@ -23,7 +23,7 @@ const THEME_SCRIPT =
 const siteUrl = "https://rupturereport.com";
 const siteName = "Rupture Report";
 const siteDescription =
-  "Tracking every NFL ACL and Achilles tear, season by season: recovery timelines, playing surface, stadium and return-to-play data for every player.";
+  "Tracking confirmed NFL ACL and Achilles tears, season by season: recovery timelines, playing surface, stadium and return-to-play data for every player.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

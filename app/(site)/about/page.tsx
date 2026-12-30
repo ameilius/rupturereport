@@ -44,7 +44,7 @@ export default function AboutPage() {
 
       <section className="mt-8 space-y-4 text-muted">
         <p className="text-lg text-text">
-          {SITE_NAME} tracks every confirmed ACL and Achilles tear, league by league, from the day of the injury to the day the
+          {SITE_NAME} tracks confirmed ACL and Achilles tears, league by league, from the day of the injury to the day the
           player returns.
         </p>
         <p>
