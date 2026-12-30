@@ -5,6 +5,7 @@ import CopyrightYear from "@/components/CopyrightYear";
 import LeagueSwitcher, { MainNavLinks } from "@/components/LeagueSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import XBrandLink from "@/components/XBrandLink";
+import InstagramBrandLink from "@/components/InstagramBrandLink";
 import type { League } from "@/lib/leagues";
 
 export function SiteHeader({ league }: { league?: League } = {}) {
@@ -83,7 +84,10 @@ export function SiteFooter() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/contact" className="text-sm text-teal hover:underline">contact<span>@</span>rupturereport.com</Link>
-              <XBrandLink />
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <XBrandLink />
+                <InstagramBrandLink />
+              </div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">

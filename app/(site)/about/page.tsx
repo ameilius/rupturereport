@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailLink } from "@/components/EmailLink";
 import { defaultOgImage } from "@/lib/og";
-import { SITE_NAME, SITE_URL, organizationRef, breadcrumbJsonLd } from "@/lib/structured-data";
+import { INSTAGRAM_PROFILE_URL, SITE_NAME, SITE_URL, X_PROFILE_URL, organizationRef, breadcrumbJsonLd } from "@/lib/structured-data";
 
 const title = "About";
 const description =
@@ -62,6 +62,11 @@ export default function AboutPage() {
           {SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by any league, team, players&apos;
           association or media outlet. You can reach the editor at{" "}
           <EmailLink user="contact" domain="rupturereport.com" className={link} /> or on the <Link href="/contact" className={link}>contact page</Link>.
+        </p>
+        <p>
+          Follow {SITE_NAME} on{" "}
+          <a href={X_PROFILE_URL} rel="noopener noreferrer" target="_blank" className={link}>X</a> and{" "}
+          <a href={INSTAGRAM_PROFILE_URL} rel="noopener noreferrer" target="_blank" className={link}>Instagram</a> as @rupturereports.
         </p>
       </section>
 

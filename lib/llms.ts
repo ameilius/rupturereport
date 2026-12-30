@@ -1,6 +1,6 @@
 import { formatDate, formatUpdatedET } from "@/lib/format";
 import { injurySentence, trackerFaq, trackerRowFacts } from "@/lib/summaries";
-import { DATA_LICENSE_URL, SITE_NAME, SITE_URL, TERMS_URL } from "@/lib/structured-data";
+import { DATA_LICENSE_URL, INSTAGRAM_PROFILE_URL, SITE_NAME, SITE_URL, TERMS_URL, X_PROFILE_URL } from "@/lib/structured-data";
 import { computeStats, getCarryover, getTrackerRows } from "@/lib/tracker";
 import { getSeasonInfo, isCarryoverOnly } from "@/lib/seasons";
 import { articlePath, articlesFor, GUIDES_PATH } from "@/lib/articles";
@@ -93,6 +93,8 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   }
   L.push(`- [Terms & data license](${TERMS_URL})`);
   L.push(`- [Contact](${SITE_URL}/contact): corrections and data requests (contact@rupturereport.com)`);
+  L.push(`- [${SITE_NAME} on X](${X_PROFILE_URL}): official account (@rupturereports)`);
+  L.push(`- [${SITE_NAME} on Instagram](${INSTAGRAM_PROFILE_URL}): official account (@rupturereports)`);
   L.push(`- [Sitemap](${SITE_URL}/sitemap.xml)`);
   if (!full) L.push(`- [Full text version](${SITE_URL}/llms-full.txt): every player summary and FAQ`);
   for (const d of both) {
