@@ -34,6 +34,20 @@ function notFoundRewrite(req: NextRequest, league: "NFL" | "NBA" = "NFL") {
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Clean Instagram bio link. Temporary redirect, not listed in the sitemap or IndexNow.
+  if (pathname === "/ig" || pathname === "/ig/") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "?utm_source=instagram&utm_medium=social&utm_campaign=bio";
+    return NextResponse.redirect(url, {
+      status: 307,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex",
+      },
+    });
+  }
+
   // Season hubs: /{season}. The current season lives at "/" (308 redirect, so one URL per season);
   // past seasons with data get their own page; everything else gets a real 404 before streaming.
   const dotted = DOTTED_SEGMENT.exec(pathname);

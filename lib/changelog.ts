@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-30", kind: "Site", href: "/", text: "Added a short link for visits from our Instagram bio, so we can tell those visits apart in analytics." },
   { date: "2026-12-30", kind: "Site", href: "/about", text: "Rupture Report is now on Instagram as @rupturereports, linked alongside X." },
   { date: "2026-12-29", kind: "Data", league: "NFL", href: "/players/blake-grupe", text: "Blake Grupe (LAR K) moved to Surgery: Dr. Neal ElAttrache operated on his knee on Nov 17, 30 days after the ACL tear, per the Sedalia Democrat." },
   { date: "2026-12-29", kind: "Method", league: "NFL", href: "/stats#days-to-surgery", text: "The NFL tear-to-surgery median now shows how many of its surgery dates are approximate (Ethan Downs and Arian Smith, where the report date stands in for an unreported exact date). Those dates stay in the median and are marked on the stats page and player pages." },
