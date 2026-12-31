@@ -442,6 +442,7 @@ async function PlayerContent({ params, league = "NFL" }: Props) {
         season={injuries[0]?.season ?? null}
         currentSeason={currentSeason}
         players={related}
+        stage={injuries[0]?.updates.at(-1)?.stage ?? null}
       />
       <AdSlot slot="C" />
       <PageHistory injuries={injuries} lastModified={lastModified} reviewed={narrative?.reviewed ?? null} playerName={player.fullName} />

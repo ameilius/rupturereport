@@ -15,6 +15,7 @@ export default function RelatedPlayers({
   season,
   currentSeason,
   players,
+  stage = null,
 }: {
   league: League;
   slug: string;
@@ -24,6 +25,8 @@ export default function RelatedPlayers({
   season: number | null;
   currentSeason: number | null;
   players: PlayerListItem[];
+  /** Latest recovery stage of this player; same-stage players are listed first among related tears. */
+  stage?: PlayerListItem["latestStage"];
 }) {
   const others = players.filter((p) => p.slug !== slug);
   const sameTeam = teamAbbr ? others.filter((p) => p.teamAbbreviation === teamAbbr).slice(0, CAP) : [];
@@ -32,7 +35,11 @@ export default function RelatedPlayers({
     season != null
       ? others
           .filter((p) => p.season === season && !shown.has(p.slug))
-          .sort((a, b) => Number(b.injuryType === injuryType) - Number(a.injuryType === injuryType))
+          .sort(
+            (a, b) =>
+              Number(b.latestStage === stage) - Number(a.latestStage === stage) ||
+              Number(b.injuryType === injuryType) - Number(a.injuryType === injuryType),
+          )
           .slice(0, CAP)
       : [];
   const label = season != null ? seasonLabel(league, season) : null;
