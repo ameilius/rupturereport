@@ -2,6 +2,7 @@ import { Shim } from "@/components/Shim";
 import Link from "next/link";
 import ShareButton from "@/components/ShareButton";
 import InjuryTracker from "@/components/InjuryTracker";
+import HubShortcuts from "@/components/HubShortcuts";
 import AdSlot from "@/components/AdSlot";
 import StatStrip, { type StatItem } from "@/components/StatStrip";
 import SurfaceBreakdown from "@/components/SurfaceBreakdown";
@@ -54,9 +55,10 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
   const pageUrl = `${SITE_URL}${path === "/" ? "" : path}`;
   let rows: TrackerRow[] = [];
   let carry: Awaited<ReturnType<typeof getCarryover>> | null = null;
+  let earlier: TrackerRow[] = [];
   let failed = false;
   try {
-    [rows, carry] = await Promise.all([getTrackerRows({ season, league }), getCarryover(season, league)]);
+    [rows, carry, earlier] = await Promise.all([getTrackerRows({ season, league }), getCarryover(season, league), getTrackerRows({ before: season, league })]);
   } catch {
     failed = true;
   }
@@ -212,6 +214,7 @@ export default async function SeasonHub({ season, info, league = "NFL" }: { seas
           <> Last updated <time dateTime={lastModified}>{formatUpdatedET(lastModified)}</time>.</>
         )}
       </p>
+      {isCurrent && <HubShortcuts league={league} rows={rows} earlier={earlier} />}
       <StatStrip stats={stats} />
       {nba ? <PositionBreakdown rows={rows} /> : <SurfaceBreakdown rows={rows} />}
       <InjuryTracker

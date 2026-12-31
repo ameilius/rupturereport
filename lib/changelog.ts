@@ -14,6 +14,7 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-31", kind: "Site", href: "/", text: "The NFL and NBA tracker pages now start with a link to the player and team search, the three latest tears, and the two most recent players back on the field (NFL) or back on the court (NBA), with links to that league's stats and all players." },
   { date: "2026-12-31", kind: "Site", href: "/players", text: "Under Related tears on player pages, the other players from the same season now list those at the same recovery stage first." },
   { date: "2026-12-31", kind: "Site", href: "/players", text: "Player pages now link to the data guides for their own league, next to the tracker, all-players and stats links under Related tears." },
   { date: "2026-12-31", kind: "Site", text: "Addresses under /nfl, which has no pages of its own, now redirect to the matching NFL page (for example /nfl/players goes to /players)." },
