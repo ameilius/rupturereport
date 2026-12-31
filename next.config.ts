@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   htmlLimitedBots:
     /Googlebot|Google-Extended|Google-InspectionTool|Bingbot|bingbot|BingPreview|DuckDuckBot|YandexBot|Baiduspider|Slurp|Applebot|OAI-SearchBot|ChatGPT-User|GPTBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|Amazonbot|meta-externalagent|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|redditbot|embedly|Iframely/i,
   partialPrefetching: true,
+  // "/nfl" mirrors the NBA's "/nba" prefix, but NFL pages live at the root. Send guessed /nfl URLs there.
+  async redirects() {
+    return [
+      { source: "/nfl", destination: "/", permanent: true },
+      { source: "/nfl/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   // Unversioned public images: 1-day browser cache, 30-day edge cache, 7-day SWR.
   // Headshot/brand filenames are stable and sometimes replaced — purge the URL at Cloudflare after deploy (see scripts/weekly/README.md).
   // Do not add Cache-Control for HTML pages here.

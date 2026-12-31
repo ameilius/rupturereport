@@ -14,6 +14,10 @@ export interface ChangeEntry {
 }
 
 export const CHANGELOG: ChangeEntry[] = [
+  { date: "2026-12-31", kind: "Site", href: "/players", text: "Player pages now link to the data guides for their own league, next to the tracker, all-players and stats links under Related tears." },
+  { date: "2026-12-31", kind: "Site", text: "Addresses under /nfl, which has no pages of its own, now redirect to the matching NFL page (for example /nfl/players goes to /players)." },
+  { date: "2026-12-31", kind: "Site", league: "NBA", href: "/nba/players/jimmy-butler", text: "Search titles for Jimmy Butler and Donte DiVincenzo now give the tear date alongside the return date, and Butler's search description now opens with his tear date." },
+  { date: "2026-12-31", kind: "Site", text: "The headline font is now limited to the characters the site uses, cutting its download from 229 KB to 148 KB so pages can draw their headings sooner." },
   { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/maliek-collins", text: "Surgery dates added after a check of every tracked player missing one. Maliek Collins (CLE DT) moved to Surgery: Mary Kay Cabot reported he had Achilles surgery on Dec 30, 3 days after the tear." },
   { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/jackson-powers-johnson", text: "Jackson Powers-Johnson (LV G) moved to Surgery: his Instagram story on Dec 4 showed his leg in a cast after Achilles surgery, 7 days after the tear (date approximate)." },
   { date: "2026-12-30", kind: "Data", league: "NFL", href: "/players/nic-scourton", text: "Nic Scourton (CAR LB) and Alex Wright (CLE DE) moved to Surgery. Coach Dave Canales confirmed Scourton's surgery on Aug 24, and News 5 Cleveland reported Wright's completed surgery on Sep 10. Neither surgery date was reported, so both stay out of tear-to-surgery stats." },

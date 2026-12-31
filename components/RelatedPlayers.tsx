@@ -64,6 +64,9 @@ export default function RelatedPlayers({
         <Link href={statsPath(league)} className="text-teal underline underline-offset-2 hover:no-underline">
           {league} tear stats
         </Link>
+        <Link href={league === "NBA" ? "/guides#nba" : "/guides#nfl"} className="text-teal underline underline-offset-2 hover:no-underline">
+          {league} data guides
+        </Link>
       </p>
     </section>
   );

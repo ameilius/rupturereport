@@ -46,7 +46,7 @@ async function loadPlayer(slug: string, league: League): Promise<PlayerDetail | 
 }
 
 function describe(d: PlayerDetail, league: League): { title: string; documentTitle: string; description: string } {
-  const { title, documentTitle } = playerSeoTitle(d);
+  const { title, documentTitle } = playerSeoTitle(d, league);
   return { title, documentTitle, description: playerSeoDescription(d, league) };
 }
 

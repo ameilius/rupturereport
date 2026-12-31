@@ -56,7 +56,18 @@ function cleanLabel(label: string | null, stage: string): string | null {
 }
 
 /** "{Name} Return Date & ACL Recovery Timeline" (+ brand when it fits). */
-export function playerSeoTitle(d: PlayerDetail): { title: string; documentTitle: string } {
+/**
+ * Hand-written titles for pages with many search impressions but very few clicks (league:slug).
+ * Each still names the return date, and adds the tear date that "when did X tear" searches ask for.
+ */
+const TITLE_OVERRIDES: Record<string, string> = {
+  "NBA:jimmy-butler": "Jimmy Butler ACL Tear (Jan 19, 2026) & Return Date Timeline",
+  "NBA:donte-divincenzo": "Donte DiVincenzo Achilles Tear (Apr 25) & Return on Dec 25, 2026",
+};
+
+export function playerSeoTitle(d: PlayerDetail, league?: League): { title: string; documentTitle: string } {
+  const override = league ? TITLE_OVERRIDES[`${league}:${d.player.slug}`] : undefined;
+  if (override) return { title: override, documentTitle: brandedTitle(override) };
   const i = d.injuries[0];
   const type = i ? (i.injuryType === "other" ? "Injury" : formatInjuryType(i.injuryType)) : "Injury";
   const title = `${d.player.fullName} Return Date & ${type} Recovery Timeline`;
@@ -69,7 +80,7 @@ export function playerSeoTitle(d: PlayerDetail): { title: string; documentTitle:
  * These are STATIC: update or remove an entry when that player's recovery stage changes.
  */
 const DESCRIPTION_OVERRIDES: Record<string, string> = {
-  "NBA:jimmy-butler": "Jimmy Butler return date: still weight-bearing (Nov 13, 2026), no date set. Plans a G League rehab game before returning to the NBA. Torn ACL Jan 19.",
+  "NBA:jimmy-butler": "Jimmy Butler tore his ACL on Jan 19, 2026. Return date: not set; still weight-bearing (Nov 13) and plans a G League rehab game before returning.",
   "NFL:devon-achane": "De'Von Achane is at the surgery stage (Nov 11, 2026): surgery done, rehab under way. The Dolphins RB tore his ACL on Sep 27, 2026.",
 };
 
